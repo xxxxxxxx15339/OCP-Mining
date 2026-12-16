@@ -1,0 +1,2189 @@
+{
+  "new": {
+    "Ridge_A": {
+      "family": "Ridge",
+      "groups": [
+        "A"
+      ],
+      "parent": "B2",
+      "grid": [
+        16,
+        64,
+        256,
+        4,
+        1,
+        0.1,
+        512,
+        1024,
+        4096
+      ],
+      "weight": "N/M",
+      "fallback": "Ridge_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Ridge_A",
+        "B2"
+      ]
+    },
+    "Ridge_B": {
+      "family": "Ridge",
+      "groups": [
+        "B"
+      ],
+      "parent": "Ridge_A",
+      "grid": [
+        16,
+        64,
+        256,
+        4,
+        1,
+        0.1,
+        512,
+        1024,
+        4096
+      ],
+      "weight": "N/M",
+      "fallback": "Ridge_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Ridge_A",
+        "Ridge_A"
+      ]
+    },
+    "Ridge_C": {
+      "family": "Ridge",
+      "groups": [
+        "C"
+      ],
+      "parent": "Ridge_A",
+      "grid": [
+        16,
+        64,
+        256,
+        4,
+        1,
+        0.1,
+        512,
+        1024,
+        4096
+      ],
+      "weight": "N/M",
+      "fallback": "Ridge_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Ridge_A",
+        "Ridge_A"
+      ]
+    },
+    "Ridge_D": {
+      "family": "Ridge",
+      "groups": [
+        "D"
+      ],
+      "parent": "Ridge_B",
+      "grid": [
+        16,
+        64,
+        256,
+        4,
+        1,
+        0.1,
+        512,
+        1024,
+        4096
+      ],
+      "weight": "N/M",
+      "fallback": "Ridge_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Ridge_A",
+        "Ridge_B"
+      ]
+    },
+    "Ridge_E": {
+      "family": "Ridge",
+      "groups": [
+        "E"
+      ],
+      "parent": "Ridge_D",
+      "grid": [
+        16,
+        64,
+        256,
+        4,
+        1,
+        0.1,
+        512,
+        1024,
+        4096
+      ],
+      "weight": "N/M",
+      "fallback": "Ridge_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Ridge_A",
+        "Ridge_D"
+      ]
+    },
+    "Ridge_F_C": {
+      "family": "Ridge",
+      "groups": [
+        "F_C"
+      ],
+      "parent": "Ridge_A",
+      "grid": [
+        16,
+        64,
+        256,
+        4,
+        1,
+        0.1,
+        512,
+        1024,
+        4096
+      ],
+      "weight": "N/M",
+      "fallback": "Ridge_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Ridge_A",
+        "Ridge_A"
+      ]
+    },
+    "Ridge_F_G": {
+      "family": "Ridge",
+      "groups": [
+        "F_G"
+      ],
+      "parent": "Ridge_A",
+      "grid": [
+        16,
+        64,
+        256,
+        4,
+        1,
+        0.1,
+        512,
+        1024,
+        4096
+      ],
+      "weight": "N/M",
+      "fallback": "Ridge_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Ridge_A",
+        "Ridge_A"
+      ]
+    },
+    "Ridge_F_I": {
+      "family": "Ridge",
+      "groups": [
+        "F_I"
+      ],
+      "parent": "Ridge_A",
+      "grid": [
+        16,
+        64,
+        256,
+        4,
+        1,
+        0.1,
+        512,
+        1024,
+        4096
+      ],
+      "weight": "N/M",
+      "fallback": "Ridge_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Ridge_A",
+        "Ridge_A"
+      ]
+    },
+    "Ridge_F_K": {
+      "family": "Ridge",
+      "groups": [
+        "F_K"
+      ],
+      "parent": "Ridge_A",
+      "grid": [
+        16,
+        64,
+        256,
+        4,
+        1,
+        0.1,
+        512,
+        1024,
+        4096
+      ],
+      "weight": "N/M",
+      "fallback": "Ridge_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Ridge_A",
+        "Ridge_A"
+      ]
+    },
+    "Ridge_F_N": {
+      "family": "Ridge",
+      "groups": [
+        "F_N"
+      ],
+      "parent": "Ridge_A",
+      "grid": [
+        16,
+        64,
+        256,
+        4,
+        1,
+        0.1,
+        512,
+        1024,
+        4096
+      ],
+      "weight": "N/M",
+      "fallback": "Ridge_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Ridge_A",
+        "Ridge_A"
+      ]
+    },
+    "Ridge_F_P": {
+      "family": "Ridge",
+      "groups": [
+        "F_P"
+      ],
+      "parent": "Ridge_A",
+      "grid": [
+        16,
+        64,
+        256,
+        4,
+        1,
+        0.1,
+        512,
+        1024,
+        4096
+      ],
+      "weight": "N/M",
+      "fallback": "Ridge_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Ridge_A",
+        "Ridge_A"
+      ]
+    },
+    "Ridge_Proxy": {
+      "family": "Ridge",
+      "groups": [
+        "Proxy"
+      ],
+      "parent": "Ridge_A",
+      "grid": [
+        16,
+        64,
+        256,
+        4,
+        1,
+        0.1,
+        512,
+        1024,
+        4096
+      ],
+      "weight": "N/M",
+      "fallback": "Ridge_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Ridge_A",
+        "Ridge_A"
+      ]
+    },
+    "Ridge_ProxyFL": {
+      "family": "Ridge",
+      "groups": [
+        "ProxyFL"
+      ],
+      "parent": "Ridge_Proxy",
+      "grid": [
+        16,
+        64,
+        256,
+        4,
+        1,
+        0.1,
+        512,
+        1024,
+        4096
+      ],
+      "weight": "N/M",
+      "fallback": "Ridge_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Ridge_A",
+        "Ridge_Proxy"
+      ]
+    },
+    "Ridge_ProxyWide": {
+      "family": "Ridge",
+      "groups": [
+        "ProxyWide"
+      ],
+      "parent": "Ridge_ProxyFL",
+      "grid": [
+        16,
+        64,
+        256,
+        4,
+        1,
+        0.1,
+        512,
+        1024,
+        4096
+      ],
+      "weight": "N/M",
+      "fallback": "Ridge_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Ridge_A",
+        "Ridge_ProxyFL"
+      ]
+    },
+    "Ridge_Free": {
+      "family": "Ridge",
+      "groups": [
+        "Free"
+      ],
+      "parent": "Ridge_A",
+      "grid": [
+        16,
+        64,
+        256,
+        4,
+        1,
+        0.1,
+        512,
+        1024,
+        4096
+      ],
+      "weight": "N/M",
+      "fallback": "Ridge_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Ridge_A",
+        "Ridge_A"
+      ]
+    },
+    "Ridge_FreeWide": {
+      "family": "Ridge",
+      "groups": [
+        "FreeWide"
+      ],
+      "parent": "Ridge_Free",
+      "grid": [
+        16,
+        64,
+        256,
+        4,
+        1,
+        0.1,
+        512,
+        1024,
+        4096
+      ],
+      "weight": "N/M",
+      "fallback": "Ridge_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Ridge_A",
+        "Ridge_Free"
+      ]
+    },
+    "Old_A": {
+      "family": "Old",
+      "groups": [
+        "A"
+      ],
+      "parent": "B2",
+      "grid": [
+        16,
+        64,
+        256,
+        4,
+        1,
+        0.1
+      ],
+      "weight": "N/M",
+      "fallback": "Old_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Old_A",
+        "B2"
+      ]
+    },
+    "Old_B": {
+      "family": "Old",
+      "groups": [
+        "B"
+      ],
+      "parent": "Old_A",
+      "grid": [
+        16,
+        64,
+        256,
+        4,
+        1,
+        0.1
+      ],
+      "weight": "N/M",
+      "fallback": "Old_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Old_A",
+        "Old_A"
+      ]
+    },
+    "Old_C": {
+      "family": "Old",
+      "groups": [
+        "C"
+      ],
+      "parent": "Old_A",
+      "grid": [
+        16,
+        64,
+        256,
+        4,
+        1,
+        0.1
+      ],
+      "weight": "N/M",
+      "fallback": "Old_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Old_A",
+        "Old_A"
+      ]
+    },
+    "Old_D": {
+      "family": "Old",
+      "groups": [
+        "D"
+      ],
+      "parent": "Old_B",
+      "grid": [
+        16,
+        64,
+        256,
+        4,
+        1,
+        0.1
+      ],
+      "weight": "N/M",
+      "fallback": "Old_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Old_A",
+        "Old_B"
+      ]
+    },
+    "Old_E": {
+      "family": "Old",
+      "groups": [
+        "E"
+      ],
+      "parent": "Old_D",
+      "grid": [
+        16,
+        64,
+        256,
+        4,
+        1,
+        0.1
+      ],
+      "weight": "N/M",
+      "fallback": "Old_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Old_A",
+        "Old_D"
+      ]
+    },
+    "PCR_A": {
+      "family": "PCR",
+      "groups": [
+        "A"
+      ],
+      "parent": "B2",
+      "grid": [
+        1,
+        2,
+        3
+      ],
+      "weight": "1",
+      "fallback": "PCR_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "PCR_A",
+        "B2"
+      ]
+    },
+    "PCR_B": {
+      "family": "PCR",
+      "groups": [
+        "B"
+      ],
+      "parent": "PCR_A",
+      "grid": [
+        1,
+        2,
+        3
+      ],
+      "weight": "1",
+      "fallback": "PCR_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "PCR_A",
+        "PCR_A"
+      ]
+    },
+    "PCR_C": {
+      "family": "PCR",
+      "groups": [
+        "C"
+      ],
+      "parent": "PCR_A",
+      "grid": [
+        1,
+        2,
+        3
+      ],
+      "weight": "1",
+      "fallback": "PCR_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "PCR_A",
+        "PCR_A"
+      ]
+    },
+    "PCR_D": {
+      "family": "PCR",
+      "groups": [
+        "D"
+      ],
+      "parent": "PCR_B",
+      "grid": [
+        1,
+        2,
+        3
+      ],
+      "weight": "1",
+      "fallback": "PCR_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "PCR_A",
+        "PCR_B"
+      ]
+    },
+    "PCR_E": {
+      "family": "PCR",
+      "groups": [
+        "E"
+      ],
+      "parent": "PCR_D",
+      "grid": [
+        1,
+        2,
+        3
+      ],
+      "weight": "1",
+      "fallback": "PCR_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "PCR_A",
+        "PCR_D"
+      ]
+    },
+    "PLS_A": {
+      "family": "PLS",
+      "groups": [
+        "A"
+      ],
+      "parent": "B2",
+      "grid": [
+        1,
+        2,
+        3
+      ],
+      "weight": "1",
+      "fallback": "PLS_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "PLS_A",
+        "B2"
+      ]
+    },
+    "PLS_B": {
+      "family": "PLS",
+      "groups": [
+        "B"
+      ],
+      "parent": "PLS_A",
+      "grid": [
+        1,
+        2,
+        3
+      ],
+      "weight": "1",
+      "fallback": "PLS_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "PLS_A",
+        "PLS_A"
+      ]
+    },
+    "PLS_C": {
+      "family": "PLS",
+      "groups": [
+        "C"
+      ],
+      "parent": "PLS_A",
+      "grid": [
+        1,
+        2,
+        3
+      ],
+      "weight": "1",
+      "fallback": "PLS_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "PLS_A",
+        "PLS_A"
+      ]
+    },
+    "PLS_D": {
+      "family": "PLS",
+      "groups": [
+        "D"
+      ],
+      "parent": "PLS_B",
+      "grid": [
+        1,
+        2,
+        3
+      ],
+      "weight": "1",
+      "fallback": "PLS_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "PLS_A",
+        "PLS_B"
+      ]
+    },
+    "PLS_E": {
+      "family": "PLS",
+      "groups": [
+        "E"
+      ],
+      "parent": "PLS_D",
+      "grid": [
+        1,
+        2,
+        3
+      ],
+      "weight": "1",
+      "fallback": "PLS_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "PLS_A",
+        "PLS_D"
+      ]
+    },
+    "Elastic_A": {
+      "family": "Elastic",
+      "groups": [
+        "A"
+      ],
+      "parent": "B2",
+      "grid": [
+        [
+          0.002,
+          0.5
+        ],
+        [
+          0.002,
+          0.2
+        ],
+        [
+          0.0005,
+          0.5
+        ],
+        [
+          0.0005,
+          0.2
+        ]
+      ],
+      "weight": "1",
+      "fallback": "Elastic_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Elastic_A",
+        "B2"
+      ]
+    },
+    "Elastic_B": {
+      "family": "Elastic",
+      "groups": [
+        "B"
+      ],
+      "parent": "Elastic_A",
+      "grid": [
+        [
+          0.002,
+          0.5
+        ],
+        [
+          0.002,
+          0.2
+        ],
+        [
+          0.0005,
+          0.5
+        ],
+        [
+          0.0005,
+          0.2
+        ]
+      ],
+      "weight": "1",
+      "fallback": "Elastic_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Elastic_A",
+        "Elastic_A"
+      ]
+    },
+    "Elastic_C": {
+      "family": "Elastic",
+      "groups": [
+        "C"
+      ],
+      "parent": "Elastic_A",
+      "grid": [
+        [
+          0.002,
+          0.5
+        ],
+        [
+          0.002,
+          0.2
+        ],
+        [
+          0.0005,
+          0.5
+        ],
+        [
+          0.0005,
+          0.2
+        ]
+      ],
+      "weight": "1",
+      "fallback": "Elastic_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Elastic_A",
+        "Elastic_A"
+      ]
+    },
+    "Elastic_D": {
+      "family": "Elastic",
+      "groups": [
+        "D"
+      ],
+      "parent": "Elastic_B",
+      "grid": [
+        [
+          0.002,
+          0.5
+        ],
+        [
+          0.002,
+          0.2
+        ],
+        [
+          0.0005,
+          0.5
+        ],
+        [
+          0.0005,
+          0.2
+        ]
+      ],
+      "weight": "1",
+      "fallback": "Elastic_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Elastic_A",
+        "Elastic_B"
+      ]
+    },
+    "Elastic_E": {
+      "family": "Elastic",
+      "groups": [
+        "E"
+      ],
+      "parent": "Elastic_D",
+      "grid": [
+        [
+          0.002,
+          0.5
+        ],
+        [
+          0.002,
+          0.2
+        ],
+        [
+          0.0005,
+          0.5
+        ],
+        [
+          0.0005,
+          0.2
+        ]
+      ],
+      "weight": "1",
+      "fallback": "Elastic_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Elastic_A",
+        "Elastic_D"
+      ]
+    },
+    "Bayes_A": {
+      "family": "Bayes",
+      "groups": [
+        "A"
+      ],
+      "parent": "B2",
+      "grid": [
+        "evidence"
+      ],
+      "weight": "1",
+      "fallback": "Bayes_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Bayes_A",
+        "B2"
+      ]
+    },
+    "Bayes_B": {
+      "family": "Bayes",
+      "groups": [
+        "B"
+      ],
+      "parent": "Bayes_A",
+      "grid": [
+        "evidence"
+      ],
+      "weight": "1",
+      "fallback": "Bayes_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Bayes_A",
+        "Bayes_A"
+      ]
+    },
+    "Bayes_C": {
+      "family": "Bayes",
+      "groups": [
+        "C"
+      ],
+      "parent": "Bayes_A",
+      "grid": [
+        "evidence"
+      ],
+      "weight": "1",
+      "fallback": "Bayes_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Bayes_A",
+        "Bayes_A"
+      ]
+    },
+    "Bayes_D": {
+      "family": "Bayes",
+      "groups": [
+        "D"
+      ],
+      "parent": "Bayes_B",
+      "grid": [
+        "evidence"
+      ],
+      "weight": "1",
+      "fallback": "Bayes_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Bayes_A",
+        "Bayes_B"
+      ]
+    },
+    "Bayes_E": {
+      "family": "Bayes",
+      "groups": [
+        "E"
+      ],
+      "parent": "Bayes_D",
+      "grid": [
+        "evidence"
+      ],
+      "weight": "1",
+      "fallback": "Bayes_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Bayes_A",
+        "Bayes_D"
+      ]
+    },
+    "Adaptive": {
+      "family": "Ridge",
+      "groups": [
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "parent": "Matched_A",
+      "grid": [
+        16,
+        64,
+        256,
+        4,
+        1,
+        0.1,
+        512,
+        1024,
+        4096
+      ],
+      "weight": "N/M",
+      "fallback": "Ridge_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Ridge_A",
+        "Matched_A"
+      ]
+    },
+    "Matched_A": {
+      "family": "Ridge",
+      "groups": [
+        "A"
+      ],
+      "parent": "Ridge_A",
+      "grid": [
+        16,
+        64,
+        256,
+        4,
+        1,
+        0.1,
+        512,
+        1024,
+        4096
+      ],
+      "weight": "N/M",
+      "fallback": "Ridge_A",
+      "min_history": 6,
+      "min_common": 4,
+      "missing": "training median offline only",
+      "complexity": "components or active slopes",
+      "compare": [
+        "B0",
+        "B2",
+        "PCR_G9",
+        "Ridge_A",
+        "Ridge_A"
+      ]
+    }
+  },
+  "ordered_features": {
+    "A": [
+      "O",
+      "D",
+      "S"
+    ],
+    "B": [
+      "O",
+      "D",
+      "S",
+      "F",
+      "L"
+    ],
+    "C": [
+      "O",
+      "D",
+      "S",
+      "E",
+      "Q",
+      "R"
+    ],
+    "D": [
+      "O",
+      "D",
+      "S",
+      "F",
+      "L",
+      "E",
+      "Q",
+      "R"
+    ],
+    "E": [
+      "O",
+      "D",
+      "S",
+      "F",
+      "L",
+      "E",
+      "Q",
+      "R",
+      "J",
+      "B",
+      "M"
+    ],
+    "F_C": [
+      "O",
+      "D",
+      "S",
+      "C"
+    ],
+    "F_G": [
+      "O",
+      "D",
+      "S",
+      "G"
+    ],
+    "F_I": [
+      "O",
+      "D",
+      "S",
+      "I"
+    ],
+    "F_K": [
+      "O",
+      "D",
+      "S",
+      "K"
+    ],
+    "F_N": [
+      "O",
+      "D",
+      "S",
+      "N"
+    ],
+    "F_P": [
+      "O",
+      "D",
+      "S",
+      "P"
+    ],
+    "Proxy": [
+      "proxy"
+    ],
+    "ProxyFL": [
+      "proxy",
+      "F",
+      "L"
+    ],
+    "ProxyWide": [
+      "proxy",
+      "F",
+      "L",
+      "E",
+      "Q",
+      "R"
+    ],
+    "Free": [
+      "D/O",
+      "S/O"
+    ],
+    "FreeWide": [
+      "D/O",
+      "S/O",
+      "F",
+      "L",
+      "E",
+      "Q",
+      "R"
+    ]
+  },
+  "mandatory": {
+    "A": "ODS",
+    "B": "ODSFL",
+    "C": "ODSEQR",
+    "D": "ODSFLEQR",
+    "E": "ODSFLEQRJBM",
+    "F_C": "ODSC",
+    "F_G": "ODSG",
+    "F_I": "ODSI",
+    "F_K": "ODSK",
+    "F_N": "ODSN",
+    "F_P": "ODSP",
+    "Proxy": "ODS",
+    "ProxyFL": "ODSFL",
+    "ProxyWide": "ODSFLEQR",
+    "Free": "ODS",
+    "FreeWide": "ODSFLEQR"
+  },
+  "replay": [
+    {
+      "model": "B0",
+      "algorithm": "Mean",
+      "group": "constant",
+      "weight": "month",
+      "parent": "",
+      "features_or_pool": "",
+      "parameters": "[]"
+    },
+    {
+      "model": "B1",
+      "algorithm": "Median",
+      "group": "constant",
+      "weight": "month",
+      "parent": "B0",
+      "features_or_pool": "",
+      "parameters": "[]"
+    },
+    {
+      "model": "B2",
+      "algorithm": "Fixed",
+      "group": "G0",
+      "weight": "count",
+      "parent": "B0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy",
+      "parameters": "[16]"
+    },
+    {
+      "model": "B3",
+      "algorithm": "Fixed",
+      "group": "G1",
+      "weight": "count",
+      "parent": "B2",
+      "features_or_pool": "A_proxy",
+      "parameters": "[16]"
+    },
+    {
+      "model": "B4",
+      "algorithm": "Persistence",
+      "group": "history",
+      "weight": "month",
+      "parent": "B0",
+      "features_or_pool": "",
+      "parameters": "[]"
+    },
+    {
+      "model": "B5",
+      "algorithm": "EWMA",
+      "group": "history",
+      "weight": "month",
+      "parent": "B4",
+      "features_or_pool": "",
+      "parameters": "[]"
+    },
+    {
+      "model": "Fixed_G2",
+      "algorithm": "Fixed",
+      "group": "G2",
+      "weight": "count",
+      "parent": "B2",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F",
+      "parameters": "[16]"
+    },
+    {
+      "model": "Fixed_G3",
+      "algorithm": "Fixed",
+      "group": "G3",
+      "weight": "count",
+      "parent": "B2",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_L",
+      "parameters": "[16]"
+    },
+    {
+      "model": "Fixed_G4",
+      "algorithm": "Fixed",
+      "group": "G4",
+      "weight": "count",
+      "parent": "B2",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L",
+      "parameters": "[16]"
+    },
+    {
+      "model": "Fixed_G5",
+      "algorithm": "Fixed",
+      "group": "G5",
+      "weight": "count",
+      "parent": "B2",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_Q",
+      "parameters": "[16]"
+    },
+    {
+      "model": "Fixed_G6",
+      "algorithm": "Fixed",
+      "group": "G6",
+      "weight": "count",
+      "parent": "B2",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_R",
+      "parameters": "[16]"
+    },
+    {
+      "model": "Fixed_G7",
+      "algorithm": "Fixed",
+      "group": "G7",
+      "weight": "count",
+      "parent": "B2",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_Q,anon_R",
+      "parameters": "[16]"
+    },
+    {
+      "model": "Fixed_G8",
+      "algorithm": "Fixed",
+      "group": "G8",
+      "weight": "count",
+      "parent": "B2",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_B,anon_J",
+      "parameters": "[16]"
+    },
+    {
+      "model": "Fixed_G10",
+      "algorithm": "Fixed",
+      "group": "G10",
+      "weight": "count",
+      "parent": "B2",
+      "features_or_pool": "ratio_cao_p2o5,ratio_so4_p2o5",
+      "parameters": "[16]"
+    },
+    {
+      "model": "Fixed_Na",
+      "algorithm": "Fixed",
+      "group": "Na",
+      "weight": "count",
+      "parent": "B2",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_M",
+      "parameters": "[16]"
+    },
+    {
+      "model": "Fixed_Cd",
+      "algorithm": "Fixed",
+      "group": "Cd",
+      "weight": "count",
+      "parent": "B2",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_E",
+      "parameters": "[16]"
+    },
+    {
+      "model": "Fixed_H2",
+      "algorithm": "Fixed",
+      "group": "H2",
+      "weight": "count",
+      "parent": "B3",
+      "features_or_pool": "A_proxy,anon_F,anon_L",
+      "parameters": "[16]"
+    },
+    {
+      "model": "Equal_G0",
+      "algorithm": "Fixed",
+      "group": "G0",
+      "weight": "month",
+      "parent": "B2",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy",
+      "parameters": "[16]"
+    },
+    {
+      "model": "Count_G0",
+      "algorithm": "Ridge",
+      "group": "G0",
+      "weight": "count",
+      "parent": "B2",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy",
+      "parameters": "[16, 64, 256, 4, 1, 0.1]"
+    },
+    {
+      "model": "Equal_G4",
+      "algorithm": "Fixed",
+      "group": "G4",
+      "weight": "month",
+      "parent": "Equal_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L",
+      "parameters": "[16]"
+    },
+    {
+      "model": "Count_G4",
+      "algorithm": "Ridge",
+      "group": "G4",
+      "weight": "count",
+      "parent": "Count_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L",
+      "parameters": "[16, 64, 256, 4, 1, 0.1]"
+    },
+    {
+      "model": "Ridge_G0",
+      "algorithm": "Ridge",
+      "group": "G0",
+      "weight": "month",
+      "parent": "B2",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy",
+      "parameters": "[16, 64, 256, 4, 1, 0.1]"
+    },
+    {
+      "model": "Ridge_G1",
+      "algorithm": "Ridge",
+      "group": "G1",
+      "weight": "month",
+      "parent": "Ridge_G0",
+      "features_or_pool": "A_proxy",
+      "parameters": "[16, 64, 256, 4, 1, 0.1]"
+    },
+    {
+      "model": "Ridge_G2",
+      "algorithm": "Ridge",
+      "group": "G2",
+      "weight": "month",
+      "parent": "Ridge_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F",
+      "parameters": "[16, 64, 256, 4, 1, 0.1]"
+    },
+    {
+      "model": "Ridge_G3",
+      "algorithm": "Ridge",
+      "group": "G3",
+      "weight": "month",
+      "parent": "Ridge_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_L",
+      "parameters": "[16, 64, 256, 4, 1, 0.1]"
+    },
+    {
+      "model": "Ridge_G4",
+      "algorithm": "Ridge",
+      "group": "G4",
+      "weight": "month",
+      "parent": "Ridge_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L",
+      "parameters": "[16, 64, 256, 4, 1, 0.1]"
+    },
+    {
+      "model": "Ridge_G5",
+      "algorithm": "Ridge",
+      "group": "G5",
+      "weight": "month",
+      "parent": "Ridge_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_Q",
+      "parameters": "[16, 64, 256, 4, 1, 0.1]"
+    },
+    {
+      "model": "Ridge_G6",
+      "algorithm": "Ridge",
+      "group": "G6",
+      "weight": "month",
+      "parent": "Ridge_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_R",
+      "parameters": "[16, 64, 256, 4, 1, 0.1]"
+    },
+    {
+      "model": "Ridge_G7",
+      "algorithm": "Ridge",
+      "group": "G7",
+      "weight": "month",
+      "parent": "Ridge_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_Q,anon_R",
+      "parameters": "[16, 64, 256, 4, 1, 0.1]"
+    },
+    {
+      "model": "Ridge_G8",
+      "algorithm": "Ridge",
+      "group": "G8",
+      "weight": "month",
+      "parent": "Ridge_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_B,anon_J",
+      "parameters": "[16, 64, 256, 4, 1, 0.1]"
+    },
+    {
+      "model": "Ridge_G9",
+      "algorithm": "Ridge",
+      "group": "G9",
+      "weight": "month",
+      "parent": "Ridge_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L,anon_Q,anon_R,anon_B,anon_J,anon_M,anon_E",
+      "parameters": "[16, 64, 256, 4, 1, 0.1]"
+    },
+    {
+      "model": "Ridge_G10",
+      "algorithm": "Ridge",
+      "group": "G10",
+      "weight": "month",
+      "parent": "Ridge_G0",
+      "features_or_pool": "ratio_cao_p2o5,ratio_so4_p2o5",
+      "parameters": "[16, 64, 256, 4, 1, 0.1]"
+    },
+    {
+      "model": "Ridge_H2",
+      "algorithm": "Ridge",
+      "group": "H2",
+      "weight": "month",
+      "parent": "Ridge_G1",
+      "features_or_pool": "A_proxy,anon_F,anon_L",
+      "parameters": "[16, 64, 256, 4, 1, 0.1]"
+    },
+    {
+      "model": "Ridge_Na",
+      "algorithm": "Ridge",
+      "group": "Na",
+      "weight": "month",
+      "parent": "Ridge_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_M",
+      "parameters": "[16, 64, 256, 4, 1, 0.1]"
+    },
+    {
+      "model": "Ridge_Cd",
+      "algorithm": "Ridge",
+      "group": "Cd",
+      "weight": "month",
+      "parent": "Ridge_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_E",
+      "parameters": "[16, 64, 256, 4, 1, 0.1]"
+    },
+    {
+      "model": "Ridge_RF",
+      "algorithm": "Ridge",
+      "group": "RF",
+      "weight": "month",
+      "parent": "Ridge_G2",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F",
+      "parameters": "[16, 64, 256, 4, 1, 0.1]"
+    },
+    {
+      "model": "Ridge_RL",
+      "algorithm": "Ridge",
+      "group": "RL",
+      "weight": "month",
+      "parent": "Ridge_G3",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_L",
+      "parameters": "[16, 64, 256, 4, 1, 0.1]"
+    },
+    {
+      "model": "Bayes_G0",
+      "algorithm": "Bayes",
+      "group": "G0",
+      "weight": "month",
+      "parent": "B2",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy",
+      "parameters": "[\"evidence\"]"
+    },
+    {
+      "model": "Bayes_G1",
+      "algorithm": "Bayes",
+      "group": "G1",
+      "weight": "month",
+      "parent": "Bayes_G0",
+      "features_or_pool": "A_proxy",
+      "parameters": "[\"evidence\"]"
+    },
+    {
+      "model": "Bayes_G2",
+      "algorithm": "Bayes",
+      "group": "G2",
+      "weight": "month",
+      "parent": "Bayes_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F",
+      "parameters": "[\"evidence\"]"
+    },
+    {
+      "model": "Bayes_G3",
+      "algorithm": "Bayes",
+      "group": "G3",
+      "weight": "month",
+      "parent": "Bayes_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_L",
+      "parameters": "[\"evidence\"]"
+    },
+    {
+      "model": "Bayes_G4",
+      "algorithm": "Bayes",
+      "group": "G4",
+      "weight": "month",
+      "parent": "Bayes_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L",
+      "parameters": "[\"evidence\"]"
+    },
+    {
+      "model": "Bayes_G5",
+      "algorithm": "Bayes",
+      "group": "G5",
+      "weight": "month",
+      "parent": "Bayes_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_Q",
+      "parameters": "[\"evidence\"]"
+    },
+    {
+      "model": "Bayes_G6",
+      "algorithm": "Bayes",
+      "group": "G6",
+      "weight": "month",
+      "parent": "Bayes_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_R",
+      "parameters": "[\"evidence\"]"
+    },
+    {
+      "model": "Bayes_G7",
+      "algorithm": "Bayes",
+      "group": "G7",
+      "weight": "month",
+      "parent": "Bayes_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_Q,anon_R",
+      "parameters": "[\"evidence\"]"
+    },
+    {
+      "model": "Bayes_G8",
+      "algorithm": "Bayes",
+      "group": "G8",
+      "weight": "month",
+      "parent": "Bayes_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_B,anon_J",
+      "parameters": "[\"evidence\"]"
+    },
+    {
+      "model": "Bayes_G9",
+      "algorithm": "Bayes",
+      "group": "G9",
+      "weight": "month",
+      "parent": "Bayes_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L,anon_Q,anon_R,anon_B,anon_J,anon_M,anon_E",
+      "parameters": "[\"evidence\"]"
+    },
+    {
+      "model": "Bayes_G10",
+      "algorithm": "Bayes",
+      "group": "G10",
+      "weight": "month",
+      "parent": "Bayes_G0",
+      "features_or_pool": "ratio_cao_p2o5,ratio_so4_p2o5",
+      "parameters": "[\"evidence\"]"
+    },
+    {
+      "model": "Bayes_H2",
+      "algorithm": "Bayes",
+      "group": "H2",
+      "weight": "month",
+      "parent": "Bayes_G1",
+      "features_or_pool": "A_proxy,anon_F,anon_L",
+      "parameters": "[\"evidence\"]"
+    },
+    {
+      "model": "PLS_G0",
+      "algorithm": "PLS",
+      "group": "G0",
+      "weight": "month",
+      "parent": "B2",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy",
+      "parameters": "[1, 2, 3]"
+    },
+    {
+      "model": "PLS_G1",
+      "algorithm": "PLS",
+      "group": "G1",
+      "weight": "month",
+      "parent": "PLS_G0",
+      "features_or_pool": "A_proxy",
+      "parameters": "[1, 2, 3]"
+    },
+    {
+      "model": "PLS_G2",
+      "algorithm": "PLS",
+      "group": "G2",
+      "weight": "month",
+      "parent": "PLS_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F",
+      "parameters": "[1, 2, 3]"
+    },
+    {
+      "model": "PLS_G3",
+      "algorithm": "PLS",
+      "group": "G3",
+      "weight": "month",
+      "parent": "PLS_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_L",
+      "parameters": "[1, 2, 3]"
+    },
+    {
+      "model": "PLS_G4",
+      "algorithm": "PLS",
+      "group": "G4",
+      "weight": "month",
+      "parent": "PLS_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L",
+      "parameters": "[1, 2, 3]"
+    },
+    {
+      "model": "PLS_G5",
+      "algorithm": "PLS",
+      "group": "G5",
+      "weight": "month",
+      "parent": "PLS_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_Q",
+      "parameters": "[1, 2, 3]"
+    },
+    {
+      "model": "PLS_G6",
+      "algorithm": "PLS",
+      "group": "G6",
+      "weight": "month",
+      "parent": "PLS_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_R",
+      "parameters": "[1, 2, 3]"
+    },
+    {
+      "model": "PLS_G7",
+      "algorithm": "PLS",
+      "group": "G7",
+      "weight": "month",
+      "parent": "PLS_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_Q,anon_R",
+      "parameters": "[1, 2, 3]"
+    },
+    {
+      "model": "PLS_G8",
+      "algorithm": "PLS",
+      "group": "G8",
+      "weight": "month",
+      "parent": "PLS_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_B,anon_J",
+      "parameters": "[1, 2, 3]"
+    },
+    {
+      "model": "PLS_G9",
+      "algorithm": "PLS",
+      "group": "G9",
+      "weight": "month",
+      "parent": "PLS_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L,anon_Q,anon_R,anon_B,anon_J,anon_M,anon_E",
+      "parameters": "[1, 2, 3]"
+    },
+    {
+      "model": "PLS_G10",
+      "algorithm": "PLS",
+      "group": "G10",
+      "weight": "month",
+      "parent": "PLS_G0",
+      "features_or_pool": "ratio_cao_p2o5,ratio_so4_p2o5",
+      "parameters": "[1, 2, 3]"
+    },
+    {
+      "model": "PLS_H2",
+      "algorithm": "PLS",
+      "group": "H2",
+      "weight": "month",
+      "parent": "PLS_G1",
+      "features_or_pool": "A_proxy,anon_F,anon_L",
+      "parameters": "[1, 2, 3]"
+    },
+    {
+      "model": "PCR_G0",
+      "algorithm": "PCR",
+      "group": "G0",
+      "weight": "month",
+      "parent": "B2",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy",
+      "parameters": "[1, 2, 3]"
+    },
+    {
+      "model": "PCR_G1",
+      "algorithm": "PCR",
+      "group": "G1",
+      "weight": "month",
+      "parent": "PCR_G0",
+      "features_or_pool": "A_proxy",
+      "parameters": "[1, 2, 3]"
+    },
+    {
+      "model": "PCR_G2",
+      "algorithm": "PCR",
+      "group": "G2",
+      "weight": "month",
+      "parent": "PCR_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F",
+      "parameters": "[1, 2, 3]"
+    },
+    {
+      "model": "PCR_G3",
+      "algorithm": "PCR",
+      "group": "G3",
+      "weight": "month",
+      "parent": "PCR_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_L",
+      "parameters": "[1, 2, 3]"
+    },
+    {
+      "model": "PCR_G4",
+      "algorithm": "PCR",
+      "group": "G4",
+      "weight": "month",
+      "parent": "PCR_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L",
+      "parameters": "[1, 2, 3]"
+    },
+    {
+      "model": "PCR_G5",
+      "algorithm": "PCR",
+      "group": "G5",
+      "weight": "month",
+      "parent": "PCR_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_Q",
+      "parameters": "[1, 2, 3]"
+    },
+    {
+      "model": "PCR_G6",
+      "algorithm": "PCR",
+      "group": "G6",
+      "weight": "month",
+      "parent": "PCR_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_R",
+      "parameters": "[1, 2, 3]"
+    },
+    {
+      "model": "PCR_G7",
+      "algorithm": "PCR",
+      "group": "G7",
+      "weight": "month",
+      "parent": "PCR_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_Q,anon_R",
+      "parameters": "[1, 2, 3]"
+    },
+    {
+      "model": "PCR_G8",
+      "algorithm": "PCR",
+      "group": "G8",
+      "weight": "month",
+      "parent": "PCR_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_B,anon_J",
+      "parameters": "[1, 2, 3]"
+    },
+    {
+      "model": "PCR_G9",
+      "algorithm": "PCR",
+      "group": "G9",
+      "weight": "month",
+      "parent": "PCR_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L,anon_Q,anon_R,anon_B,anon_J,anon_M,anon_E",
+      "parameters": "[1, 2, 3]"
+    },
+    {
+      "model": "PCR_G10",
+      "algorithm": "PCR",
+      "group": "G10",
+      "weight": "month",
+      "parent": "PCR_G0",
+      "features_or_pool": "ratio_cao_p2o5,ratio_so4_p2o5",
+      "parameters": "[1, 2, 3]"
+    },
+    {
+      "model": "PCR_H2",
+      "algorithm": "PCR",
+      "group": "H2",
+      "weight": "month",
+      "parent": "PCR_G1",
+      "features_or_pool": "A_proxy,anon_F,anon_L",
+      "parameters": "[1, 2, 3]"
+    },
+    {
+      "model": "Elastic_G0",
+      "algorithm": "Elastic",
+      "group": "G0",
+      "weight": "month",
+      "parent": "B2",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy",
+      "parameters": "[[0.002, 0.5], [0.002, 0.2], [0.0005, 0.5], [0.0005, 0.2]]"
+    },
+    {
+      "model": "Elastic_G1",
+      "algorithm": "Elastic",
+      "group": "G1",
+      "weight": "month",
+      "parent": "Elastic_G0",
+      "features_or_pool": "A_proxy",
+      "parameters": "[[0.002, 0.5], [0.002, 0.2], [0.0005, 0.5], [0.0005, 0.2]]"
+    },
+    {
+      "model": "Elastic_G2",
+      "algorithm": "Elastic",
+      "group": "G2",
+      "weight": "month",
+      "parent": "Elastic_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F",
+      "parameters": "[[0.002, 0.5], [0.002, 0.2], [0.0005, 0.5], [0.0005, 0.2]]"
+    },
+    {
+      "model": "Elastic_G3",
+      "algorithm": "Elastic",
+      "group": "G3",
+      "weight": "month",
+      "parent": "Elastic_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_L",
+      "parameters": "[[0.002, 0.5], [0.002, 0.2], [0.0005, 0.5], [0.0005, 0.2]]"
+    },
+    {
+      "model": "Elastic_G4",
+      "algorithm": "Elastic",
+      "group": "G4",
+      "weight": "month",
+      "parent": "Elastic_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L",
+      "parameters": "[[0.002, 0.5], [0.002, 0.2], [0.0005, 0.5], [0.0005, 0.2]]"
+    },
+    {
+      "model": "Elastic_G5",
+      "algorithm": "Elastic",
+      "group": "G5",
+      "weight": "month",
+      "parent": "Elastic_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_Q",
+      "parameters": "[[0.002, 0.5], [0.002, 0.2], [0.0005, 0.5], [0.0005, 0.2]]"
+    },
+    {
+      "model": "Elastic_G6",
+      "algorithm": "Elastic",
+      "group": "G6",
+      "weight": "month",
+      "parent": "Elastic_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_R",
+      "parameters": "[[0.002, 0.5], [0.002, 0.2], [0.0005, 0.5], [0.0005, 0.2]]"
+    },
+    {
+      "model": "Elastic_G7",
+      "algorithm": "Elastic",
+      "group": "G7",
+      "weight": "month",
+      "parent": "Elastic_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_Q,anon_R",
+      "parameters": "[[0.002, 0.5], [0.002, 0.2], [0.0005, 0.5], [0.0005, 0.2]]"
+    },
+    {
+      "model": "Elastic_G8",
+      "algorithm": "Elastic",
+      "group": "G8",
+      "weight": "month",
+      "parent": "Elastic_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_B,anon_J",
+      "parameters": "[[0.002, 0.5], [0.002, 0.2], [0.0005, 0.5], [0.0005, 0.2]]"
+    },
+    {
+      "model": "Elastic_G9",
+      "algorithm": "Elastic",
+      "group": "G9",
+      "weight": "month",
+      "parent": "Elastic_G0",
+      "features_or_pool": "p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L,anon_Q,anon_R,anon_B,anon_J,anon_M,anon_E",
+      "parameters": "[[0.002, 0.5], [0.002, 0.2], [0.0005, 0.5], [0.0005, 0.2]]"
+    },
+    {
+      "model": "Elastic_G10",
+      "algorithm": "Elastic",
+      "group": "G10",
+      "weight": "month",
+      "parent": "Elastic_G0",
+      "features_or_pool": "ratio_cao_p2o5,ratio_so4_p2o5",
+      "parameters": "[[0.002, 0.5], [0.002, 0.2], [0.0005, 0.5], [0.0005, 0.2]]"
+    },
+    {
+      "model": "Elastic_H2",
+      "algorithm": "Elastic",
+      "group": "H2",
+      "weight": "month",
+      "parent": "Elastic_G1",
+      "features_or_pool": "A_proxy,anon_F,anon_L",
+      "parameters": "[[0.002, 0.5], [0.002, 0.2], [0.0005, 0.5], [0.0005, 0.2]]"
+    },
+    {
+      "model": "Correction_H3",
+      "algorithm": "Residual",
+      "group": "H3",
+      "weight": "month",
+      "parent": "B2",
+      "features_or_pool": "anon_F,anon_L",
+      "parameters": "[16]"
+    },
+    {
+      "model": "Curve",
+      "algorithm": "Curve",
+      "group": "Curve",
+      "weight": "count",
+      "parent": "B3",
+      "features_or_pool": "A_proxy",
+      "parameters": "[16]"
+    }
+  ],
+  "retain": [
+    "B0",
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "B5",
+    "Ridge_G0",
+    "Ridge_G2",
+    "Ridge_G4",
+    "Ridge_G10",
+    "PCR_G0",
+    "PCR_G7",
+    "PCR_G9"
+  ],
+  "rules": "protocol.md"
+}

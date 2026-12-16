@@ -1,0 +1,287 @@
+month,group,family,reason,model,start,length,policy
+2021-07,D,Ridge,"removed ['Q', 'R']",,,,strict
+2021-07,D,Old,"removed ['Q', 'R']",,,,strict
+2021-07,D,PCR,"removed ['Q', 'R']",,,,strict
+2021-07,D,PLS,"removed ['Q', 'R']",,,,strict
+2021-07,D,Elastic,"removed ['Q', 'R']",,,,strict
+2021-07,D,Bayes,"removed ['Q', 'R']",,,,strict
+2021-07,E,Ridge,"removed ['Q', 'R', 'J', 'B', 'M']",,,,strict
+2021-07,E,Old,"removed ['Q', 'R', 'J', 'B', 'M']",,,,strict
+2021-07,E,PCR,"removed ['Q', 'R', 'J', 'B', 'M']",,,,strict
+2021-07,E,PLS,"removed ['Q', 'R', 'J', 'B', 'M']",,,,strict
+2021-07,E,Elastic,"removed ['Q', 'R', 'J', 'B', 'M']",,,,strict
+2021-07,E,Bayes,"removed ['Q', 'R', 'J', 'B', 'M']",,,,strict
+2021-07,ProxyWide,Ridge,removed ['R'],,,,strict
+2021-07,FreeWide,Ridge,removed ['R'],,,,strict
+2021-08,D,Ridge,removed ['R'],,,,strict
+2021-08,D,Old,removed ['R'],,,,strict
+2021-08,D,PCR,removed ['R'],,,,strict
+2021-08,D,PLS,removed ['R'],,,,strict
+2021-08,D,Elastic,removed ['R'],,,,strict
+2021-08,D,Bayes,removed ['R'],,,,strict
+2021-08,E,Ridge,"removed ['R', 'J', 'B', 'M']",,,,strict
+2021-08,E,Old,"removed ['R', 'J', 'B', 'M']",,,,strict
+2021-08,E,PCR,"removed ['R', 'J', 'B', 'M']",,,,strict
+2021-08,E,PLS,"removed ['R', 'J', 'B', 'M']",,,,strict
+2021-08,E,Elastic,"removed ['R', 'J', 'B', 'M']",,,,strict
+2021-08,E,Bayes,"removed ['R', 'J', 'B', 'M']",,,,strict
+2021-08,FreeWide,Ridge,removed ['R'],,,,strict
+2021-09,E,Ridge,"removed ['J', 'B', 'M']",,,,strict
+2021-09,E,Old,"removed ['J', 'B', 'M']",,,,strict
+2021-09,E,PCR,"removed ['J', 'B', 'M']",,,,strict
+2021-09,E,PLS,"removed ['J', 'B', 'M']",,,,strict
+2021-09,E,Elastic,"removed ['J', 'B', 'M']",,,,strict
+2021-09,E,Bayes,"removed ['J', 'B', 'M']",,,,strict
+2021-10,E,Ridge,"removed ['J', 'B']",,,,strict
+2021-10,E,Old,"removed ['J', 'B']",,,,strict
+2021-10,E,PCR,"removed ['J', 'B']",,,,strict
+2021-10,E,PLS,"removed ['J', 'B']",,,,strict
+2021-10,E,Elastic,"removed ['J', 'B']",,,,strict
+2021-10,E,Bayes,"removed ['J', 'B']",,,,strict
+2021-11,E,Ridge,"removed ['B', 'M']",,,,strict
+2021-11,E,Old,"removed ['B', 'M']",,,,strict
+2021-11,E,PCR,"removed ['B', 'M']",,,,strict
+2021-11,E,PLS,"removed ['B', 'M']",,,,strict
+2021-11,E,Elastic,"removed ['B', 'M']",,,,strict
+2021-11,E,Bayes,"removed ['B', 'M']",,,,strict
+2021-12,E,Ridge,removed ['M'],,,,strict
+2021-12,E,Old,removed ['M'],,,,strict
+2021-12,E,PCR,removed ['M'],,,,strict
+2021-12,E,PLS,removed ['M'],,,,strict
+2021-12,E,Elastic,removed ['M'],,,,strict
+2021-12,E,Bayes,removed ['M'],,,,strict
+2022-01,,,reduced after deletion,Ridge_D,2021-01,6.0,strict
+2022-01,,,reduced after deletion,Ridge_D,2021-07,6.0,strict
+2022-01,,,reduced after deletion,Ridge_ProxyWide,2021-07,6.0,strict
+2022-01,,,reduced after deletion,Ridge_FreeWide,2021-01,6.0,strict
+2022-01,,,reduced after deletion,Ridge_FreeWide,2021-07,6.0,strict
+2022-01,,,reduced after deletion,Old_D,2021-01,6.0,strict
+2022-01,,,reduced after deletion,Old_D,2021-07,6.0,strict
+2022-01,,,reduced after deletion,Elastic_D,2021-01,6.0,strict
+2022-01,,,reduced after deletion,Elastic_D,2021-07,6.0,strict
+2022-01,,,reduced after deletion,Bayes_D,2021-01,6.0,strict
+2022-01,,,reduced after deletion,Bayes_D,2021-07,6.0,strict
+2022-01,,,reduced after deletion,Bayes_E,2021-01,1.0,strict
+2022-01,,,reduced after deletion,Bayes_E,2021-02,1.0,strict
+2022-01,,,reduced after deletion,Bayes_E,2021-05,1.0,strict
+2022-01,,,reduced after deletion,Bayes_E,2021-07,1.0,strict
+2022-01,,,reduced after deletion,Bayes_E,2021-08,1.0,strict
+2022-01,,,reduced after deletion,Bayes_E,2021-09,1.0,strict
+2022-01,,,reduced after deletion,Bayes_E,2021-10,1.0,strict
+2022-01,,,reduced after deletion,Bayes_E,2021-11,1.0,strict
+2022-01,,,reduced after deletion,Bayes_E,2021-12,1.0,strict
+2022-01,,,reduced after deletion,Bayes_E,2021-01,6.0,strict
+2022-01,,,reduced after deletion,Bayes_E,2021-07,6.0,strict
+2022-02,,,reduced after deletion,Ridge_D,2021-01,6.0,strict
+2022-02,,,reduced after deletion,Ridge_D,2021-07,6.0,strict
+2022-02,,,reduced after deletion,Ridge_FreeWide,2021-07,6.0,strict
+2022-02,,,reduced after deletion,Old_D,2021-01,6.0,strict
+2022-02,,,reduced after deletion,Old_D,2021-07,6.0,strict
+2022-02,,,component limit,PCR_A,2021-01,6.0,strict
+2022-02,,,component limit,PCR_A,2021-07,6.0,strict
+2022-02,,,component limit,PCR_C,2021-01,6.0,strict
+2022-02,,,component limit,PCR_C,2021-07,6.0,strict
+2022-02,,,reduced after deletion,PCR_D,2021-01,6.0,strict
+2022-02,,,reduced after deletion,PCR_D,2021-07,6.0,strict
+2022-02,,,component limit,PCR_E,2021-01,6.0,strict
+2022-02,,,component limit,PCR_E,2021-07,6.0,strict
+2022-02,,,component limit,PLS_A,2021-01,6.0,strict
+2022-02,,,component limit,PLS_A,2021-07,6.0,strict
+2022-02,,,component limit,PLS_C,2021-01,6.0,strict
+2022-02,,,component limit,PLS_C,2021-07,6.0,strict
+2022-02,,,reduced after deletion,PLS_D,2021-01,6.0,strict
+2022-02,,,reduced after deletion,PLS_D,2021-07,6.0,strict
+2022-02,,,component limit,PLS_E,2021-01,6.0,strict
+2022-02,,,component limit,PLS_E,2021-07,6.0,strict
+2022-02,,,reduced after deletion,Elastic_D,2021-01,6.0,strict
+2022-02,,,reduced after deletion,Elastic_D,2021-07,6.0,strict
+2022-02,,,reduced after deletion,Bayes_D,2021-01,6.0,strict
+2022-02,,,reduced after deletion,Bayes_D,2021-07,6.0,strict
+2022-02,,,reduced after deletion,Bayes_E,2021-01,6.0,strict
+2022-02,,,reduced after deletion,Bayes_E,2021-07,6.0,strict
+2022-03,,,reduced after deletion,Ridge_D,2021-07,6.0,strict
+2022-03,,,reduced after deletion,Old_D,2021-07,6.0,strict
+2022-03,,,component limit,PCR_A,2021-01,6.0,strict
+2022-03,,,component limit,PCR_A,2021-07,6.0,strict
+2022-03,,,component limit,PCR_C,2021-01,6.0,strict
+2022-03,,,component limit,PCR_C,2021-07,6.0,strict
+2022-03,,,component limit,PCR_D,2021-01,6.0,strict
+2022-03,,,reduced after deletion,PCR_D,2021-07,6.0,strict
+2022-03,,,component limit,PCR_E,2021-01,6.0,strict
+2022-03,,,component limit,PCR_E,2021-07,6.0,strict
+2022-03,,,component limit,PLS_C,2021-01,6.0,strict
+2022-03,,,component limit,PLS_C,2021-07,6.0,strict
+2022-03,,,component limit,PLS_D,2021-01,6.0,strict
+2022-03,,,reduced after deletion,PLS_D,2021-07,6.0,strict
+2022-03,,,reduced after deletion,Elastic_D,2021-07,6.0,strict
+2022-03,,,reduced after deletion,Bayes_D,2021-07,6.0,strict
+2022-03,,,reduced after deletion,Bayes_E,2021-01,6.0,strict
+2022-03,,,reduced after deletion,Bayes_E,2021-07,6.0,strict
+2022-04,,,reduced after deletion,Bayes_E,2021-01,6.0,strict
+2022-04,,,reduced after deletion,Bayes_E,2021-07,6.0,strict
+2022-05,,,reduced after deletion,Ridge_E,2021-01,6.0,strict
+2022-05,,,reduced after deletion,Ridge_E,2021-07,6.0,strict
+2022-05,,,reduced after deletion,Old_E,2021-01,6.0,strict
+2022-05,,,reduced after deletion,Old_E,2021-07,6.0,strict
+2022-05,,,reduced after deletion,PCR_E,2021-01,6.0,strict
+2022-05,,,reduced after deletion,PCR_E,2021-07,6.0,strict
+2022-05,,,reduced after deletion,PLS_E,2021-01,6.0,strict
+2022-05,,,reduced after deletion,PLS_E,2021-07,6.0,strict
+2022-05,,,reduced after deletion,Elastic_E,2021-01,6.0,strict
+2022-05,,,reduced after deletion,Elastic_E,2021-07,6.0,strict
+2022-05,,,reduced after deletion,Bayes_E,2021-01,6.0,strict
+2022-05,,,reduced after deletion,Bayes_E,2021-07,6.0,strict
+2022-06,,,reduced after deletion,Ridge_E,2021-01,6.0,strict
+2022-06,,,reduced after deletion,Old_E,2021-01,6.0,strict
+2022-06,,,reduced after deletion,PCR_E,2021-01,6.0,strict
+2022-06,,,reduced after deletion,PLS_E,2021-01,6.0,strict
+2022-06,,,reduced after deletion,Elastic_E,2021-01,6.0,strict
+2022-06,,,reduced after deletion,Bayes_E,2021-01,6.0,strict
+2022-06,,,reduced after deletion,Adaptive,2021-01,6.0,strict
+2021-07,C,Ridge,removed ['R'],,,,context
+2021-07,C,Old,removed ['R'],,,,context
+2021-07,C,PCR,removed ['R'],,,,context
+2021-07,C,PLS,removed ['R'],,,,context
+2021-07,C,Elastic,removed ['R'],,,,context
+2021-07,C,Bayes,removed ['R'],,,,context
+2021-07,D,Ridge,"removed ['E', 'Q']",,,,context
+2021-07,D,Old,"removed ['E', 'Q']",,,,context
+2021-07,D,PCR,"removed ['E', 'Q']",,,,context
+2021-07,D,PLS,"removed ['E', 'Q']",,,,context
+2021-07,D,Elastic,"removed ['E', 'Q']",,,,context
+2021-07,D,Bayes,"removed ['E', 'Q']",,,,context
+2021-07,E,Ridge,"removed ['E', 'Q', 'J', 'B', 'M']",,,,context
+2021-07,E,Old,"removed ['E', 'Q', 'J', 'B', 'M']",,,,context
+2021-07,E,PCR,"removed ['E', 'Q', 'J', 'B', 'M']",,,,context
+2021-07,E,PLS,"removed ['E', 'Q', 'J', 'B', 'M']",,,,context
+2021-07,E,Elastic,"removed ['E', 'Q', 'J', 'B', 'M']",,,,context
+2021-07,E,Bayes,"removed ['E', 'Q', 'J', 'B', 'M']",,,,context
+2021-07,FreeWide,Ridge,removed ['R'],,,,context
+2021-08,D,Ridge,removed ['R'],,,,context
+2021-08,D,Old,removed ['R'],,,,context
+2021-08,D,PCR,removed ['R'],,,,context
+2021-08,D,PLS,removed ['R'],,,,context
+2021-08,D,Elastic,removed ['R'],,,,context
+2021-08,D,Bayes,removed ['R'],,,,context
+2021-08,E,Ridge,"removed ['R', 'J', 'B', 'M']",,,,context
+2021-08,E,Old,"removed ['R', 'J', 'B', 'M']",,,,context
+2021-08,E,PCR,"removed ['R', 'J', 'B', 'M']",,,,context
+2021-08,E,PLS,"removed ['R', 'J', 'B', 'M']",,,,context
+2021-08,E,Elastic,"removed ['R', 'J', 'B', 'M']",,,,context
+2021-08,E,Bayes,"removed ['R', 'J', 'B', 'M']",,,,context
+2021-08,FreeWide,Ridge,removed ['R'],,,,context
+2021-09,D,Ridge,removed ['R'],,,,context
+2021-09,D,Old,removed ['R'],,,,context
+2021-09,D,PCR,removed ['R'],,,,context
+2021-09,D,PLS,removed ['R'],,,,context
+2021-09,D,Elastic,removed ['R'],,,,context
+2021-09,D,Bayes,removed ['R'],,,,context
+2021-09,E,Ridge,"removed ['R', 'B', 'M']",,,,context
+2021-09,E,Old,"removed ['R', 'B', 'M']",,,,context
+2021-09,E,PCR,"removed ['R', 'B', 'M']",,,,context
+2021-09,E,PLS,"removed ['R', 'B', 'M']",,,,context
+2021-09,E,Elastic,"removed ['R', 'B', 'M']",,,,context
+2021-09,E,Bayes,"removed ['R', 'B', 'M']",,,,context
+2021-10,E,Ridge,"removed ['B', 'M']",,,,context
+2021-10,E,Old,"removed ['B', 'M']",,,,context
+2021-10,E,PCR,"removed ['B', 'M']",,,,context
+2021-10,E,PLS,"removed ['B', 'M']",,,,context
+2021-10,E,Elastic,"removed ['B', 'M']",,,,context
+2021-10,E,Bayes,"removed ['B', 'M']",,,,context
+2021-11,E,Ridge,removed ['B'],,,,context
+2021-11,E,Old,removed ['B'],,,,context
+2021-11,E,PCR,removed ['B'],,,,context
+2021-11,E,PLS,removed ['B'],,,,context
+2021-11,E,Elastic,removed ['B'],,,,context
+2021-11,E,Bayes,removed ['B'],,,,context
+2021-12,E,Ridge,removed ['M'],,,,context
+2021-12,E,Old,removed ['M'],,,,context
+2021-12,E,PCR,removed ['M'],,,,context
+2021-12,E,PLS,removed ['M'],,,,context
+2021-12,E,Elastic,removed ['M'],,,,context
+2021-12,E,Bayes,removed ['M'],,,,context
+2022-01,,,reduced after deletion,Ridge_C,2021-07,6.0,context
+2022-01,,,reduced after deletion,Ridge_ProxyWide,2021-01,6.0,context
+2022-01,,,reduced after deletion,Ridge_FreeWide,2021-01,6.0,context
+2022-01,,,reduced after deletion,Ridge_FreeWide,2021-07,6.0,context
+2022-01,,,reduced after deletion,Old_C,2021-07,6.0,context
+2022-01,,,reduced after deletion,Elastic_C,2021-07,6.0,context
+2022-01,,,reduced after deletion,Bayes_C,2021-07,6.0,context
+2022-01,,,reduced after deletion,Bayes_D,2021-01,6.0,context
+2022-01,,,reduced after deletion,Bayes_D,2021-07,6.0,context
+2022-01,,,reduced after deletion,Bayes_E,2021-01,1.0,context
+2022-01,,,reduced after deletion,Bayes_E,2021-02,1.0,context
+2022-01,,,reduced after deletion,Bayes_E,2021-03,1.0,context
+2022-01,,,reduced after deletion,Bayes_E,2021-05,1.0,context
+2022-01,,,reduced after deletion,Bayes_E,2021-06,1.0,context
+2022-01,,,reduced after deletion,Bayes_E,2021-08,1.0,context
+2022-01,,,reduced after deletion,Bayes_E,2021-09,1.0,context
+2022-01,,,reduced after deletion,Bayes_E,2021-12,1.0,context
+2022-01,,,reduced after deletion,Bayes_E,2021-01,6.0,context
+2022-01,,,reduced after deletion,Bayes_E,2021-07,6.0,context
+2022-02,,,reduced after deletion,Ridge_D,2021-01,6.0,context
+2022-02,,,reduced after deletion,Ridge_D,2021-07,6.0,context
+2022-02,,,reduced after deletion,Ridge_FreeWide,2021-01,6.0,context
+2022-02,,,reduced after deletion,Ridge_FreeWide,2021-07,6.0,context
+2022-02,,,reduced after deletion,Old_D,2021-01,6.0,context
+2022-02,,,reduced after deletion,Old_D,2021-07,6.0,context
+2022-02,,,component limit,PCR_A,2021-01,6.0,context
+2022-02,,,component limit,PCR_A,2021-07,6.0,context
+2022-02,,,component limit,PCR_C,2021-01,6.0,context
+2022-02,,,component limit,PCR_C,2021-07,6.0,context
+2022-02,,,reduced after deletion,PCR_D,2021-01,6.0,context
+2022-02,,,reduced after deletion,PCR_D,2021-07,6.0,context
+2022-02,,,component limit,PCR_E,2021-01,6.0,context
+2022-02,,,component limit,PCR_E,2021-07,6.0,context
+2022-02,,,component limit,PLS_A,2021-01,6.0,context
+2022-02,,,component limit,PLS_A,2021-07,6.0,context
+2022-02,,,component limit,PLS_C,2021-01,6.0,context
+2022-02,,,component limit,PLS_C,2021-07,6.0,context
+2022-02,,,reduced after deletion,PLS_D,2021-01,6.0,context
+2022-02,,,reduced after deletion,PLS_D,2021-07,6.0,context
+2022-02,,,component limit,PLS_E,2021-01,6.0,context
+2022-02,,,component limit,PLS_E,2021-07,6.0,context
+2022-02,,,reduced after deletion,Elastic_D,2021-01,6.0,context
+2022-02,,,reduced after deletion,Elastic_D,2021-07,6.0,context
+2022-02,,,reduced after deletion,Bayes_D,2021-01,6.0,context
+2022-02,,,reduced after deletion,Bayes_D,2021-07,6.0,context
+2022-02,,,reduced after deletion,Bayes_E,2021-01,6.0,context
+2022-02,,,reduced after deletion,Bayes_E,2021-07,6.0,context
+2022-03,,,reduced after deletion,Ridge_D,2021-07,6.0,context
+2022-03,,,reduced after deletion,Old_D,2021-07,6.0,context
+2022-03,,,component limit,PCR_A,2021-01,6.0,context
+2022-03,,,component limit,PCR_A,2021-07,6.0,context
+2022-03,,,component limit,PCR_C,2021-01,6.0,context
+2022-03,,,component limit,PCR_C,2021-07,6.0,context
+2022-03,,,component limit,PCR_D,2021-01,6.0,context
+2022-03,,,reduced after deletion,PCR_D,2021-07,6.0,context
+2022-03,,,component limit,PCR_E,2021-01,6.0,context
+2022-03,,,component limit,PCR_E,2021-07,6.0,context
+2022-03,,,component limit,PLS_C,2021-01,6.0,context
+2022-03,,,component limit,PLS_C,2021-07,6.0,context
+2022-03,,,reduced after deletion,PLS_D,2021-07,6.0,context
+2022-03,,,reduced after deletion,Elastic_D,2021-07,6.0,context
+2022-03,,,reduced after deletion,Bayes_D,2021-07,6.0,context
+2022-03,,,reduced after deletion,Bayes_E,2021-01,6.0,context
+2022-03,,,reduced after deletion,Bayes_E,2021-07,6.0,context
+2022-04,,,reduced after deletion,Bayes_E,2021-01,6.0,context
+2022-04,,,reduced after deletion,Bayes_E,2021-07,6.0,context
+2022-05,,,reduced after deletion,Ridge_E,2021-01,6.0,context
+2022-05,,,reduced after deletion,Ridge_E,2021-07,6.0,context
+2022-05,,,reduced after deletion,Old_E,2021-01,6.0,context
+2022-05,,,reduced after deletion,Old_E,2021-07,6.0,context
+2022-05,,,reduced after deletion,PCR_E,2021-01,6.0,context
+2022-05,,,reduced after deletion,PCR_E,2021-07,6.0,context
+2022-05,,,reduced after deletion,PLS_E,2021-01,6.0,context
+2022-05,,,reduced after deletion,PLS_E,2021-07,6.0,context
+2022-05,,,reduced after deletion,Elastic_E,2021-01,6.0,context
+2022-05,,,reduced after deletion,Elastic_E,2021-07,6.0,context
+2022-05,,,reduced after deletion,Bayes_E,2021-01,6.0,context
+2022-05,,,reduced after deletion,Bayes_E,2021-07,6.0,context
+2022-06,,,reduced after deletion,Ridge_E,2021-07,6.0,context
+2022-06,,,reduced after deletion,Old_E,2021-07,6.0,context
+2022-06,,,reduced after deletion,PCR_E,2021-07,6.0,context
+2022-06,,,reduced after deletion,PLS_E,2021-07,6.0,context
+2022-06,,,reduced after deletion,Elastic_E,2021-07,6.0,context
+2022-06,,,reduced after deletion,Bayes_E,2021-07,6.0,context
+2022-06,,,reduced after deletion,Adaptive,2021-07,6.0,context

@@ -1,0 +1,17 @@
+group,raw,features
+A,ODS,O D S
+B,ODSFL,O D S F L
+C,ODSEQR,O D S E Q R
+D,ODSFLEQR,O D S F L E Q R
+E,ODSFLEQRJBM,O D S F L E Q R J B M
+F_C,ODSC,O D S C
+F_G,ODSG,O D S G
+F_I,ODSI,O D S I
+F_K,ODSK,O D S K
+F_N,ODSN,O D S N
+F_P,ODSP,O D S P
+Proxy,ODS,proxy
+ProxyFL,ODSFL,proxy F L
+ProxyWide,ODSFLEQR,proxy F L E Q R
+Free,ODS,D/O S/O
+FreeWide,ODSFLEQR,D/O S/O F L E Q R
