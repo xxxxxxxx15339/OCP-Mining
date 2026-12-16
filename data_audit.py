@@ -21,6 +21,7 @@ from audit_config import (
     role,
 )
 from date_resolution import diagnostics, parse
+from development_book import development_book
 from mapping_registry import coverage as assess
 from report_io import begin, finish, write
 from target_reconstruction import enforce, reconstruct, summaries, xml_precision
@@ -703,8 +704,14 @@ def build() -> dict:
     for b, file in enumerate(FILES):
         digest = hashlib.sha256((ROOT / file).read_bytes()).hexdigest()
         with (
-            closing(openpyxl.load_workbook(ROOT / file)) as raw,
-            closing(openpyxl.load_workbook(ROOT / file, data_only=True)) as cached,
+            closing(
+                openpyxl.load_workbook(development_book() if b == 0 else ROOT / file)
+            ) as raw,
+            closing(
+                openpyxl.load_workbook(
+                    development_book() if b == 0 else ROOT / file, data_only=True
+                )
+            ) as cached,
         ):
             with ZipFile(ROOT / file) as archive:
                 links = [
@@ -823,7 +830,7 @@ def build() -> dict:
     )
     calendar = sorted(set().union(*counts.values()))
     outputs = {
-        "precision_check": xml_precision(ROOT / FILES[0], target_rows),
+        "precision_check": xml_precision(development_book(), target_rows),
         "target_audit": target_rows,
         "target_reconciliation_summary": summaries(target_rows),
         "workbook_inventory": inventory,

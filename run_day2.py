@@ -1,4 +1,4 @@
-"""Run from repository root with .venv/bin/python private/run_day2.py."""
+"""Run from repository root with .venv/bin/python run_day2.py."""
 
 import os
 

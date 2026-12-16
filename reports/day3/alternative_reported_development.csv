@@ -1,0 +1,23 @@
+model,MAE_2022H2_2023,offset,verified
+Baseline 1 (client avg),0.0157,all,False
+Baseline 2 (E1 + CaO/P2O5),0.0136,all,False
+Formula 1,0.0133,all,False
+"Formula 2 (E6/E9 only, no E11 here)",0.0145,all,False
+Model 1 (Ridge),0.0144,all,False
+Model 2 (Ensemble),0.0138,all,False
+"Model 2, 18 months",0.0129,all,False
+Date only,0.0157,all,False
+Model 2 + date,0.0139,all,False
+"Model 2, rocks shuffled (5 runs)",0.0266,all,False
+Same as last month,0.0102,all,False
+Baseline 1 (client avg),0.014,rec12,False
+Baseline 2 (E1 + CaO/P2O5),0.0119,rec12,False
+Formula 1,0.0111,rec12,False
+"Formula 2 (E6/E9 only, no E11 here)",0.0125,rec12,False
+Model 1 (Ridge),0.0119,rec12,False
+Model 2 (Ensemble),0.0113,rec12,False
+"Model 2, 18 months",0.0123,rec12,False
+Date only,0.014,rec12,False
+Model 2 + date,0.0113,rec12,False
+"Model 2, rocks shuffled (5 runs)",0.0251,rec12,False
+Same as last month,0.0102,rec12,False

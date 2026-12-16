@@ -10,7 +10,8 @@ from zipfile import ZipFile
 import openpyxl
 import pytest
 
-from audit_config import FILES, HERE, OUT, ROOT, VerificationError, digest, fingerprints
+from audit_config import FILES, HERE, ROOT, VerificationError, digest, fingerprints
+from development_book import development_book
 from report_io import write
 from target_reconstruction import enforce, reconcile, reconstruct
 from verify import read, receipts, verify_numerics, verify_temporal
@@ -39,7 +40,7 @@ from verify import read, receipts, verify_numerics, verify_temporal
 def test_corrupt_xlsx(tmp_path, mutation, reason):
     file = FILES[0]
     path = tmp_path / file
-    with ZipFile(ROOT / file) as src, ZipFile(path, "w") as dst:
+    with ZipFile(development_book()) as src, ZipFile(path, "w") as dst:
         for name in src.namelist():
             data = src.read(name)
             if name == "xl/worksheets/sheet3.xml":
@@ -135,7 +136,7 @@ def test_zero():
 )
 def test_bad_report(tmp_path, change, reason):
     for n in ("simulator_checks", "sensitivities"):
-        shutil.copy(OUT / (n + ".csv"), tmp_path)
+        shutil.copy(HERE / (n + ".csv"), tmp_path)
     name = (
         "sensitivities"
         if change.startswith("deriv") or change == "wrong_h"
@@ -186,7 +187,7 @@ def test_bad_report(tmp_path, change, reason):
 )
 def test_temporal_corruption(tmp_path, field, reason):
     for n in ("target_audit", "splits"):
-        rows = read(OUT, n)
+        rows = read(HERE, n)
         if field == n == "splits":
             rows[0]["block"] = "reserved"
         if field == n == "target_audit":
@@ -207,7 +208,7 @@ def test_stale(tmp_path):
     (tmp_path / ".execution.json").write_text(
         '{"audit":{"simulator_checks.csv":"old"},"started":0}'
     )
-    shutil.copy(OUT / "simulator_checks.csv", tmp_path)
+    shutil.copy(HERE / "simulator_checks.csv", tmp_path)
     with pytest.raises(VerificationError, match="stale"):
         receipts(tmp_path, set())
 
@@ -240,7 +241,7 @@ def test_optimized_failure(tmp_path):
 )
 def test_more_temporal_corruption(tmp_path, case, reason):
     for name in ("splits", "target_audit"):
-        rows = read(OUT, name)
+        rows = read(HERE, name)
         if name == "splits":
             if case == "split_loss":
                 rows.pop()
@@ -283,7 +284,7 @@ def test_intersection_corruption(tmp_path, name, field, match):
         "simulator_eligibility",
         "mapping_registry",
     ):
-        shutil.copy(OUT / (n + ".csv"), tmp_path)
+        shutil.copy(HERE / (n + ".csv"), tmp_path)
     rows = read(tmp_path, name)
     if name == "coverage_funnel":
         next(r for r in rows if r["stage"] == "has_numeric_chemistry")[field] = "12"
@@ -304,7 +305,7 @@ def test_intersection_corruption(tmp_path, name, field, match):
 
 def test_reserved_caches_never_used():
     books = [
-        openpyxl.load_workbook(ROOT / FILES[0], data_only=b) for b in (False, True)
+        openpyxl.load_workbook(development_book(), data_only=b) for b in (False, True)
     ]
     try:
         src, cache = [w["Hist Cs_"] for w in books]
@@ -321,7 +322,7 @@ def test_reserved_caches_never_used():
 
 def test_merged_development_rejected():
     books = [
-        openpyxl.load_workbook(ROOT / FILES[0], data_only=b) for b in (False, True)
+        openpyxl.load_workbook(development_book(), data_only=b) for b in (False, True)
     ]
     try:
         src, cache = [w["Hist Cs_"] for w in books]

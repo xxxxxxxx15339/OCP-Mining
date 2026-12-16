@@ -6,7 +6,8 @@ from pathlib import Path
 
 import openpyxl
 
-from audit_config import ATOL, CASES, FILES, OUT, ROOT, require
+from audit_config import ATOL, CASES, OUT, require
+from development_book import development_book
 from report_io import begin, finish, write
 from simulator import sensitivities, simulate
 
@@ -20,9 +21,9 @@ def calculate(out: Path = OUT) -> dict:
 
 
 def recalculate(out: Path, stack) -> dict:
-    src = openpyxl.load_workbook(ROOT / FILES[0])["Cs ACS SIMULATOR"]
+    src = openpyxl.load_workbook(development_book())["Cs ACS SIMULATOR"]
     stack.callback(src.parent.close)
-    cache = openpyxl.load_workbook(ROOT / FILES[0], data_only=True)[src.title]
+    cache = openpyxl.load_workbook(development_book(), data_only=True)[src.title]
     stack.callback(cache.parent.close)
     expected = {"C6": "=IF(C5<0.6,32,IF(C5<=0.8,35,38))"}
     for c in "BC":

@@ -1,0 +1,957 @@
+policy,alias,feature,target,controls,n,r,timing
+strict,anon_B,Al2O3?,Cs,P+Ca,36,-0.24621315338668667,same month
+strict,anon_B,Al2O3?,client_centered,P+Ca,36,-0.23071710001835222,same month
+strict,anon_B,Al2O3?,Cs,core,36,-0.24405312703686574,same month
+strict,anon_B,Al2O3?,client_centered,core,36,-0.22785293050011046,same month
+strict,anon_B,Al2O3?,Cs,trend+history,36,0.29204530347763796,same month
+strict,anon_B,Al2O3?,client_centered,trend+history,36,0.30805964161228794,same month
+strict,anon_B,Al2O3?,Cs,core+trend+history,36,-0.1498493209507895,same month
+strict,anon_B,Al2O3?,client_centered,core+trend+history,36,-0.12736899460651765,same month
+strict,anon_B,Al2O3?,A1 OOS residual,none,24,0.02477015663045423,L1-C1
+strict,anon_B,Al2O3?,B7 OOS residual,none,24,0.23545443959885112,L1-C1
+strict,anon_B,Al2O3?,A1 OOS residual,none,24,0.019483197546642534,L2-C1
+strict,anon_B,Al2O3?,B7 OOS residual,none,24,0.23649572937984134,L2-C1
+strict,anon_B,Al2O3?,A1 OOS residual,none,24,0.2873887303257691,L2-C2
+strict,anon_B,Al2O3?,B7 OOS residual,none,24,0.3213527726551626,L2-C2
+strict,anon_C,As?,Cs,P+Ca,36,0.31920319703770417,same month
+strict,anon_C,As?,client_centered,P+Ca,36,0.33275174291104637,same month
+strict,anon_C,As?,Cs,core,36,0.321218786085037,same month
+strict,anon_C,As?,client_centered,core,36,0.3347332266288615,same month
+strict,anon_C,As?,Cs,trend+history,36,-0.47732764598767674,same month
+strict,anon_C,As?,client_centered,trend+history,36,-0.4688465610226943,same month
+strict,anon_C,As?,Cs,core+trend+history,36,-0.3497410300713111,same month
+strict,anon_C,As?,client_centered,core+trend+history,36,-0.33001614728418355,same month
+strict,anon_C,As?,A1 OOS residual,none,24,-0.1776992501633943,L1-C1
+strict,anon_C,As?,B7 OOS residual,none,24,-0.2151629901330455,L1-C1
+strict,anon_C,As?,A1 OOS residual,none,24,-0.20600408263977932,L2-C1
+strict,anon_C,As?,B7 OOS residual,none,24,-0.25471483567229203,L2-C1
+strict,anon_C,As?,A1 OOS residual,none,24,-0.28930876727619087,L2-C2
+strict,anon_C,As?,B7 OOS residual,none,24,-0.2609643880251443,L2-C2
+strict,cao_proxy,CaO_raw,Cs,trend+history,36,-0.6623794066505765,same month
+strict,cao_proxy,CaO_raw,client_centered,trend+history,36,-0.6695064923363423,same month
+strict,cao_proxy,CaO_raw,A1 OOS residual,none,24,-0.07651213714120993,L1-C1
+strict,cao_proxy,CaO_raw,B7 OOS residual,none,24,-0.1862726261771065,L1-C1
+strict,cao_proxy,CaO_raw,A1 OOS residual,none,24,-0.11517001803723516,L2-C1
+strict,cao_proxy,CaO_raw,B7 OOS residual,none,24,-0.37353749503060873,L2-C1
+strict,cao_proxy,CaO_raw,A1 OOS residual,none,24,-0.32515461423033115,L2-C2
+strict,cao_proxy,CaO_raw,B7 OOS residual,none,24,-0.3121247739634057,L2-C2
+strict,anon_E,Cd?,Cs,P+Ca,36,-0.39748972605730754,same month
+strict,anon_E,Cd?,client_centered,P+Ca,36,-0.39714252839126096,same month
+strict,anon_E,Cd?,Cs,core,36,-0.38393097345732374,same month
+strict,anon_E,Cd?,client_centered,core,36,-0.3837103000027781,same month
+strict,anon_E,Cd?,Cs,trend+history,36,0.3709149745592964,same month
+strict,anon_E,Cd?,client_centered,trend+history,36,0.3772305173866477,same month
+strict,anon_E,Cd?,Cs,core+trend+history,36,-0.19223763383333872,same month
+strict,anon_E,Cd?,client_centered,core+trend+history,36,-0.19033203817324376,same month
+strict,anon_E,Cd?,A1 OOS residual,none,24,0.17533980658069248,L1-C1
+strict,anon_E,Cd?,B7 OOS residual,none,24,0.390395884228856,L1-C1
+strict,anon_E,Cd?,A1 OOS residual,none,24,0.19064961499386177,L2-C1
+strict,anon_E,Cd?,B7 OOS residual,none,24,0.5353472176751848,L2-C1
+strict,anon_E,Cd?,A1 OOS residual,none,24,0.46009834130801297,L2-C2
+strict,anon_E,Cd?,B7 OOS residual,none,24,0.3317941820579371,L2-C2
+strict,anon_F,CO2?,Cs,P+Ca,36,0.06609679634753513,same month
+strict,anon_F,CO2?,client_centered,P+Ca,36,0.055459885776126754,same month
+strict,anon_F,CO2?,Cs,core,36,0.11641293641949155,same month
+strict,anon_F,CO2?,client_centered,core,36,0.10325875528290555,same month
+strict,anon_F,CO2?,Cs,trend+history,36,0.6860085778322552,same month
+strict,anon_F,CO2?,client_centered,trend+history,36,0.685693451331165,same month
+strict,anon_F,CO2?,Cs,core+trend+history,36,0.19526415456852173,same month
+strict,anon_F,CO2?,client_centered,core+trend+history,36,0.17736058623830317,same month
+strict,anon_F,CO2?,A1 OOS residual,none,24,0.14860837486742196,L1-C1
+strict,anon_F,CO2?,B7 OOS residual,none,24,0.3676309467054736,L1-C1
+strict,anon_F,CO2?,A1 OOS residual,none,24,0.1814821138229295,L2-C1
+strict,anon_F,CO2?,B7 OOS residual,none,24,0.5510213580504506,L2-C1
+strict,anon_F,CO2?,A1 OOS residual,none,24,0.40893550380460797,L2-C2
+strict,anon_F,CO2?,B7 OOS residual,none,24,0.3773539689823497,L2-C2
+strict,anon_G,Cr?,Cs,P+Ca,36,-0.21796371902397818,same month
+strict,anon_G,Cr?,client_centered,P+Ca,36,-0.22211457980930643,same month
+strict,anon_G,Cr?,Cs,core,36,-0.11545576815070324,same month
+strict,anon_G,Cr?,client_centered,core,36,-0.12517186399094052,same month
+strict,anon_G,Cr?,Cs,trend+history,36,-0.023152972755016522,same month
+strict,anon_G,Cr?,client_centered,trend+history,36,-0.02911132607353878,same month
+strict,anon_G,Cr?,Cs,core+trend+history,36,-0.29404192551783065,same month
+strict,anon_G,Cr?,client_centered,core+trend+history,36,-0.3113971273442728,same month
+strict,anon_G,Cr?,A1 OOS residual,none,24,-0.1576744328454705,L1-C1
+strict,anon_G,Cr?,B7 OOS residual,none,24,-0.027123186290696266,L1-C1
+strict,anon_G,Cr?,A1 OOS residual,none,24,-0.1746121159018684,L2-C1
+strict,anon_G,Cr?,B7 OOS residual,none,24,-0.10999302199345413,L2-C1
+strict,anon_G,Cr?,A1 OOS residual,none,24,0.011674070890963055,L2-C2
+strict,anon_G,Cr?,B7 OOS residual,none,24,-0.06668040649202436,L2-C2
+strict,anon_H,Density?,Cs,P+Ca,36,0.08730403324192001,same month
+strict,anon_H,Density?,client_centered,P+Ca,36,0.07515613855593678,same month
+strict,anon_H,Density?,Cs,core,36,-0.1450858908329178,same month
+strict,anon_H,Density?,client_centered,core,36,-0.1528135218235609,same month
+strict,anon_H,Density?,Cs,trend+history,36,-0.14134739121692236,same month
+strict,anon_H,Density?,client_centered,trend+history,36,-0.15035432142710808,same month
+strict,anon_H,Density?,Cs,core+trend+history,36,0.08725659608939762,same month
+strict,anon_H,Density?,client_centered,core+trend+history,36,0.07965472999808075,same month
+strict,anon_H,Density?,A1 OOS residual,none,24,0.029225935964994936,L1-C1
+strict,anon_H,Density?,B7 OOS residual,none,24,0.06362787414490106,L1-C1
+strict,anon_H,Density?,A1 OOS residual,none,24,0.028647977733758587,L2-C1
+strict,anon_H,Density?,B7 OOS residual,none,24,0.07111128504346347,L2-C1
+strict,anon_H,Density?,A1 OOS residual,none,24,-0.12848977023502786,L2-C2
+strict,anon_H,Density?,B7 OOS residual,none,24,0.13043678395527916,L2-C2
+strict,anon_I,Fluoride?,Cs,P+Ca,36,0.26447149222094973,same month
+strict,anon_I,Fluoride?,client_centered,P+Ca,36,0.2607311669868108,same month
+strict,anon_I,Fluoride?,Cs,core,36,0.16283642527996342,same month
+strict,anon_I,Fluoride?,client_centered,core,36,0.16363784069599988,same month
+strict,anon_I,Fluoride?,Cs,trend+history,36,-0.030545628047338777,same month
+strict,anon_I,Fluoride?,client_centered,trend+history,36,-0.0331916906563416,same month
+strict,anon_I,Fluoride?,Cs,core+trend+history,36,0.06801031754128345,same month
+strict,anon_I,Fluoride?,client_centered,core+trend+history,36,0.06966876289604823,same month
+strict,anon_I,Fluoride?,A1 OOS residual,none,24,0.20235974416560518,L1-C1
+strict,anon_I,Fluoride?,B7 OOS residual,none,24,0.19984948503765057,L1-C1
+strict,anon_I,Fluoride?,A1 OOS residual,none,24,0.19734064381899064,L2-C1
+strict,anon_I,Fluoride?,B7 OOS residual,none,24,0.1760028595672911,L2-C1
+strict,anon_I,Fluoride?,A1 OOS residual,none,24,0.10760713793868222,L2-C2
+strict,anon_I,Fluoride?,B7 OOS residual,none,24,0.1671227349526621,L2-C2
+strict,anon_J,Fe2O3?,Cs,P+Ca,36,-0.23277571279547624,same month
+strict,anon_J,Fe2O3?,client_centered,P+Ca,36,-0.2287404569346129,same month
+strict,anon_J,Fe2O3?,Cs,core,36,-0.2279666817820542,same month
+strict,anon_J,Fe2O3?,client_centered,core,36,-0.22371475278271047,same month
+strict,anon_J,Fe2O3?,Cs,trend+history,36,0.16738844145709067,same month
+strict,anon_J,Fe2O3?,client_centered,trend+history,36,0.17287963207318863,same month
+strict,anon_J,Fe2O3?,Cs,core+trend+history,36,-0.20834136334012335,same month
+strict,anon_J,Fe2O3?,client_centered,core+trend+history,36,-0.20432458398986147,same month
+strict,anon_J,Fe2O3?,A1 OOS residual,none,24,-0.0030272195225680156,L1-C1
+strict,anon_J,Fe2O3?,B7 OOS residual,none,24,0.1703023204085673,L1-C1
+strict,anon_J,Fe2O3?,A1 OOS residual,none,24,0.016003059893856995,L2-C1
+strict,anon_J,Fe2O3?,B7 OOS residual,none,24,0.28951113118037314,L2-C1
+strict,anon_J,Fe2O3?,A1 OOS residual,none,24,0.2640869676670447,L2-C2
+strict,anon_J,Fe2O3?,B7 OOS residual,none,24,0.2928056011014911,L2-C2
+strict,anon_K,K2O?,Cs,P+Ca,36,-0.0039271572497249175,same month
+strict,anon_K,K2O?,client_centered,P+Ca,36,0.026885011425832217,same month
+strict,anon_K,K2O?,Cs,core,36,-0.04457076806733666,same month
+strict,anon_K,K2O?,client_centered,core,36,-0.010828587210319745,same month
+strict,anon_K,K2O?,Cs,trend+history,36,0.06287879578568674,same month
+strict,anon_K,K2O?,client_centered,trend+history,36,0.09267244859634476,same month
+strict,anon_K,K2O?,Cs,core+trend+history,36,-0.1525688530820221,same month
+strict,anon_K,K2O?,client_centered,core+trend+history,36,-0.10677630140691223,same month
+strict,anon_K,K2O?,A1 OOS residual,none,24,0.019324758115277334,L1-C1
+strict,anon_K,K2O?,B7 OOS residual,none,24,0.06932746432290986,L1-C1
+strict,anon_K,K2O?,A1 OOS residual,none,24,0.011917284837574225,L2-C1
+strict,anon_K,K2O?,B7 OOS residual,none,24,0.10650911277304283,L2-C1
+strict,anon_K,K2O?,A1 OOS residual,none,24,0.2166946378075105,L2-C2
+strict,anon_K,K2O?,B7 OOS residual,none,24,0.18883458832593003,L2-C2
+strict,anon_L,MgO?,Cs,P+Ca,36,-0.07013669656149998,same month
+strict,anon_L,MgO?,client_centered,P+Ca,36,-0.07537287199765366,same month
+strict,anon_L,MgO?,Cs,core,36,-0.14741242537175353,same month
+strict,anon_L,MgO?,client_centered,core,36,-0.1500012491771822,same month
+strict,anon_L,MgO?,Cs,trend+history,36,0.5225047125545261,same month
+strict,anon_L,MgO?,client_centered,trend+history,36,0.5223188515081234,same month
+strict,anon_L,MgO?,Cs,core+trend+history,36,-0.07885570898040872,same month
+strict,anon_L,MgO?,client_centered,core+trend+history,36,-0.0849774122093456,same month
+strict,anon_L,MgO?,A1 OOS residual,none,24,-0.2337638120338031,L1-C1
+strict,anon_L,MgO?,B7 OOS residual,none,24,0.06615643029067045,L1-C1
+strict,anon_L,MgO?,A1 OOS residual,none,24,-0.2464937774374604,L2-C1
+strict,anon_L,MgO?,B7 OOS residual,none,24,0.04328089632540566,L2-C1
+strict,anon_L,MgO?,A1 OOS residual,none,24,0.12824001433875498,L2-C2
+strict,anon_L,MgO?,B7 OOS residual,none,24,0.21003920710987836,L2-C2
+strict,anon_M,Na2O?,Cs,P+Ca,36,-0.08907710356596428,same month
+strict,anon_M,Na2O?,client_centered,P+Ca,36,-0.08948619495174173,same month
+strict,anon_M,Na2O?,Cs,core,36,-0.041662590884783884,same month
+strict,anon_M,Na2O?,client_centered,core,36,-0.043906850458216386,same month
+strict,anon_M,Na2O?,Cs,trend+history,36,-0.3615921522967814,same month
+strict,anon_M,Na2O?,client_centered,trend+history,36,-0.363819966966687,same month
+strict,anon_M,Na2O?,Cs,core+trend+history,36,-0.08666367801220806,same month
+strict,anon_M,Na2O?,client_centered,core+trend+history,36,-0.08816576094635332,same month
+strict,anon_M,Na2O?,A1 OOS residual,none,24,0.22576921179895365,L1-C1
+strict,anon_M,Na2O?,B7 OOS residual,none,24,0.32975994036917977,L1-C1
+strict,anon_M,Na2O?,A1 OOS residual,none,24,0.17727527277541352,L2-C1
+strict,anon_M,Na2O?,B7 OOS residual,none,24,0.2263209628879592,L2-C1
+strict,anon_M,Na2O?,A1 OOS residual,none,24,0.22709446404073944,L2-C2
+strict,anon_M,Na2O?,B7 OOS residual,none,24,0.2781685048266351,L2-C2
+strict,anon_N,Ni?,Cs,P+Ca,36,0.10428707709404918,same month
+strict,anon_N,Ni?,client_centered,P+Ca,36,0.12341074616350228,same month
+strict,anon_N,Ni?,Cs,core,36,0.1516571081906257,same month
+strict,anon_N,Ni?,client_centered,core,36,0.16970237812952,same month
+strict,anon_N,Ni?,Cs,trend+history,36,0.2447558594738304,same month
+strict,anon_N,Ni?,client_centered,trend+history,36,0.2606939890330038,same month
+strict,anon_N,Ni?,Cs,core+trend+history,36,-0.129349675153708,same month
+strict,anon_N,Ni?,client_centered,core+trend+history,36,-0.10615584112505819,same month
+strict,anon_N,Ni?,A1 OOS residual,none,24,-0.31111725260102535,L1-C1
+strict,anon_N,Ni?,B7 OOS residual,none,24,-0.2797635780597684,L1-C1
+strict,anon_N,Ni?,A1 OOS residual,none,24,-0.2872689407919065,L2-C1
+strict,anon_N,Ni?,B7 OOS residual,none,24,-0.054231668238956594,L2-C1
+strict,anon_N,Ni?,A1 OOS residual,none,24,0.11026408930831862,L2-C2
+strict,anon_N,Ni?,B7 OOS residual,none,24,-0.09797444752031674,L2-C2
+strict,p2o5_proxy,P2O5_raw,Cs,trend+history,36,-0.7158121104876713,same month
+strict,p2o5_proxy,P2O5_raw,client_centered,trend+history,36,-0.7218269574305625,same month
+strict,p2o5_proxy,P2O5_raw,A1 OOS residual,none,24,-0.04460430789576197,L1-C1
+strict,p2o5_proxy,P2O5_raw,B7 OOS residual,none,24,-0.3239414350969918,L1-C1
+strict,p2o5_proxy,P2O5_raw,A1 OOS residual,none,24,-0.07329577470020672,L2-C1
+strict,p2o5_proxy,P2O5_raw,B7 OOS residual,none,24,-0.4954358740090758,L2-C1
+strict,p2o5_proxy,P2O5_raw,A1 OOS residual,none,24,-0.4212207517352838,L2-C2
+strict,p2o5_proxy,P2O5_raw,B7 OOS residual,none,24,-0.3656890991709904,L2-C2
+strict,anon_P,Pb?,Cs,P+Ca,36,0.13733130098587318,same month
+strict,anon_P,Pb?,client_centered,P+Ca,36,0.14853176820015207,same month
+strict,anon_P,Pb?,Cs,core,36,0.1544904167733608,same month
+strict,anon_P,Pb?,client_centered,core,36,0.16521745839802254,same month
+strict,anon_P,Pb?,Cs,trend+history,36,-0.18052169235997018,same month
+strict,anon_P,Pb?,client_centered,trend+history,36,-0.1733856893504262,same month
+strict,anon_P,Pb?,Cs,core+trend+history,36,0.11497526344003409,same month
+strict,anon_P,Pb?,client_centered,core+trend+history,36,0.13233770354548988,same month
+strict,anon_P,Pb?,A1 OOS residual,none,24,-0.37628484050025,L1-C1
+strict,anon_P,Pb?,B7 OOS residual,none,24,-0.3175225588407013,L1-C1
+strict,anon_P,Pb?,A1 OOS residual,none,24,-0.36181229148726274,L2-C1
+strict,anon_P,Pb?,B7 OOS residual,none,24,-0.19572282099662097,L2-C1
+strict,anon_P,Pb?,A1 OOS residual,none,24,-0.29875409247684204,L2-C2
+strict,anon_P,Pb?,B7 OOS residual,none,24,-0.3501329496318455,L2-C2
+strict,anon_Q,Si_reactive?,Cs,P+Ca,33,0.1699575921660363,same month
+strict,anon_Q,Si_reactive?,client_centered,P+Ca,33,0.19105684574228995,same month
+strict,anon_Q,Si_reactive?,Cs,core,33,0.3664733857840824,same month
+strict,anon_Q,Si_reactive?,client_centered,core,33,0.38423807757856826,same month
+strict,anon_Q,Si_reactive?,Cs,trend+history,33,-0.06675387041814844,same month
+strict,anon_Q,Si_reactive?,client_centered,trend+history,33,-0.05025333027652694,same month
+strict,anon_Q,Si_reactive?,Cs,core+trend+history,33,-0.08006858862660406,same month
+strict,anon_Q,Si_reactive?,client_centered,core+trend+history,33,-0.05420007747945688,same month
+strict,anon_Q,Si_reactive?,Cs,core+other_silica,33,0.25428951836555946,same month
+strict,anon_Q,Si_reactive?,client_centered,core+other_silica,33,0.2694025626610337,same month
+strict,anon_Q,Si_reactive?,A1 OOS residual,none,21,-0.39984782482855086,L1-C1
+strict,anon_Q,Si_reactive?,B7 OOS residual,none,21,-0.518648113154325,L1-C1
+strict,anon_Q,Si_reactive?,A1 OOS residual,none,21,-0.41715319324003064,L2-C1
+strict,anon_Q,Si_reactive?,B7 OOS residual,none,21,-0.44608548619783833,L2-C1
+strict,anon_Q,Si_reactive?,A1 OOS residual,none,21,-0.5340893408478438,L2-C2
+strict,anon_Q,Si_reactive?,B7 OOS residual,none,21,-0.596172763554769,L2-C2
+strict,anon_R,Si_total?,Cs,P+Ca,35,0.0995793365842242,same month
+strict,anon_R,Si_total?,client_centered,P+Ca,35,0.11459597672174918,same month
+strict,anon_R,Si_total?,Cs,core,35,0.2470139886225746,same month
+strict,anon_R,Si_total?,client_centered,core,35,0.25883398011291636,same month
+strict,anon_R,Si_total?,Cs,trend+history,35,0.17512065300058446,same month
+strict,anon_R,Si_total?,client_centered,trend+history,35,0.18568738454849143,same month
+strict,anon_R,Si_total?,Cs,core+trend+history,35,-0.20187338790006562,same month
+strict,anon_R,Si_total?,client_centered,core+trend+history,35,-0.1889368492072941,same month
+strict,anon_R,Si_total?,Cs,core+other_silica,33,0.05039382843045319,same month
+strict,anon_R,Si_total?,client_centered,core+other_silica,33,0.050344055187027906,same month
+strict,anon_R,Si_total?,A1 OOS residual,none,23,-0.48521663032637224,L1-C1
+strict,anon_R,Si_total?,B7 OOS residual,none,23,-0.18872948349222074,L1-C1
+strict,anon_R,Si_total?,A1 OOS residual,none,23,-0.4596635906370926,L2-C1
+strict,anon_R,Si_total?,B7 OOS residual,none,23,-0.1331129204317381,L2-C1
+strict,anon_R,Si_total?,A1 OOS residual,none,23,0.07869385692024325,L2-C2
+strict,anon_R,Si_total?,B7 OOS residual,none,23,-0.026095834746458924,L2-C2
+strict,rock_so4_proxy,Rock_SO4_raw,Cs,P+Ca,36,-0.2529377162712322,same month
+strict,rock_so4_proxy,Rock_SO4_raw,client_centered,P+Ca,36,-0.24363289086873507,same month
+strict,rock_so4_proxy,Rock_SO4_raw,Cs,trend+history,36,-0.31753378952210287,same month
+strict,rock_so4_proxy,Rock_SO4_raw,client_centered,trend+history,36,-0.3134576541583299,same month
+strict,rock_so4_proxy,Rock_SO4_raw,A1 OOS residual,none,24,0.021313833794066362,L1-C1
+strict,rock_so4_proxy,Rock_SO4_raw,B7 OOS residual,none,24,-0.04889949646648426,L1-C1
+strict,rock_so4_proxy,Rock_SO4_raw,A1 OOS residual,none,24,-0.010206453491901506,L2-C1
+strict,rock_so4_proxy,Rock_SO4_raw,B7 OOS residual,none,24,-0.21504531771733332,L2-C1
+strict,rock_so4_proxy,Rock_SO4_raw,A1 OOS residual,none,24,0.03376066023328371,L2-C2
+strict,rock_so4_proxy,Rock_SO4_raw,B7 OOS residual,none,24,-0.09901880976946491,L2-C2
+strict,anon_T,sup_10?,Cs,P+Ca,15,-0.4879380392057192,same month
+strict,anon_T,sup_10?,client_centered,P+Ca,15,-0.4879380392057266,same month
+strict,anon_T,sup_10?,Cs,core,15,-0.6346538148482868,same month
+strict,anon_T,sup_10?,client_centered,core,15,-0.6346538148483006,same month
+strict,anon_T,sup_10?,Cs,trend+history,15,0.13927466850884623,same month
+strict,anon_T,sup_10?,client_centered,trend+history,15,0.13927466850884307,same month
+strict,anon_T,sup_10?,Cs,core+trend+history,15,-0.11839959269218787,same month
+strict,anon_T,sup_10?,client_centered,core+trend+history,15,-0.11839959269220215,same month
+strict,anon_T,sup_10?,A1 OOS residual,none,6,0.446632851685159,L1-C1
+strict,anon_T,sup_10?,B7 OOS residual,none,6,0.36694360318957303,L1-C1
+strict,anon_T,sup_10?,A1 OOS residual,none,6,0.45922390824516013,L2-C1
+strict,anon_T,sup_10?,B7 OOS residual,none,6,0.3272655483441719,L2-C1
+strict,anon_T,sup_10?,A1 OOS residual,none,6,0.6293452106930872,L2-C2
+strict,anon_T,sup_10?,B7 OOS residual,none,6,0.4011520194511228,L2-C2
+strict,anon_U,sup_125?,Cs,P+Ca,25,-0.694582255148208,same month
+strict,anon_U,sup_125?,client_centered,P+Ca,25,-0.694582255148212,same month
+strict,anon_U,sup_125?,Cs,core,25,-0.7359709534215106,same month
+strict,anon_U,sup_125?,client_centered,core,25,-0.735970953421509,same month
+strict,anon_U,sup_125?,Cs,trend+history,25,-0.5973313296724947,same month
+strict,anon_U,sup_125?,client_centered,trend+history,25,-0.5973313296724936,same month
+strict,anon_U,sup_125?,Cs,core+trend+history,25,-0.40226191785279275,same month
+strict,anon_U,sup_125?,client_centered,core+trend+history,25,-0.40226191785277937,same month
+strict,anon_U,sup_125?,A1 OOS residual,none,15,0.6202230537038225,L1-C1
+strict,anon_U,sup_125?,B7 OOS residual,none,15,0.45617280103191465,L1-C1
+strict,anon_U,sup_125?,A1 OOS residual,none,15,0.6316864965118534,L2-C1
+strict,anon_U,sup_125?,B7 OOS residual,none,15,0.45687065606227967,L2-C1
+strict,anon_U,sup_125?,A1 OOS residual,none,15,0.5786267786177063,L2-C2
+strict,anon_U,sup_125?,B7 OOS residual,none,15,0.4748460859798056,L2-C2
+strict,anon_V,sup_160?,Cs,P+Ca,25,-0.6711935003305156,same month
+strict,anon_V,sup_160?,client_centered,P+Ca,25,-0.6711935003305207,same month
+strict,anon_V,sup_160?,Cs,core,25,-0.7192700902396184,same month
+strict,anon_V,sup_160?,client_centered,core,25,-0.7192700902396201,same month
+strict,anon_V,sup_160?,Cs,trend+history,25,-0.49801651759735605,same month
+strict,anon_V,sup_160?,client_centered,trend+history,25,-0.4980165175973555,same month
+strict,anon_V,sup_160?,Cs,core+trend+history,25,-0.31881783162476146,same month
+strict,anon_V,sup_160?,client_centered,core+trend+history,25,-0.3188178316247493,same month
+strict,anon_V,sup_160?,A1 OOS residual,none,15,0.6097245050122474,L1-C1
+strict,anon_V,sup_160?,B7 OOS residual,none,15,0.4346279180306318,L1-C1
+strict,anon_V,sup_160?,A1 OOS residual,none,15,0.6193003364241924,L2-C1
+strict,anon_V,sup_160?,B7 OOS residual,none,15,0.42876900451609945,L2-C1
+strict,anon_V,sup_160?,A1 OOS residual,none,15,0.5814392962373629,L2-C2
+strict,anon_V,sup_160?,B7 OOS residual,none,15,0.4798234311713919,L2-C2
+strict,anon_W,sup_250?,Cs,P+Ca,25,-0.6937902751063711,same month
+strict,anon_W,sup_250?,client_centered,P+Ca,25,-0.6937902751063735,same month
+strict,anon_W,sup_250?,Cs,core,25,-0.7255985398220505,same month
+strict,anon_W,sup_250?,client_centered,core,25,-0.725598539822053,same month
+strict,anon_W,sup_250?,Cs,trend+history,25,-0.4112926805549959,same month
+strict,anon_W,sup_250?,client_centered,trend+history,25,-0.41129268055499574,same month
+strict,anon_W,sup_250?,Cs,core+trend+history,25,-0.33471924751554877,same month
+strict,anon_W,sup_250?,client_centered,core+trend+history,25,-0.33471924751553106,same month
+strict,anon_W,sup_250?,A1 OOS residual,none,15,0.5682552628963937,L1-C1
+strict,anon_W,sup_250?,B7 OOS residual,none,15,0.3882209129597837,L1-C1
+strict,anon_W,sup_250?,A1 OOS residual,none,15,0.5763205185000693,L2-C1
+strict,anon_W,sup_250?,B7 OOS residual,none,15,0.40137868138387756,L2-C1
+strict,anon_W,sup_250?,A1 OOS residual,none,15,0.5467738202100664,L2-C2
+strict,anon_W,sup_250?,B7 OOS residual,none,15,0.4466386115972884,L2-C2
+strict,anon_X,sup_315?,Cs,P+Ca,25,-0.7001412162367382,same month
+strict,anon_X,sup_315?,client_centered,P+Ca,25,-0.7001412162367397,same month
+strict,anon_X,sup_315?,Cs,core,25,-0.7263384872029703,same month
+strict,anon_X,sup_315?,client_centered,core,25,-0.726338487202973,same month
+strict,anon_X,sup_315?,Cs,trend+history,25,-0.3914166313368062,same month
+strict,anon_X,sup_315?,client_centered,trend+history,25,-0.39141663133680643,same month
+strict,anon_X,sup_315?,Cs,core+trend+history,25,-0.3405408636883399,same month
+strict,anon_X,sup_315?,client_centered,core+trend+history,25,-0.34054086368832226,same month
+strict,anon_X,sup_315?,A1 OOS residual,none,15,0.48892653340276976,L1-C1
+strict,anon_X,sup_315?,B7 OOS residual,none,15,0.3481255300970979,L1-C1
+strict,anon_X,sup_315?,A1 OOS residual,none,15,0.4900334942049133,L2-C1
+strict,anon_X,sup_315?,B7 OOS residual,none,15,0.3443454524318923,L2-C1
+strict,anon_X,sup_315?,A1 OOS residual,none,15,0.48464120972596425,L2-C2
+strict,anon_X,sup_315?,B7 OOS residual,none,15,0.4199326141671657,L2-C2
+strict,anon_Y,sup_40?,Cs,P+Ca,25,-0.338617964072074,same month
+strict,anon_Y,sup_40?,client_centered,P+Ca,25,-0.33861796407208444,same month
+strict,anon_Y,sup_40?,Cs,core,25,-0.3612914642927213,same month
+strict,anon_Y,sup_40?,client_centered,core,25,-0.3612914642927237,same month
+strict,anon_Y,sup_40?,Cs,trend+history,25,0.1022433034918926,same month
+strict,anon_Y,sup_40?,client_centered,trend+history,25,0.10224330349189202,same month
+strict,anon_Y,sup_40?,Cs,core+trend+history,25,0.05393023883922539,same month
+strict,anon_Y,sup_40?,client_centered,core+trend+history,25,0.05393023883922955,same month
+strict,anon_Y,sup_40?,A1 OOS residual,none,15,0.4875936892202947,L1-C1
+strict,anon_Y,sup_40?,B7 OOS residual,none,15,0.3281551744534411,L1-C1
+strict,anon_Y,sup_40?,A1 OOS residual,none,15,0.5085653415477153,L2-C1
+strict,anon_Y,sup_40?,B7 OOS residual,none,15,0.3705089882628137,L2-C1
+strict,anon_Y,sup_40?,A1 OOS residual,none,15,0.49078660503631066,L2-C2
+strict,anon_Y,sup_40?,B7 OOS residual,none,15,0.3737151229169298,L2-C2
+strict,anon_Z,sup_400?,Cs,P+Ca,25,-0.6983834817385358,same month
+strict,anon_Z,sup_400?,client_centered,P+Ca,25,-0.6983834817385371,same month
+strict,anon_Z,sup_400?,Cs,core,25,-0.720145923312737,same month
+strict,anon_Z,sup_400?,client_centered,core,25,-0.7201459233127401,same month
+strict,anon_Z,sup_400?,Cs,trend+history,25,-0.35531000847031297,same month
+strict,anon_Z,sup_400?,client_centered,trend+history,25,-0.35531000847031324,same month
+strict,anon_Z,sup_400?,Cs,core+trend+history,25,-0.3276284240506138,same month
+strict,anon_Z,sup_400?,client_centered,core+trend+history,25,-0.3276284240505964,same month
+strict,anon_Z,sup_400?,A1 OOS residual,none,15,0.28078944103870096,L1-C1
+strict,anon_Z,sup_400?,B7 OOS residual,none,15,0.24115328249137588,L1-C1
+strict,anon_Z,sup_400?,A1 OOS residual,none,15,0.27208581232784856,L2-C1
+strict,anon_Z,sup_400?,B7 OOS residual,none,15,0.2234822930965824,L2-C1
+strict,anon_Z,sup_400?,A1 OOS residual,none,15,0.2404160526602928,L2-C2
+strict,anon_Z,sup_400?,B7 OOS residual,none,15,0.26252175984386655,L2-C2
+strict,anon_AA,sup_500?,Cs,P+Ca,25,-0.6631095803440453,same month
+strict,anon_AA,sup_500?,client_centered,P+Ca,25,-0.6631095803440429,same month
+strict,anon_AA,sup_500?,Cs,core,25,-0.6719539024081281,same month
+strict,anon_AA,sup_500?,client_centered,core,25,-0.6719539024081257,same month
+strict,anon_AA,sup_500?,Cs,trend+history,25,-0.5410470671054622,same month
+strict,anon_AA,sup_500?,client_centered,trend+history,25,-0.5410470671054618,same month
+strict,anon_AA,sup_500?,Cs,core+trend+history,25,-0.3882028632829613,same month
+strict,anon_AA,sup_500?,client_centered,core+trend+history,25,-0.38820286328294684,same month
+strict,anon_AA,sup_500?,A1 OOS residual,none,15,-0.4515886564470232,L1-C1
+strict,anon_AA,sup_500?,B7 OOS residual,none,15,-0.30018020364527326,L1-C1
+strict,anon_AA,sup_500?,A1 OOS residual,none,15,-0.4638216102710405,L2-C1
+strict,anon_AA,sup_500?,B7 OOS residual,none,15,-0.33806470561448004,L2-C1
+strict,anon_AA,sup_500?,A1 OOS residual,none,15,-0.40447318773269864,L2-C2
+strict,anon_AA,sup_500?,B7 OOS residual,none,15,-0.23480215263514992,L2-C2
+strict,anon_AB,sup_80?,Cs,P+Ca,25,-0.47366116565642546,same month
+strict,anon_AB,sup_80?,client_centered,P+Ca,25,-0.47366116565643535,same month
+strict,anon_AB,sup_80?,Cs,core,25,-0.5236680679869927,same month
+strict,anon_AB,sup_80?,client_centered,core,25,-0.5236680679869932,same month
+strict,anon_AB,sup_80?,Cs,trend+history,25,-0.20219686478677154,same month
+strict,anon_AB,sup_80?,client_centered,trend+history,25,-0.2021968647867714,same month
+strict,anon_AB,sup_80?,Cs,core+trend+history,25,-0.09024570212341615,same month
+strict,anon_AB,sup_80?,client_centered,core+trend+history,25,-0.09024570212341253,same month
+strict,anon_AB,sup_80?,A1 OOS residual,none,15,0.6004881088011093,L1-C1
+strict,anon_AB,sup_80?,B7 OOS residual,none,15,0.45005176498256344,L1-C1
+strict,anon_AB,sup_80?,A1 OOS residual,none,15,0.6160621085401333,L2-C1
+strict,anon_AB,sup_80?,B7 OOS residual,none,15,0.46567911533418327,L2-C1
+strict,anon_AB,sup_80?,A1 OOS residual,none,15,0.5594599717490326,L2-C2
+strict,anon_AB,sup_80?,B7 OOS residual,none,15,0.44905525432871785,L2-C2
+strict,anon_AC,TS?,Cs,P+Ca,36,-0.02576025340688167,same month
+strict,anon_AC,TS?,client_centered,P+Ca,36,-0.03764097589617928,same month
+strict,anon_AC,TS?,Cs,core,36,-0.27951816188427897,same month
+strict,anon_AC,TS?,client_centered,core,36,-0.28663693254884437,same month
+strict,anon_AC,TS?,Cs,trend+history,36,-0.2847398715300055,same month
+strict,anon_AC,TS?,client_centered,trend+history,36,-0.2925970120527194,same month
+strict,anon_AC,TS?,Cs,core+trend+history,36,-0.0848057685056594,same month
+strict,anon_AC,TS?,client_centered,core+trend+history,36,-0.09184156058798042,same month
+strict,anon_AC,TS?,A1 OOS residual,none,24,0.011856050381153596,L1-C1
+strict,anon_AC,TS?,B7 OOS residual,none,24,0.051554135879823854,L1-C1
+strict,anon_AC,TS?,A1 OOS residual,none,24,0.012198781754027017,L2-C1
+strict,anon_AC,TS?,B7 OOS residual,none,24,0.06929018573120636,L2-C1
+strict,anon_AC,TS?,A1 OOS residual,none,24,-0.11859162423066028,L2-C2
+strict,anon_AC,TS?,B7 OOS residual,none,24,0.14300749691830605,L2-C2
+strict,ratio_cao_p2o5,CaO_raw/P2O5_raw,Cs,P+Ca,36,-0.01476117300199709,same month
+strict,ratio_cao_p2o5,CaO_raw/P2O5_raw,client_centered,P+Ca,36,-0.020381556383512207,same month
+strict,ratio_cao_p2o5,CaO_raw/P2O5_raw,Cs,core,36,-0.015185580789173194,same month
+strict,ratio_cao_p2o5,CaO_raw/P2O5_raw,client_centered,core,36,-0.02094587181859847,same month
+strict,ratio_cao_p2o5,CaO_raw/P2O5_raw,Cs,trend+history,36,0.6908252393870049,same month
+strict,ratio_cao_p2o5,CaO_raw/P2O5_raw,client_centered,trend+history,36,0.6957153430473306,same month
+strict,ratio_cao_p2o5,CaO_raw/P2O5_raw,Cs,core+trend+history,36,0.11042628565561194,same month
+strict,ratio_cao_p2o5,CaO_raw/P2O5_raw,client_centered,core+trend+history,36,0.10190130152059959,same month
+strict,ratio_cao_p2o5,CaO_raw/P2O5_raw,A1 OOS residual,none,24,0.026972854295008043,L1-C1
+strict,ratio_cao_p2o5,CaO_raw/P2O5_raw,B7 OOS residual,none,24,0.3521973501328907,L1-C1
+strict,ratio_cao_p2o5,CaO_raw/P2O5_raw,A1 OOS residual,none,24,0.04813935649538084,L2-C1
+strict,ratio_cao_p2o5,CaO_raw/P2O5_raw,B7 OOS residual,none,24,0.4998931944129127,L2-C1
+strict,ratio_cao_p2o5,CaO_raw/P2O5_raw,A1 OOS residual,none,24,0.4159039261893562,L2-C2
+strict,ratio_cao_p2o5,CaO_raw/P2O5_raw,B7 OOS residual,none,24,0.34846644446767183,L2-C2
+strict,ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,Cs,P+Ca,36,-0.25246496306145466,same month
+strict,ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,client_centered,P+Ca,36,-0.2430992757979411,same month
+strict,ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,Cs,core,36,0.06864268554525436,same month
+strict,ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,client_centered,core,36,0.07744078603088182,same month
+strict,ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,Cs,trend+history,36,-0.015851493192298963,same month
+strict,ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,client_centered,trend+history,36,-0.00956808261493472,same month
+strict,ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,Cs,core+trend+history,36,0.3278128255295071,same month
+strict,ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,client_centered,core+trend+history,36,0.34388280251259457,same month
+strict,ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,A1 OOS residual,none,24,0.0326327503410539,L1-C1
+strict,ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,B7 OOS residual,none,24,0.021022307013898973,L1-C1
+strict,ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,A1 OOS residual,none,24,0.006824288126031509,L2-C1
+strict,ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,B7 OOS residual,none,24,-0.11063450587218021,L2-C1
+strict,ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,A1 OOS residual,none,24,0.11720766028394022,L2-C2
+strict,ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,B7 OOS residual,none,24,-0.02702180269043656,L2-C2
+strict,A_proxy,A_proxy,Cs,P+Ca,36,0.24490519733623933,same month
+strict,A_proxy,A_proxy,client_centered,P+Ca,36,0.23462941644989013,same month
+strict,A_proxy,A_proxy,Cs,core,36,-0.0176695043257792,same month
+strict,A_proxy,A_proxy,client_centered,core,36,-0.02375516757851559,same month
+strict,A_proxy,A_proxy,Cs,trend+history,36,0.7182868932737115,same month
+strict,A_proxy,A_proxy,client_centered,trend+history,36,0.7224478869872417,same month
+strict,A_proxy,A_proxy,Cs,core+trend+history,36,0.09879223970537376,same month
+strict,A_proxy,A_proxy,client_centered,core+trend+history,36,0.08967223136465845,same month
+strict,A_proxy,A_proxy,A1 OOS residual,none,24,0.01838520049182557,L1-C1
+strict,A_proxy,A_proxy,B7 OOS residual,none,24,0.3448183228443894,L1-C1
+strict,A_proxy,A_proxy,A1 OOS residual,none,24,0.046109061363856674,L2-C1
+strict,A_proxy,A_proxy,B7 OOS residual,none,24,0.5257461676143079,L2-C1
+strict,A_proxy,A_proxy,A1 OOS residual,none,24,0.38470814387107555,L2-C2
+strict,A_proxy,A_proxy,B7 OOS residual,none,24,0.35779461567954607,L2-C2
+strict,anon_F_over_raw_P,CO2?/P2O5_raw,Cs,P+Ca,36,0.06807324337862501,same month
+strict,anon_F_over_raw_P,CO2?/P2O5_raw,client_centered,P+Ca,36,0.05696268274566618,same month
+strict,anon_F_over_raw_P,CO2?/P2O5_raw,Cs,core,36,0.11875377550495658,same month
+strict,anon_F_over_raw_P,CO2?/P2O5_raw,client_centered,core,36,0.10508638702556511,same month
+strict,anon_F_over_raw_P,CO2?/P2O5_raw,Cs,trend+history,36,0.7231410544896346,same month
+strict,anon_F_over_raw_P,CO2?/P2O5_raw,client_centered,trend+history,36,0.7252831224723358,same month
+strict,anon_F_over_raw_P,CO2?/P2O5_raw,Cs,core+trend+history,36,0.2104993550936571,same month
+strict,anon_F_over_raw_P,CO2?/P2O5_raw,client_centered,core+trend+history,36,0.19172260109427236,same month
+strict,anon_F_over_raw_P,CO2?/P2O5_raw,A1 OOS residual,none,24,0.113672470532124,L1-C1
+strict,anon_F_over_raw_P,CO2?/P2O5_raw,B7 OOS residual,none,24,0.35815252865552455,L1-C1
+strict,anon_F_over_raw_P,CO2?/P2O5_raw,A1 OOS residual,none,24,0.1453285999688858,L2-C1
+strict,anon_F_over_raw_P,CO2?/P2O5_raw,B7 OOS residual,none,24,0.5403635715271841,L2-C1
+strict,anon_F_over_raw_P,CO2?/P2O5_raw,A1 OOS residual,none,24,0.41907207126054674,L2-C2
+strict,anon_F_over_raw_P,CO2?/P2O5_raw,B7 OOS residual,none,24,0.37826163292813336,L2-C2
+strict,anon_L_over_raw_P,MgO?/P2O5_raw,Cs,P+Ca,36,-0.07241676641783015,same month
+strict,anon_L_over_raw_P,MgO?/P2O5_raw,client_centered,P+Ca,36,-0.07780334492859857,same month
+strict,anon_L_over_raw_P,MgO?/P2O5_raw,Cs,core,36,-0.1479426759028878,same month
+strict,anon_L_over_raw_P,MgO?/P2O5_raw,client_centered,core,36,-0.15074646261395505,same month
+strict,anon_L_over_raw_P,MgO?/P2O5_raw,Cs,trend+history,36,0.5692436937884362,same month
+strict,anon_L_over_raw_P,MgO?/P2O5_raw,client_centered,trend+history,36,0.5697055565014123,same month
+strict,anon_L_over_raw_P,MgO?/P2O5_raw,Cs,core+trend+history,36,-0.07149995040009208,same month
+strict,anon_L_over_raw_P,MgO?/P2O5_raw,client_centered,core+trend+history,36,-0.07791407952553792,same month
+strict,anon_L_over_raw_P,MgO?/P2O5_raw,A1 OOS residual,none,24,-0.2169964799585837,L1-C1
+strict,anon_L_over_raw_P,MgO?/P2O5_raw,B7 OOS residual,none,24,0.0958084625252007,L1-C1
+strict,anon_L_over_raw_P,MgO?/P2O5_raw,A1 OOS residual,none,24,-0.2261803426266675,L2-C1
+strict,anon_L_over_raw_P,MgO?/P2O5_raw,B7 OOS residual,none,24,0.09162016999155236,L2-C1
+strict,anon_L_over_raw_P,MgO?/P2O5_raw,A1 OOS residual,none,24,0.16112716135479108,L2-C2
+strict,anon_L_over_raw_P,MgO?/P2O5_raw,B7 OOS residual,none,24,0.23379051740756207,L2-C2
+strict,anon_J_over_raw_P,Fe2O3?/P2O5_raw,Cs,P+Ca,36,-0.2321611374808752,same month
+strict,anon_J_over_raw_P,Fe2O3?/P2O5_raw,client_centered,P+Ca,36,-0.2281323270662238,same month
+strict,anon_J_over_raw_P,Fe2O3?/P2O5_raw,Cs,core,36,-0.22762512665071197,same month
+strict,anon_J_over_raw_P,Fe2O3?/P2O5_raw,client_centered,core,36,-0.22336961833878163,same month
+strict,anon_J_over_raw_P,Fe2O3?/P2O5_raw,Cs,trend+history,36,0.24869208772126916,same month
+strict,anon_J_over_raw_P,Fe2O3?/P2O5_raw,client_centered,trend+history,36,0.25462661350041194,same month
+strict,anon_J_over_raw_P,Fe2O3?/P2O5_raw,Cs,core+trend+history,36,-0.20695440218496583,same month
+strict,anon_J_over_raw_P,Fe2O3?/P2O5_raw,client_centered,core+trend+history,36,-0.2029442607486353,same month
+strict,anon_J_over_raw_P,Fe2O3?/P2O5_raw,A1 OOS residual,none,24,0.0024211383337912496,L1-C1
+strict,anon_J_over_raw_P,Fe2O3?/P2O5_raw,B7 OOS residual,none,24,0.1916783182050326,L1-C1
+strict,anon_J_over_raw_P,Fe2O3?/P2O5_raw,A1 OOS residual,none,24,0.022980180489443884,L2-C1
+strict,anon_J_over_raw_P,Fe2O3?/P2O5_raw,B7 OOS residual,none,24,0.3203487150359014,L2-C1
+strict,anon_J_over_raw_P,Fe2O3?/P2O5_raw,A1 OOS residual,none,24,0.2840279353335185,L2-C2
+strict,anon_J_over_raw_P,Fe2O3?/P2O5_raw,B7 OOS residual,none,24,0.3053431228168824,L2-C2
+strict,anon_B_over_raw_P,Al2O3?/P2O5_raw,Cs,P+Ca,36,-0.24619132525925172,same month
+strict,anon_B_over_raw_P,Al2O3?/P2O5_raw,client_centered,P+Ca,36,-0.2306933197237001,same month
+strict,anon_B_over_raw_P,Al2O3?/P2O5_raw,Cs,core,36,-0.24440758309724409,same month
+strict,anon_B_over_raw_P,Al2O3?/P2O5_raw,client_centered,core,36,-0.2281910625187679,same month
+strict,anon_B_over_raw_P,Al2O3?/P2O5_raw,Cs,trend+history,36,0.3859204172842042,same month
+strict,anon_B_over_raw_P,Al2O3?/P2O5_raw,client_centered,trend+history,36,0.40138756093907435,same month
+strict,anon_B_over_raw_P,Al2O3?/P2O5_raw,Cs,core+trend+history,36,-0.14778631505969872,same month
+strict,anon_B_over_raw_P,Al2O3?/P2O5_raw,client_centered,core+trend+history,36,-0.12525957381128563,same month
+strict,anon_B_over_raw_P,Al2O3?/P2O5_raw,A1 OOS residual,none,24,0.028396394424471883,L1-C1
+strict,anon_B_over_raw_P,Al2O3?/P2O5_raw,B7 OOS residual,none,24,0.25492834858656993,L1-C1
+strict,anon_B_over_raw_P,Al2O3?/P2O5_raw,A1 OOS residual,none,24,0.02673025484240972,L2-C1
+strict,anon_B_over_raw_P,Al2O3?/P2O5_raw,B7 OOS residual,none,24,0.2759093290389375,L2-C1
+strict,anon_B_over_raw_P,Al2O3?/P2O5_raw,A1 OOS residual,none,24,0.30911128192156334,L2-C2
+strict,anon_B_over_raw_P,Al2O3?/P2O5_raw,B7 OOS residual,none,24,0.33463130220391407,L2-C2
+context,anon_B,Al2O3?,Cs,P+Ca,36,-0.26726273377544213,same month
+context,anon_B,Al2O3?,client_centered,P+Ca,36,-0.24850920289171824,same month
+context,anon_B,Al2O3?,Cs,core,36,-0.26534434702700144,same month
+context,anon_B,Al2O3?,client_centered,core,36,-0.2460451330034329,same month
+context,anon_B,Al2O3?,Cs,trend+history,36,0.3431342602666978,same month
+context,anon_B,Al2O3?,client_centered,trend+history,36,0.3602123450172985,same month
+context,anon_B,Al2O3?,Cs,core+trend+history,36,-0.14020377516441326,same month
+context,anon_B,Al2O3?,client_centered,core+trend+history,36,-0.11385958542441842,same month
+context,anon_B,Al2O3?,A1 OOS residual,none,24,0.0730266386479355,L1-C1
+context,anon_B,Al2O3?,B7 OOS residual,none,24,0.2494582770425841,L1-C1
+context,anon_B,Al2O3?,A1 OOS residual,none,24,0.06607345695189945,L2-C1
+context,anon_B,Al2O3?,B7 OOS residual,none,24,0.23250470652584312,L2-C1
+context,anon_B,Al2O3?,A1 OOS residual,none,24,0.3194069076602603,L2-C2
+context,anon_B,Al2O3?,B7 OOS residual,none,24,0.38144270292982646,L2-C2
+context,anon_C,As?,Cs,P+Ca,36,0.2916010992428608,same month
+context,anon_C,As?,client_centered,P+Ca,36,0.3044559034190484,same month
+context,anon_C,As?,Cs,core,36,0.296939612327557,same month
+context,anon_C,As?,client_centered,core,36,0.30950350790811687,same month
+context,anon_C,As?,Cs,trend+history,36,-0.4650915082849215,same month
+context,anon_C,As?,client_centered,trend+history,36,-0.4568410943144584,same month
+context,anon_C,As?,Cs,core+trend+history,36,-0.2639635659888675,same month
+context,anon_C,As?,client_centered,core+trend+history,36,-0.24551974924345255,same month
+context,anon_C,As?,A1 OOS residual,none,24,-0.2483122366277222,L1-C1
+context,anon_C,As?,B7 OOS residual,none,24,-0.2503341432676461,L1-C1
+context,anon_C,As?,A1 OOS residual,none,24,-0.2877153106823007,L2-C1
+context,anon_C,As?,B7 OOS residual,none,24,-0.2999258928687237,L2-C1
+context,anon_C,As?,A1 OOS residual,none,24,-0.32328695852291306,L2-C2
+context,anon_C,As?,B7 OOS residual,none,24,-0.33279089271021156,L2-C2
+context,cao_proxy,CaO_raw,Cs,trend+history,36,-0.6508550863388025,same month
+context,cao_proxy,CaO_raw,client_centered,trend+history,36,-0.6556411729473364,same month
+context,cao_proxy,CaO_raw,A1 OOS residual,none,24,-0.15066963980821627,L1-C1
+context,cao_proxy,CaO_raw,B7 OOS residual,none,24,-0.21902407793946144,L1-C1
+context,cao_proxy,CaO_raw,A1 OOS residual,none,24,-0.19410891208048675,L2-C1
+context,cao_proxy,CaO_raw,B7 OOS residual,none,24,-0.37483645965405593,L2-C1
+context,cao_proxy,CaO_raw,A1 OOS residual,none,24,-0.33872663536946185,L2-C2
+context,cao_proxy,CaO_raw,B7 OOS residual,none,24,-0.31615426739489505,L2-C2
+context,anon_E,Cd?,Cs,P+Ca,36,-0.3306167106884635,same month
+context,anon_E,Cd?,client_centered,P+Ca,36,-0.33562069879617484,same month
+context,anon_E,Cd?,Cs,core,36,-0.30723479998886805,same month
+context,anon_E,Cd?,client_centered,core,36,-0.31343591391407855,same month
+context,anon_E,Cd?,Cs,trend+history,36,0.44812476712443056,same month
+context,anon_E,Cd?,client_centered,trend+history,36,0.44924157216411087,same month
+context,anon_E,Cd?,Cs,core+trend+history,36,-0.08623415141364708,same month
+context,anon_E,Cd?,client_centered,core+trend+history,36,-0.09361660437971824,same month
+context,anon_E,Cd?,A1 OOS residual,none,24,0.262754181481838,L1-C1
+context,anon_E,Cd?,B7 OOS residual,none,24,0.3981748173559145,L1-C1
+context,anon_E,Cd?,A1 OOS residual,none,24,0.2775165707900233,L2-C1
+context,anon_E,Cd?,B7 OOS residual,none,24,0.5416607867075081,L2-C1
+context,anon_E,Cd?,A1 OOS residual,none,24,0.5124151567757388,L2-C2
+context,anon_E,Cd?,B7 OOS residual,none,24,0.3419985347734261,L2-C2
+context,anon_F,CO2?,Cs,P+Ca,36,0.030111849568954328,same month
+context,anon_F,CO2?,client_centered,P+Ca,36,0.024493890826505278,same month
+context,anon_F,CO2?,Cs,core,36,0.09207517861334409,same month
+context,anon_F,CO2?,client_centered,core,36,0.08314557412470408,same month
+context,anon_F,CO2?,Cs,trend+history,36,0.6861024726505359,same month
+context,anon_F,CO2?,client_centered,trend+history,36,0.6869943612306363,same month
+context,anon_F,CO2?,Cs,core+trend+history,36,0.2043519794809443,same month
+context,anon_F,CO2?,client_centered,core+trend+history,36,0.19358197041585237,same month
+context,anon_F,CO2?,A1 OOS residual,none,24,0.24639591598289842,L1-C1
+context,anon_F,CO2?,B7 OOS residual,none,24,0.39448357987464105,L1-C1
+context,anon_F,CO2?,A1 OOS residual,none,24,0.2809602423967221,L2-C1
+context,anon_F,CO2?,B7 OOS residual,none,24,0.559603658664836,L2-C1
+context,anon_F,CO2?,A1 OOS residual,none,24,0.4298040938190511,L2-C2
+context,anon_F,CO2?,B7 OOS residual,none,24,0.3930320293422143,L2-C2
+context,anon_G,Cr?,Cs,P+Ca,36,-0.2552135612437934,same month
+context,anon_G,Cr?,client_centered,P+Ca,36,-0.26339966419496624,same month
+context,anon_G,Cr?,Cs,core,36,-0.1731650922907162,same month
+context,anon_G,Cr?,client_centered,core,36,-0.18940373329718507,same month
+context,anon_G,Cr?,Cs,trend+history,36,-0.016772100110962296,same month
+context,anon_G,Cr?,client_centered,trend+history,36,-0.02691336425091973,same month
+context,anon_G,Cr?,Cs,core+trend+history,36,-0.2583169485176885,same month
+context,anon_G,Cr?,client_centered,core+trend+history,36,-0.2815879901922992,same month
+context,anon_G,Cr?,A1 OOS residual,none,24,-0.12616332521053308,L1-C1
+context,anon_G,Cr?,B7 OOS residual,none,24,0.0007205438236219247,L1-C1
+context,anon_G,Cr?,A1 OOS residual,none,24,-0.13672128142918896,L2-C1
+context,anon_G,Cr?,B7 OOS residual,none,24,-0.082817157618622,L2-C1
+context,anon_G,Cr?,A1 OOS residual,none,24,0.04981742856809159,L2-C2
+context,anon_G,Cr?,B7 OOS residual,none,24,-0.044346840272281994,L2-C2
+context,anon_H,Density?,Cs,P+Ca,36,0.06703230270939203,same month
+context,anon_H,Density?,client_centered,P+Ca,36,0.055995513545443396,same month
+context,anon_H,Density?,Cs,core,36,-0.10969962212456955,same month
+context,anon_H,Density?,client_centered,core,36,-0.11569384082236182,same month
+context,anon_H,Density?,Cs,trend+history,36,-0.17625967201309428,same month
+context,anon_H,Density?,client_centered,trend+history,36,-0.18404918083120744,same month
+context,anon_H,Density?,Cs,core+trend+history,36,0.09111634106310582,same month
+context,anon_H,Density?,client_centered,core+trend+history,36,0.0848269370594196,same month
+context,anon_H,Density?,A1 OOS residual,none,24,0.07615598264065855,L1-C1
+context,anon_H,Density?,B7 OOS residual,none,24,0.1226703345530603,L1-C1
+context,anon_H,Density?,A1 OOS residual,none,24,0.07487199218050886,L2-C1
+context,anon_H,Density?,B7 OOS residual,none,24,0.12149376977615814,L2-C1
+context,anon_H,Density?,A1 OOS residual,none,24,-0.11659585772882301,L2-C2
+context,anon_H,Density?,B7 OOS residual,none,24,0.15757940251042132,L2-C2
+context,anon_I,Fluoride?,Cs,P+Ca,36,0.18782994665569952,same month
+context,anon_I,Fluoride?,client_centered,P+Ca,36,0.18562489528041434,same month
+context,anon_I,Fluoride?,Cs,core,36,0.08502142297912267,same month
+context,anon_I,Fluoride?,client_centered,core,36,0.08911945632336753,same month
+context,anon_I,Fluoride?,Cs,trend+history,36,-0.14463665322755648,same month
+context,anon_I,Fluoride?,client_centered,trend+history,36,-0.14553277351269112,same month
+context,anon_I,Fluoride?,Cs,core+trend+history,36,-0.09176418972188852,same month
+context,anon_I,Fluoride?,client_centered,core+trend+history,36,-0.08703371521911761,same month
+context,anon_I,Fluoride?,A1 OOS residual,none,24,0.13396405064253702,L1-C1
+context,anon_I,Fluoride?,B7 OOS residual,none,24,0.1626826664762274,L1-C1
+context,anon_I,Fluoride?,A1 OOS residual,none,24,0.1272956930420536,L2-C1
+context,anon_I,Fluoride?,B7 OOS residual,none,24,0.16012118125336164,L2-C1
+context,anon_I,Fluoride?,A1 OOS residual,none,24,0.1344008932835629,L2-C2
+context,anon_I,Fluoride?,B7 OOS residual,none,24,0.17434660028202895,L2-C2
+context,anon_J,Fe2O3?,Cs,P+Ca,36,-0.24021255180259224,same month
+context,anon_J,Fe2O3?,client_centered,P+Ca,36,-0.23376227323563614,same month
+context,anon_J,Fe2O3?,Cs,core,36,-0.2293072977780369,same month
+context,anon_J,Fe2O3?,client_centered,core,36,-0.22303633806066828,same month
+context,anon_J,Fe2O3?,Cs,trend+history,36,0.17022811186858486,same month
+context,anon_J,Fe2O3?,client_centered,trend+history,36,0.17686010598383012,same month
+context,anon_J,Fe2O3?,Cs,core+trend+history,36,-0.1877045346919139,same month
+context,anon_J,Fe2O3?,client_centered,core+trend+history,36,-0.1800047565020903,same month
+context,anon_J,Fe2O3?,A1 OOS residual,none,24,0.0679718402803985,L1-C1
+context,anon_J,Fe2O3?,B7 OOS residual,none,24,0.1862532369887082,L1-C1
+context,anon_J,Fe2O3?,A1 OOS residual,none,24,0.08539628834427132,L2-C1
+context,anon_J,Fe2O3?,B7 OOS residual,none,24,0.29464621335443514,L2-C1
+context,anon_J,Fe2O3?,A1 OOS residual,none,24,0.317614845919196,L2-C2
+context,anon_J,Fe2O3?,B7 OOS residual,none,24,0.3323813633972714,L2-C2
+context,anon_K,K2O?,Cs,P+Ca,36,0.010505168490612653,same month
+context,anon_K,K2O?,client_centered,P+Ca,36,0.042745951114945814,same month
+context,anon_K,K2O?,Cs,core,36,-0.004897980181372469,same month
+context,anon_K,K2O?,client_centered,core,36,0.028807973225389975,same month
+context,anon_K,K2O?,Cs,trend+history,36,0.03336416044923139,same month
+context,anon_K,K2O?,client_centered,trend+history,36,0.06363101997267284,same month
+context,anon_K,K2O?,Cs,core+trend+history,36,-0.10059988803540795,same month
+context,anon_K,K2O?,client_centered,core+trend+history,36,-0.05574050643325855,same month
+context,anon_K,K2O?,A1 OOS residual,none,24,0.055609786444415346,L1-C1
+context,anon_K,K2O?,B7 OOS residual,none,24,0.0725579364483916,L1-C1
+context,anon_K,K2O?,A1 OOS residual,none,24,0.045019209983916154,L2-C1
+context,anon_K,K2O?,B7 OOS residual,none,24,0.09604879040212862,L2-C1
+context,anon_K,K2O?,A1 OOS residual,none,24,0.24427327638478455,L2-C2
+context,anon_K,K2O?,B7 OOS residual,none,24,0.20523522238840136,L2-C2
+context,anon_L,MgO?,Cs,P+Ca,36,-0.07073964853918177,same month
+context,anon_L,MgO?,client_centered,P+Ca,36,-0.07886977304737557,same month
+context,anon_L,MgO?,Cs,core,36,-0.14489794673537287,same month
+context,anon_L,MgO?,client_centered,core,36,-0.15014023054797748,same month
+context,anon_L,MgO?,Cs,trend+history,36,0.565393463421406,same month
+context,anon_L,MgO?,client_centered,trend+history,36,0.5633166913692506,same month
+context,anon_L,MgO?,Cs,core+trend+history,36,-0.010827980440380495,same month
+context,anon_L,MgO?,client_centered,core+trend+history,36,-0.018867121266741955,same month
+context,anon_L,MgO?,A1 OOS residual,none,24,-0.17430008837427244,L1-C1
+context,anon_L,MgO?,B7 OOS residual,none,24,0.08366216207178477,L1-C1
+context,anon_L,MgO?,A1 OOS residual,none,24,-0.18613814291912334,L2-C1
+context,anon_L,MgO?,B7 OOS residual,none,24,0.03978952530564421,L2-C1
+context,anon_L,MgO?,A1 OOS residual,none,24,0.21364702996013893,L2-C2
+context,anon_L,MgO?,B7 OOS residual,none,24,0.26363717983223434,L2-C2
+context,anon_M,Na2O?,Cs,P+Ca,36,-0.1884861155498578,same month
+context,anon_M,Na2O?,client_centered,P+Ca,36,-0.19299128740290725,same month
+context,anon_M,Na2O?,Cs,core,36,-0.13378603551597407,same month
+context,anon_M,Na2O?,client_centered,core,36,-0.14155160854081755,same month
+context,anon_M,Na2O?,Cs,trend+history,36,-0.37306977310694023,same month
+context,anon_M,Na2O?,client_centered,trend+history,36,-0.3770434810339284,same month
+context,anon_M,Na2O?,Cs,core+trend+history,36,-0.20288385615180207,same month
+context,anon_M,Na2O?,client_centered,core+trend+history,36,-0.2132726900817089,same month
+context,anon_M,Na2O?,A1 OOS residual,none,24,0.265976400271609,L1-C1
+context,anon_M,Na2O?,B7 OOS residual,none,24,0.3840136422468191,L1-C1
+context,anon_M,Na2O?,A1 OOS residual,none,24,0.20866678708719957,L2-C1
+context,anon_M,Na2O?,B7 OOS residual,none,24,0.2799439290521139,L2-C1
+context,anon_M,Na2O?,A1 OOS residual,none,24,0.26709892591380946,L2-C2
+context,anon_M,Na2O?,B7 OOS residual,none,24,0.3490527061189156,L2-C2
+context,anon_N,Ni?,Cs,P+Ca,36,0.07551142656370233,same month
+context,anon_N,Ni?,client_centered,P+Ca,36,0.09238379893869925,same month
+context,anon_N,Ni?,Cs,core,36,0.11751034026564117,same month
+context,anon_N,Ni?,client_centered,core,36,0.13296562549707344,same month
+context,anon_N,Ni?,Cs,trend+history,36,0.2582798185986792,same month
+context,anon_N,Ni?,client_centered,trend+history,36,0.2718564428352228,same month
+context,anon_N,Ni?,Cs,core+trend+history,36,-0.13968248615663253,same month
+context,anon_N,Ni?,client_centered,core+trend+history,36,-0.12007664406079448,same month
+context,anon_N,Ni?,A1 OOS residual,none,24,-0.3462988447651681,L1-C1
+context,anon_N,Ni?,B7 OOS residual,none,24,-0.3056932697728748,L1-C1
+context,anon_N,Ni?,A1 OOS residual,none,24,-0.3159921779014336,L2-C1
+context,anon_N,Ni?,B7 OOS residual,none,24,-0.12193947656771621,L2-C1
+context,anon_N,Ni?,A1 OOS residual,none,24,0.16054706217964035,L2-C2
+context,anon_N,Ni?,B7 OOS residual,none,24,-0.0987340837965185,L2-C2
+context,p2o5_proxy,P2O5_raw,Cs,trend+history,36,-0.7305024716325991,same month
+context,p2o5_proxy,P2O5_raw,client_centered,trend+history,36,-0.7350460708460311,same month
+context,p2o5_proxy,P2O5_raw,A1 OOS residual,none,24,-0.0989592216745885,L1-C1
+context,p2o5_proxy,P2O5_raw,B7 OOS residual,none,24,-0.3086735763204039,L1-C1
+context,p2o5_proxy,P2O5_raw,A1 OOS residual,none,24,-0.1319917114814566,L2-C1
+context,p2o5_proxy,P2O5_raw,B7 OOS residual,none,24,-0.4775063905087823,L2-C1
+context,p2o5_proxy,P2O5_raw,A1 OOS residual,none,24,-0.41904640047236374,L2-C2
+context,p2o5_proxy,P2O5_raw,B7 OOS residual,none,24,-0.3591090575816916,L2-C2
+context,anon_P,Pb?,Cs,P+Ca,36,0.15461574507003037,same month
+context,anon_P,Pb?,client_centered,P+Ca,36,0.1670131381278655,same month
+context,anon_P,Pb?,Cs,core,36,0.191572254003037,same month
+context,anon_P,Pb?,client_centered,core,36,0.20250171715918155,same month
+context,anon_P,Pb?,Cs,trend+history,36,-0.17222478573194472,same month
+context,anon_P,Pb?,client_centered,trend+history,36,-0.16328277493231574,same month
+context,anon_P,Pb?,Cs,core+trend+history,36,0.15791372187960057,same month
+context,anon_P,Pb?,client_centered,core+trend+history,36,0.1751541709132349,same month
+context,anon_P,Pb?,A1 OOS residual,none,24,-0.25436860896123015,L1-C1
+context,anon_P,Pb?,B7 OOS residual,none,24,-0.25427146794974936,L1-C1
+context,anon_P,Pb?,A1 OOS residual,none,24,-0.23147797964740446,L2-C1
+context,anon_P,Pb?,B7 OOS residual,none,24,-0.13788437383839053,L2-C1
+context,anon_P,Pb?,A1 OOS residual,none,24,-0.22728463063001267,L2-C2
+context,anon_P,Pb?,B7 OOS residual,none,24,-0.2711443044446949,L2-C2
+context,anon_Q,Si_reactive?,Cs,P+Ca,33,0.1811377466328971,same month
+context,anon_Q,Si_reactive?,client_centered,P+Ca,33,0.19943714591829584,same month
+context,anon_Q,Si_reactive?,Cs,core,33,0.3612019852913364,same month
+context,anon_Q,Si_reactive?,client_centered,core,33,0.3752716514627355,same month
+context,anon_Q,Si_reactive?,Cs,trend+history,33,-0.0814163260646514,same month
+context,anon_Q,Si_reactive?,client_centered,trend+history,33,-0.06766217780198056,same month
+context,anon_Q,Si_reactive?,Cs,core+trend+history,33,0.004591174712225498,same month
+context,anon_Q,Si_reactive?,client_centered,core+trend+history,33,0.025865475998772175,same month
+context,anon_Q,Si_reactive?,Cs,core+other_silica,33,0.281216125969323,same month
+context,anon_Q,Si_reactive?,client_centered,core+other_silica,33,0.290696223510351,same month
+context,anon_Q,Si_reactive?,A1 OOS residual,none,21,-0.4342178933097629,L1-C1
+context,anon_Q,Si_reactive?,B7 OOS residual,none,21,-0.5069119242764313,L1-C1
+context,anon_Q,Si_reactive?,A1 OOS residual,none,21,-0.44916061073993113,L2-C1
+context,anon_Q,Si_reactive?,B7 OOS residual,none,21,-0.4767039106879417,L2-C1
+context,anon_Q,Si_reactive?,A1 OOS residual,none,21,-0.48414350747727053,L2-C2
+context,anon_Q,Si_reactive?,B7 OOS residual,none,21,-0.5954441015892452,L2-C2
+context,anon_R,Si_total?,Cs,P+Ca,35,0.08086154442545933,same month
+context,anon_R,Si_total?,client_centered,P+Ca,35,0.0961422783976931,same month
+context,anon_R,Si_total?,Cs,core,35,0.22827653866651015,same month
+context,anon_R,Si_total?,client_centered,core,35,0.2399306165449349,same month
+context,anon_R,Si_total?,Cs,trend+history,35,0.2243943984847522,same month
+context,anon_R,Si_total?,client_centered,trend+history,35,0.23607391762145516,same month
+context,anon_R,Si_total?,Cs,core+trend+history,35,-0.12559019742553257,same month
+context,anon_R,Si_total?,client_centered,core+trend+history,35,-0.11080455935134613,same month
+context,anon_R,Si_total?,Cs,core+other_silica,33,-0.02263079514178026,same month
+context,anon_R,Si_total?,client_centered,core+other_silica,33,-0.020141106090836993,same month
+context,anon_R,Si_total?,A1 OOS residual,none,23,-0.4731038375317965,L1-C1
+context,anon_R,Si_total?,B7 OOS residual,none,23,-0.21625663929309905,L1-C1
+context,anon_R,Si_total?,A1 OOS residual,none,23,-0.43608957851719765,L2-C1
+context,anon_R,Si_total?,B7 OOS residual,none,23,-0.1376452246794803,L2-C1
+context,anon_R,Si_total?,A1 OOS residual,none,23,0.05249434444954161,L2-C2
+context,anon_R,Si_total?,B7 OOS residual,none,23,-0.07174547623275299,L2-C2
+context,rock_so4_proxy,Rock_SO4_raw,Cs,P+Ca,36,-0.20551575419695048,same month
+context,rock_so4_proxy,Rock_SO4_raw,client_centered,P+Ca,36,-0.19596212958447815,same month
+context,rock_so4_proxy,Rock_SO4_raw,Cs,trend+history,36,-0.31141746178555063,same month
+context,rock_so4_proxy,Rock_SO4_raw,client_centered,trend+history,36,-0.3069888797021724,same month
+context,rock_so4_proxy,Rock_SO4_raw,A1 OOS residual,none,24,-0.012567959325730238,L1-C1
+context,rock_so4_proxy,Rock_SO4_raw,B7 OOS residual,none,24,-0.07281044051514536,L1-C1
+context,rock_so4_proxy,Rock_SO4_raw,A1 OOS residual,none,24,-0.03861376477165137,L2-C1
+context,rock_so4_proxy,Rock_SO4_raw,B7 OOS residual,none,24,-0.2145417548531678,L2-C1
+context,rock_so4_proxy,Rock_SO4_raw,A1 OOS residual,none,24,0.013050809372157938,L2-C2
+context,rock_so4_proxy,Rock_SO4_raw,B7 OOS residual,none,24,-0.11613393530076664,L2-C2
+context,anon_T,sup_10?,Cs,P+Ca,16,-0.5534043977147424,same month
+context,anon_T,sup_10?,client_centered,P+Ca,16,-0.5534043977147469,same month
+context,anon_T,sup_10?,Cs,core,16,-0.6480806489362718,same month
+context,anon_T,sup_10?,client_centered,core,16,-0.6480806489362761,same month
+context,anon_T,sup_10?,Cs,trend+history,16,0.06575382731783375,same month
+context,anon_T,sup_10?,client_centered,trend+history,16,0.06575382731782982,same month
+context,anon_T,sup_10?,Cs,core+trend+history,16,-0.1170927727103655,same month
+context,anon_T,sup_10?,client_centered,core+trend+history,16,-0.11709277271038583,same month
+context,anon_T,sup_10?,A1 OOS residual,none,6,0.35780667388030446,L1-C1
+context,anon_T,sup_10?,B7 OOS residual,none,6,0.3552223169966779,L1-C1
+context,anon_T,sup_10?,A1 OOS residual,none,6,0.33694947463586483,L2-C1
+context,anon_T,sup_10?,B7 OOS residual,none,6,0.31974919707846294,L2-C1
+context,anon_T,sup_10?,A1 OOS residual,none,6,0.6568254257041874,L2-C2
+context,anon_T,sup_10?,B7 OOS residual,none,6,0.39096330408138597,L2-C2
+context,anon_U,sup_125?,Cs,P+Ca,27,-0.6416571242100845,same month
+context,anon_U,sup_125?,client_centered,P+Ca,27,-0.6420449379102401,same month
+context,anon_U,sup_125?,Cs,core,27,-0.6766190312512241,same month
+context,anon_U,sup_125?,client_centered,core,27,-0.6765696374698715,same month
+context,anon_U,sup_125?,Cs,trend+history,27,-0.6132490022180079,same month
+context,anon_U,sup_125?,client_centered,trend+history,27,-0.6131765936674654,same month
+context,anon_U,sup_125?,Cs,core+trend+history,27,-0.39105740046187487,same month
+context,anon_U,sup_125?,client_centered,core+trend+history,27,-0.39049659502466194,same month
+context,anon_U,sup_125?,A1 OOS residual,none,16,0.5855395735394289,L1-C1
+context,anon_U,sup_125?,B7 OOS residual,none,16,0.4810224528588939,L1-C1
+context,anon_U,sup_125?,A1 OOS residual,none,16,0.5885438615985814,L2-C1
+context,anon_U,sup_125?,B7 OOS residual,none,16,0.4250896229371432,L2-C1
+context,anon_U,sup_125?,A1 OOS residual,none,16,0.6152173897286417,L2-C2
+context,anon_U,sup_125?,B7 OOS residual,none,16,0.4930401346092997,L2-C2
+context,anon_V,sup_160?,Cs,P+Ca,27,-0.6235760537747709,same month
+context,anon_V,sup_160?,client_centered,P+Ca,27,-0.6240712295423207,same month
+context,anon_V,sup_160?,Cs,core,27,-0.662688351008778,same month
+context,anon_V,sup_160?,client_centered,core,27,-0.6627197146958359,same month
+context,anon_V,sup_160?,Cs,trend+history,27,-0.5095901549942757,same month
+context,anon_V,sup_160?,client_centered,trend+history,27,-0.5092790961839527,same month
+context,anon_V,sup_160?,Cs,core+trend+history,27,-0.2983968047679817,same month
+context,anon_V,sup_160?,client_centered,core+trend+history,27,-0.2975236614983264,same month
+context,anon_V,sup_160?,A1 OOS residual,none,16,0.572518804820485,L1-C1
+context,anon_V,sup_160?,B7 OOS residual,none,16,0.460124861640523,L1-C1
+context,anon_V,sup_160?,A1 OOS residual,none,16,0.5724665152382266,L2-C1
+context,anon_V,sup_160?,B7 OOS residual,none,16,0.390641254441491,L2-C1
+context,anon_V,sup_160?,A1 OOS residual,none,16,0.6220143968828067,L2-C2
+context,anon_V,sup_160?,B7 OOS residual,none,16,0.4995492801272032,L2-C2
+context,anon_W,sup_250?,Cs,P+Ca,27,-0.6577509603463069,same month
+context,anon_W,sup_250?,client_centered,P+Ca,27,-0.6584099111001885,same month
+context,anon_W,sup_250?,Cs,core,27,-0.685676538535834,same month
+context,anon_W,sup_250?,client_centered,core,27,-0.6859569287914832,same month
+context,anon_W,sup_250?,Cs,trend+history,27,-0.405705484130099,same month
+context,anon_W,sup_250?,client_centered,trend+history,27,-0.405555086547448,same month
+context,anon_W,sup_250?,Cs,core+trend+history,27,-0.3533125870533587,same month
+context,anon_W,sup_250?,client_centered,core+trend+history,27,-0.3530541218127124,same month
+context,anon_W,sup_250?,A1 OOS residual,none,16,0.5541381671757122,L1-C1
+context,anon_W,sup_250?,B7 OOS residual,none,16,0.4247891042894642,L1-C1
+context,anon_W,sup_250?,A1 OOS residual,none,16,0.5538803520422123,L2-C1
+context,anon_W,sup_250?,B7 OOS residual,none,16,0.3761050523019446,L2-C1
+context,anon_W,sup_250?,A1 OOS residual,none,16,0.6037427020056082,L2-C2
+context,anon_W,sup_250?,B7 OOS residual,none,16,0.4874484892256996,L2-C2
+context,anon_X,sup_315?,Cs,P+Ca,27,-0.6670019639424276,same month
+context,anon_X,sup_315?,client_centered,P+Ca,27,-0.6677041790901248,same month
+context,anon_X,sup_315?,Cs,core,27,-0.6897991685838286,same month
+context,anon_X,sup_315?,client_centered,core,27,-0.6901657003467999,same month
+context,anon_X,sup_315?,Cs,trend+history,27,-0.3711845627261889,same month
+context,anon_X,sup_315?,client_centered,trend+history,27,-0.37111527704527614,same month
+context,anon_X,sup_315?,Cs,core+trend+history,27,-0.3662793898753246,same month
+context,anon_X,sup_315?,client_centered,core+trend+history,27,-0.36630275280607905,same month
+context,anon_X,sup_315?,A1 OOS residual,none,16,0.5155123226601396,L1-C1
+context,anon_X,sup_315?,B7 OOS residual,none,16,0.39985660185984817,L1-C1
+context,anon_X,sup_315?,A1 OOS residual,none,16,0.5118371172603107,L2-C1
+context,anon_X,sup_315?,B7 OOS residual,none,16,0.34358643156837576,L2-C1
+context,anon_X,sup_315?,A1 OOS residual,none,16,0.5483139034608155,L2-C2
+context,anon_X,sup_315?,B7 OOS residual,none,16,0.48589598914277077,L2-C2
+context,anon_Y,sup_40?,Cs,P+Ca,27,-0.3319228801828711,same month
+context,anon_Y,sup_40?,client_centered,P+Ca,27,-0.3315816129620275,same month
+context,anon_Y,sup_40?,Cs,core,27,-0.3494584159014056,same month
+context,anon_Y,sup_40?,client_centered,core,27,-0.3488622034041877,same month
+context,anon_Y,sup_40?,Cs,trend+history,27,0.07248698588863657,same month
+context,anon_Y,sup_40?,client_centered,trend+history,27,0.07313435712002345,same month
+context,anon_Y,sup_40?,Cs,core+trend+history,27,0.02714225391011563,same month
+context,anon_Y,sup_40?,client_centered,core+trend+history,27,0.028841270305780622,same month
+context,anon_Y,sup_40?,A1 OOS residual,none,16,0.44703431787199854,L1-C1
+context,anon_Y,sup_40?,B7 OOS residual,none,16,0.3586835283597702,L1-C1
+context,anon_Y,sup_40?,A1 OOS residual,none,16,0.46058347958016715,L2-C1
+context,anon_Y,sup_40?,B7 OOS residual,none,16,0.3396626476018959,L2-C1
+context,anon_Y,sup_40?,A1 OOS residual,none,16,0.48941077136570194,L2-C2
+context,anon_Y,sup_40?,B7 OOS residual,none,16,0.3968062515835409,L2-C2
+context,anon_Z,sup_400?,Cs,P+Ca,27,-0.671776497464999,same month
+context,anon_Z,sup_400?,client_centered,P+Ca,27,-0.6724598552236941,same month
+context,anon_Z,sup_400?,Cs,core,27,-0.6902880628661057,same month
+context,anon_Z,sup_400?,client_centered,core,27,-0.69067402573253,same month
+context,anon_Z,sup_400?,Cs,trend+history,27,-0.3282353176579489,same month
+context,anon_Z,sup_400?,client_centered,trend+history,27,-0.32816673643387567,same month
+context,anon_Z,sup_400?,Cs,core+trend+history,27,-0.3662776099670877,same month
+context,anon_Z,sup_400?,client_centered,core+trend+history,27,-0.36633864759792223,same month
+context,anon_Z,sup_400?,A1 OOS residual,none,16,0.3756829342488184,L1-C1
+context,anon_Z,sup_400?,B7 OOS residual,none,16,0.3181041951349907,L1-C1
+context,anon_Z,sup_400?,A1 OOS residual,none,16,0.36717317280027906,L2-C1
+context,anon_Z,sup_400?,B7 OOS residual,none,16,0.24511909275363156,L2-C1
+context,anon_Z,sup_400?,A1 OOS residual,none,16,0.3267137103319016,L2-C2
+context,anon_Z,sup_400?,B7 OOS residual,none,16,0.382020744187673,L2-C2
+context,anon_AA,sup_500?,Cs,P+Ca,27,-0.6275377729449062,same month
+context,anon_AA,sup_500?,client_centered,P+Ca,27,-0.6279844460998395,same month
+context,anon_AA,sup_500?,Cs,core,27,-0.6370520715696286,same month
+context,anon_AA,sup_500?,client_centered,core,27,-0.6372999309191716,same month
+context,anon_AA,sup_500?,Cs,trend+history,27,-0.5326708715955326,same month
+context,anon_AA,sup_500?,client_centered,trend+history,27,-0.5328272506960905,same month
+context,anon_AA,sup_500?,Cs,core+trend+history,27,-0.42096533565904165,same month
+context,anon_AA,sup_500?,client_centered,core+trend+history,27,-0.4213058504775012,same month
+context,anon_AA,sup_500?,A1 OOS residual,none,16,-0.2749920003440576,L1-C1
+context,anon_AA,sup_500?,B7 OOS residual,none,16,-0.15991238880906494,L1-C1
+context,anon_AA,sup_500?,A1 OOS residual,none,16,-0.2849036392321611,L2-C1
+context,anon_AA,sup_500?,B7 OOS residual,none,16,-0.3826496246555433,L2-C1
+context,anon_AA,sup_500?,A1 OOS residual,none,16,-0.17753076260691344,L2-C2
+context,anon_AA,sup_500?,B7 OOS residual,none,16,0.051290330958766034,L2-C2
+context,anon_AB,sup_80?,Cs,P+Ca,27,-0.445584986317344,same month
+context,anon_AB,sup_80?,client_centered,P+Ca,27,-0.44552003934849416,same month
+context,anon_AB,sup_80?,Cs,core,27,-0.48097760933164924,same month
+context,anon_AB,sup_80?,client_centered,core,27,-0.48048052012940423,same month
+context,anon_AB,sup_80?,Cs,trend+history,27,-0.2431759608021059,same month
+context,anon_AB,sup_80?,client_centered,trend+history,27,-0.24268145843716546,same month
+context,anon_AB,sup_80?,Cs,core+trend+history,27,-0.07655128484861985,same month
+context,anon_AB,sup_80?,client_centered,core+trend+history,27,-0.07491657813540335,same month
+context,anon_AB,sup_80?,A1 OOS residual,none,16,0.5579768744455705,L1-C1
+context,anon_AB,sup_80?,B7 OOS residual,none,16,0.4665692327182351,L1-C1
+context,anon_AB,sup_80?,A1 OOS residual,none,16,0.5665374960552754,L2-C1
+context,anon_AB,sup_80?,B7 OOS residual,none,16,0.42729064311235787,L2-C1
+context,anon_AB,sup_80?,A1 OOS residual,none,16,0.5700797636141409,L2-C2
+context,anon_AB,sup_80?,B7 OOS residual,none,16,0.45927256147324347,L2-C2
+context,anon_AC,TS?,Cs,P+Ca,36,-0.02510774053356774,same month
+context,anon_AC,TS?,client_centered,P+Ca,36,-0.03592225234523346,same month
+context,anon_AC,TS?,Cs,core,36,-0.2357559732427177,same month
+context,anon_AC,TS?,client_centered,core,36,-0.24123325649561467,same month
+context,anon_AC,TS?,Cs,trend+history,36,-0.2926627303398175,same month
+context,anon_AC,TS?,client_centered,trend+history,36,-0.2996413462690144,same month
+context,anon_AC,TS?,Cs,core+trend+history,36,-0.04723467218374672,same month
+context,anon_AC,TS?,client_centered,core+trend+history,36,-0.05299261317381597,same month
+context,anon_AC,TS?,A1 OOS residual,none,24,0.061252005168641356,L1-C1
+context,anon_AC,TS?,B7 OOS residual,none,24,0.11099294858887039,L1-C1
+context,anon_AC,TS?,A1 OOS residual,none,24,0.06133648274302253,L2-C1
+context,anon_AC,TS?,B7 OOS residual,none,24,0.12043791902817406,L2-C1
+context,anon_AC,TS?,A1 OOS residual,none,24,-0.10440303907586562,L2-C2
+context,anon_AC,TS?,B7 OOS residual,none,24,0.1709037293103286,L2-C2
+context,ratio_cao_p2o5,CaO_raw/P2O5_raw,Cs,P+Ca,36,0.000857054346835928,same month
+context,ratio_cao_p2o5,CaO_raw/P2O5_raw,client_centered,P+Ca,36,-0.0044251722770407955,same month
+context,ratio_cao_p2o5,CaO_raw/P2O5_raw,Cs,core,36,-0.0020481149478075267,same month
+context,ratio_cao_p2o5,CaO_raw/P2O5_raw,client_centered,core,36,-0.007295562914853125,same month
+context,ratio_cao_p2o5,CaO_raw/P2O5_raw,Cs,trend+history,36,0.7303119342111664,same month
+context,ratio_cao_p2o5,CaO_raw/P2O5_raw,client_centered,trend+history,36,0.7343143158704095,same month
+context,ratio_cao_p2o5,CaO_raw/P2O5_raw,Cs,core+trend+history,36,0.10251064636393152,same month
+context,ratio_cao_p2o5,CaO_raw/P2O5_raw,client_centered,core+trend+history,36,0.09537789002258502,same month
+context,ratio_cao_p2o5,CaO_raw/P2O5_raw,A1 OOS residual,none,24,0.06741727023753473,L1-C1
+context,ratio_cao_p2o5,CaO_raw/P2O5_raw,B7 OOS residual,none,24,0.32091070949525297,L1-C1
+context,ratio_cao_p2o5,CaO_raw/P2O5_raw,A1 OOS residual,none,24,0.09230549749928081,L2-C1
+context,ratio_cao_p2o5,CaO_raw/P2O5_raw,B7 OOS residual,none,24,0.48032605532518996,L2-C1
+context,ratio_cao_p2o5,CaO_raw/P2O5_raw,A1 OOS residual,none,24,0.4109019353481679,L2-C2
+context,ratio_cao_p2o5,CaO_raw/P2O5_raw,B7 OOS residual,none,24,0.34005833194794133,L2-C2
+context,ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,Cs,P+Ca,36,-0.2052876824804964,same month
+context,ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,client_centered,P+Ca,36,-0.19569261989009035,same month
+context,ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,Cs,core,36,0.029466993805569466,same month
+context,ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,client_centered,core,36,0.034935343272721665,same month
+context,ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,Cs,trend+history,36,0.002314395788278304,same month
+context,ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,client_centered,trend+history,36,0.008641338528652691,same month
+context,ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,Cs,core+trend+history,36,0.3597036807937126,same month
+context,ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,client_centered,core+trend+history,36,0.3716864507504357,same month
+context,ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,A1 OOS residual,none,24,0.010448784930090896,L1-C1
+context,ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,B7 OOS residual,none,24,-0.004719180421806454,L1-C1
+context,ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,A1 OOS residual,none,24,-0.008588544351767617,L2-C1
+context,ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,B7 OOS residual,none,24,-0.11071395487376375,L2-C1
+context,ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,A1 OOS residual,none,24,0.09976803970571252,L2-C2
+context,ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,B7 OOS residual,none,24,-0.04237278815935122,L2-C2
+context,A_proxy,A_proxy,Cs,P+Ca,36,0.2009483228773209,same month
+context,A_proxy,A_proxy,client_centered,P+Ca,36,0.1905366507195167,same month
+context,A_proxy,A_proxy,Cs,core,36,-0.0031738902119443618,same month
+context,A_proxy,A_proxy,client_centered,core,36,-0.008607169985119402,same month
+context,A_proxy,A_proxy,Cs,trend+history,36,0.7454385623038997,same month
+context,A_proxy,A_proxy,client_centered,trend+history,36,0.7486650788549432,same month
+context,A_proxy,A_proxy,Cs,core+trend+history,36,0.08981615634610758,same month
+context,A_proxy,A_proxy,client_centered,core+trend+history,36,0.08229027373736228,same month
+context,A_proxy,A_proxy,A1 OOS residual,none,24,0.06449385140883504,L1-C1
+context,A_proxy,A_proxy,B7 OOS residual,none,24,0.3210264744557349,L1-C1
+context,A_proxy,A_proxy,A1 OOS residual,none,24,0.09420200736444378,L2-C1
+context,A_proxy,A_proxy,B7 OOS residual,none,24,0.5072064361176247,L2-C1
+context,A_proxy,A_proxy,A1 OOS residual,none,24,0.3823694452128441,L2-C2
+context,A_proxy,A_proxy,B7 OOS residual,none,24,0.35091254919014536,L2-C2
+context,anon_F_over_raw_P,CO2?/P2O5_raw,Cs,P+Ca,36,0.03479948309270835,same month
+context,anon_F_over_raw_P,CO2?/P2O5_raw,client_centered,P+Ca,36,0.0286638431012439,same month
+context,anon_F_over_raw_P,CO2?/P2O5_raw,Cs,core,36,0.09628047423466694,same month
+context,anon_F_over_raw_P,CO2?/P2O5_raw,client_centered,core,36,0.08683387021966275,same month
+context,anon_F_over_raw_P,CO2?/P2O5_raw,Cs,trend+history,36,0.7299938173588132,same month
+context,anon_F_over_raw_P,CO2?/P2O5_raw,client_centered,trend+history,36,0.7322882169183984,same month
+context,anon_F_over_raw_P,CO2?/P2O5_raw,Cs,core+trend+history,36,0.21795814425761312,same month
+context,anon_F_over_raw_P,CO2?/P2O5_raw,client_centered,core+trend+history,36,0.2064553651851758,same month
+context,anon_F_over_raw_P,CO2?/P2O5_raw,A1 OOS residual,none,24,0.1994679832657999,L1-C1
+context,anon_F_over_raw_P,CO2?/P2O5_raw,B7 OOS residual,none,24,0.3711518429748326,L1-C1
+context,anon_F_over_raw_P,CO2?/P2O5_raw,A1 OOS residual,none,24,0.23390471120895268,L2-C1
+context,anon_F_over_raw_P,CO2?/P2O5_raw,B7 OOS residual,none,24,0.5407505448303475,L2-C1
+context,anon_F_over_raw_P,CO2?/P2O5_raw,A1 OOS residual,none,24,0.4323117545137624,L2-C2
+context,anon_F_over_raw_P,CO2?/P2O5_raw,B7 OOS residual,none,24,0.38641370710435974,L2-C2
+context,anon_L_over_raw_P,MgO?/P2O5_raw,Cs,P+Ca,36,-0.07200472465812158,same month
+context,anon_L_over_raw_P,MgO?/P2O5_raw,client_centered,P+Ca,36,-0.08021282243156785,same month
+context,anon_L_over_raw_P,MgO?/P2O5_raw,Cs,core,36,-0.14442715325627986,same month
+context,anon_L_over_raw_P,MgO?/P2O5_raw,client_centered,core,36,-0.1498104345143864,same month
+context,anon_L_over_raw_P,MgO?/P2O5_raw,Cs,trend+history,36,0.6091211104805159,same month
+context,anon_L_over_raw_P,MgO?/P2O5_raw,client_centered,trend+history,36,0.6077461326415721,same month
+context,anon_L_over_raw_P,MgO?/P2O5_raw,Cs,core+trend+history,36,-0.003513827509052926,same month
+context,anon_L_over_raw_P,MgO?/P2O5_raw,client_centered,core+trend+history,36,-0.01173471771910629,same month
+context,anon_L_over_raw_P,MgO?/P2O5_raw,A1 OOS residual,none,24,-0.1542969059267084,L1-C1
+context,anon_L_over_raw_P,MgO?/P2O5_raw,B7 OOS residual,none,24,0.11258187169253606,L1-C1
+context,anon_L_over_raw_P,MgO?/P2O5_raw,A1 OOS residual,none,24,-0.1620259062578904,L2-C1
+context,anon_L_over_raw_P,MgO?/P2O5_raw,B7 OOS residual,none,24,0.08931390679302852,L2-C1
+context,anon_L_over_raw_P,MgO?/P2O5_raw,A1 OOS residual,none,24,0.24360230247295092,L2-C2
+context,anon_L_over_raw_P,MgO?/P2O5_raw,B7 OOS residual,none,24,0.2849588504898404,L2-C2
+context,anon_J_over_raw_P,Fe2O3?/P2O5_raw,Cs,P+Ca,36,-0.23893600587311178,same month
+context,anon_J_over_raw_P,Fe2O3?/P2O5_raw,client_centered,P+Ca,36,-0.23247413323910296,same month
+context,anon_J_over_raw_P,Fe2O3?/P2O5_raw,Cs,core,36,-0.22826101828495557,same month
+context,anon_J_over_raw_P,Fe2O3?/P2O5_raw,client_centered,core,36,-0.2219675943057644,same month
+context,anon_J_over_raw_P,Fe2O3?/P2O5_raw,Cs,trend+history,36,0.25517147422180086,same month
+context,anon_J_over_raw_P,Fe2O3?/P2O5_raw,client_centered,trend+history,36,0.2620104997366038,same month
+context,anon_J_over_raw_P,Fe2O3?/P2O5_raw,Cs,core+trend+history,36,-0.18561229570108623,same month
+context,anon_J_over_raw_P,Fe2O3?/P2O5_raw,client_centered,core+trend+history,36,-0.1778761346185966,same month
+context,anon_J_over_raw_P,Fe2O3?/P2O5_raw,A1 OOS residual,none,24,0.07423044316324497,L1-C1
+context,anon_J_over_raw_P,Fe2O3?/P2O5_raw,B7 OOS residual,none,24,0.2046005465666125,L1-C1
+context,anon_J_over_raw_P,Fe2O3?/P2O5_raw,A1 OOS residual,none,24,0.09372112837434213,L2-C1
+context,anon_J_over_raw_P,Fe2O3?/P2O5_raw,B7 OOS residual,none,24,0.32288398663561574,L2-C1
+context,anon_J_over_raw_P,Fe2O3?/P2O5_raw,A1 OOS residual,none,24,0.33381898725735065,L2-C2
+context,anon_J_over_raw_P,Fe2O3?/P2O5_raw,B7 OOS residual,none,24,0.3414121256029212,L2-C2
+context,anon_B_over_raw_P,Al2O3?/P2O5_raw,Cs,P+Ca,36,-0.2673734459242894,same month
+context,anon_B_over_raw_P,Al2O3?/P2O5_raw,client_centered,P+Ca,36,-0.248606268099354,same month
+context,anon_B_over_raw_P,Al2O3?/P2O5_raw,Cs,core,36,-0.2658074926858755,same month
+context,anon_B_over_raw_P,Al2O3?/P2O5_raw,client_centered,core,36,-0.2464776103302673,same month
+context,anon_B_over_raw_P,Al2O3?/P2O5_raw,Cs,trend+history,36,0.4384570693295899,same month
+context,anon_B_over_raw_P,Al2O3?/P2O5_raw,client_centered,trend+history,36,0.45441250271131184,same month
+context,anon_B_over_raw_P,Al2O3?/P2O5_raw,Cs,core+trend+history,36,-0.1376579495756755,same month
+context,anon_B_over_raw_P,Al2O3?/P2O5_raw,client_centered,core+trend+history,36,-0.11122805878950352,same month
+context,anon_B_over_raw_P,Al2O3?/P2O5_raw,A1 OOS residual,none,24,0.07986390036700464,L1-C1
+context,anon_B_over_raw_P,Al2O3?/P2O5_raw,B7 OOS residual,none,24,0.26645715103717327,L1-C1
+context,anon_B_over_raw_P,Al2O3?/P2O5_raw,A1 OOS residual,none,24,0.07726688080647197,L2-C1
+context,anon_B_over_raw_P,Al2O3?/P2O5_raw,B7 OOS residual,none,24,0.27117577400370524,L2-C1
+context,anon_B_over_raw_P,Al2O3?/P2O5_raw,A1 OOS residual,none,24,0.34001767742582095,L2-C2
+context,anon_B_over_raw_P,Al2O3?/P2O5_raw,B7 OOS residual,none,24,0.390272243372546,L2-C2

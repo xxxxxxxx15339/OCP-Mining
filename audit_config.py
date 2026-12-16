@@ -8,7 +8,7 @@ from datetime import date
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
+ROOT = HERE
 OUT = HERE / "reports"
 if run_id := os.environ.get("CS_AUDIT_RUN"):
     if not re.fullmatch(r"day1-[a-f0-9]{32}", run_id):

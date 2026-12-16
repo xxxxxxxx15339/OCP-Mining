@@ -1,0 +1,9 @@
+policy,complete_sieve_test,n,satisfied
+strict,"all in [0,100]",320,319
+strict,nonincreasing,320,317
+strict,nondecreasing,320,0
+strict,sum <= 100,320,0
+context,"all in [0,100]",423,422
+context,nonincreasing,423,420
+context,nondecreasing,423,0
+context,sum <= 100,423,0

@@ -1,5 +1,5 @@
 # Reference calculation • Data_to_Complete_hackathon.xlsx
-Cs ACS SIMULATOR, A1:C10. Exact expressions from formula mode, with their number formats in reports/formula_inventory.csv.
+Cs ACS SIMULATOR, A1:C10. Exact expressions from formula mode, with their number formats in [formula_inventory.csv](formula_inventory.csv).
 
 ~~~text
 B10 =(98/56*0.991*0.98*B2/B3-98/96*B4/B3+1/B8/B7*B6*98/96)/B9

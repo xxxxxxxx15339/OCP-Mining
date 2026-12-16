@@ -1,0 +1,16 @@
+workbook,sheet,grade,grade_cell,variable,label_cell,unit,basis,cells,issue
+Classeur6.xlsx,Feuil1,THT,A3,P2O5,B3,UNKNOWN,UNKNOWN,C3:D3,unit not labelled
+Classeur6.xlsx,Feuil1,THT,A3,MgO,B8,UNKNOWN,UNKNOWN,C8:D8,unit not labelled
+Classeur6.xlsx,Feuil1,HTN - HTM,A20,P2O5,B20,UNKNOWN,UNKNOWN,C20:D20,unit not labelled
+Classeur6.xlsx,Feuil1,HTN - HTM,A20,MgO,B25,UNKNOWN,UNKNOWN,C25:D25,unit not labelled
+Classeur6.xlsx,Feuil1,HTN - HTM,A20,F-%,B29,%,UNKNOWN,C29:D29,zero width
+Classeur6.xlsx,Feuil1,HTN - HTM,A20,Ni PPM,B34,ppm,UNKNOWN,C34:D34,"Ni scale outlier, verify row and unit"
+Classeur6.xlsx,Feuil1,MT,A37,P2O5,B37,UNKNOWN,UNKNOWN,C37:D37,unit not labelled
+Classeur6.xlsx,Feuil1,MT,A37,MgO,B42,UNKNOWN,UNKNOWN,C42:D42,unit not labelled
+Classeur6.xlsx,Feuil1,BTR,A54,P2O5,B54,UNKNOWN,UNKNOWN,C54:D54,unit not labelled
+Classeur6.xlsx,Feuil1,BTR,A54,MgO,B59,UNKNOWN,UNKNOWN,C59:D59,unit not labelled
+Classeur6.xlsx,Feuil1,BT,A71,P2O5,B71,UNKNOWN,UNKNOWN,C71:D71,unit not labelled
+Classeur6.xlsx,Feuil1,BT,A71,MgO,B76,UNKNOWN,UNKNOWN,C76:D76,unit not labelled
+Classeur6.xlsx,Feuil1,TBT,A88,P2O5,B88,UNKNOWN,UNKNOWN,C88:D88,missing bound
+Classeur6.xlsx,Feuil1,TBT,A88,P2O5,B88,UNKNOWN,UNKNOWN,C88:D88,unit not labelled
+Classeur6.xlsx,Feuil1,TBT,A88,MgO,B93,UNKNOWN,UNKNOWN,C93:D93,unit not labelled

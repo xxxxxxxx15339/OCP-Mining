@@ -1,0 +1,4 @@
+scope,source,output,formula,status,use
+"Classeur6 C:D rows 3,20,37,54",numerator (unit unspecified),P2O5 label,x / 2.1852,VERIFIED,formula only
+Sheet_02 O,raw,raw,x,VERIFIED,model input
+Sheet_02 O,assumed BPL,hypothetical P2O5,x / 2.1852,PROVISIONAL,diagnostics only

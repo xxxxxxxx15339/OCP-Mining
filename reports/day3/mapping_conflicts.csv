@@ -1,0 +1,11 @@
+identifier,status,issue,action
+E20,CONFLICTING,"Axe01 sup_10,Axe02 Cl",scope by axis
+E21,CONFLICTING,"Axe01 sup_125,Axe02 Ba",scope by axis
+E22,CONFLICTING,"Axe01 sup_160,Axe02 Sr",scope by axis
+E5,PROVISIONAL,reactive and total,retain both qualifiers
+E1,CONFLICTING,historical scale vs examples,no conversion
+E11,UNAVAILABLE,MO only on Axe02,do not add to Axe01
+density,UNKNOWN,medium unspecified,do not use for reactor density
+E20-E29,UNKNOWN,sup convention not defined,block derived fractions
+E30,UNKNOWN,TS not expanded,flag above 100
+hashed headers,PROVISIONAL,no literal historical headers in official mapping,retain original aliases

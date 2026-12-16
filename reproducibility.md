@@ -1,30 +1,30 @@
 # Reproducing the local D1 audit
 
-Use the project root with the three authorized xlsx files and unchanged private/evaluation_protocol.md. The tested environment is Python 3.14.8 with LibreOffice 26.8.1.1 on PATH. Use the existing environment or create one with uv venv --python 3.14 .venv and uv pip install -r private/requirements.txt. No new library is required. No remote compute, external workbook refresh or native Excel is used.
+Use the project root with the three authorized xlsx files and unchanged evaluation_protocol.md. The tested environment is Python 3.14.8 with LibreOffice 26.8.1.1 on PATH. Use the existing environment or create one with uv venv --python 3.14 .venv and uv pip install -r requirements.txt. No new library is required. No remote compute, external workbook refresh or native Excel is used.
 
 ~~~bash
 source .venv/bin/activate
-python private/run_audit.py
-python -O private/verify.py
-python -m pytest -q private/
-ruff check private/
-ruff format --check private/*.py
+python run_audit.py
+python -O verify.py
+python -m pytest -q
+ruff check .
+ruff format --check *.py
 ~~~
 
 Equivalent individual stages, in order, from the same root
 
 ~~~bash
-python private/data_audit.py
-python private/parity.py
-python private/figures.py
-python private/verify.py
+python data_audit.py
+python parity.py
+python figures.py
+python verify.py
 ~~~
 
 Use one writer per directory. Each stage invalidates the prior success manifest before generating results. The hidden .execution.json file records the start time, run ID and stage receipts. Failed stages cannot reuse old success receipts. An interrupted run may leave old files on disk. Only a successful fresh verifier run establishes current validity. run_manifest.json is written atomically after verification. It records versions, approved and observed hashes, test identities, code and artifact hashes. Git fields are null if metadata is unavailable. The manifest is local provenance, not a cryptographic signature.
 
-For another reproducibility check save the sorted SHA-256 output for private/reports/*.csv and private/reports/*.png, rerun run_audit.py and compare. Exclude the timestamped manifest and execution receipt. The parity generator and verifier each launch an isolated Calc process on temporary copies of just the allowed formula cells. Missing Calc fails the mandatory check.
+For another reproducibility check save the sorted SHA-256 output for reports/*.csv and reports/*.png, rerun run_audit.py and compare. Exclude the timestamped manifest and execution receipt. The parity generator and verifier each launch an isolated Calc process on temporary copies of just the allowed formula cells. Missing Calc fails the mandatory check.
 
-## Expected artifacts under private/reports
+## Expected artifacts under reports
 Names in the next table omit .csv. The first 13 reports retain the existing names.
 
 |Contents|Reports|
@@ -54,13 +54,13 @@ The supplied Wilson et al. scientific computing guidance informs provenance and 
 From the project root with .venv active, run the following.
 
 ~~~bash
-python private/run_day1.py
-python -O private/run_day1.py --validate private/reports/day1_latest
+python run_day1.py
+python -O run_day1.py --validate reports/day1_latest
 ~~~
 
-The first command runs the tests and Ruff, creates a new reports/day1-<id> directory, runs the original audit and independent Calc comparisons there, freezes the augmented calendar, writes the panel and development reports and replays them under optimized Python. The day1_latest link advances after success. Previous audit reports at the root are preserved as baseline fixtures for integration tests. The run-specific audit/ directory holds the regenerated earlier evidence. The second command optionally repeats verification. Use the same environment and one writer. The project directory has no Git metadata, so the manifest captures source code hashes and leaves Git fields null.
+The first command runs the tests and Ruff, creates a new reports/day1-<id> directory, runs the original audit and independent Calc comparisons there, freezes the augmented calendar, writes the panel and development reports and replays them under optimized Python. The day1_latest link advances after success. Previous audit reports at the root are preserved as baseline fixtures for integration tests. The run-specific audit/ directory holds the regenerated earlier evidence. The second command optionally repeats verification. Use the same environment and one writer. The manifest captures source hashes and available Git metadata.
 
-Run twice and compare scientific_hashes in both run manifests. Include all nested audit CSVs and figures plus the new tables, figures, frozen documents and decision. Exclude stage receipts, UUIDs, timestamps and runtime metadata. The two-run comparison for this handoff is in reports/day1_reproduction.json.
+Run twice and compare scientific_hashes in both run manifests. Include all nested audit CSVs and figures plus the new tables, figures, frozen documents and decision. Exclude stage receipts, UUIDs, timestamps and runtime metadata. The two-run comparison for this handoff is in day1_reproduction.json.
 
 ### Reading the panels
 - monthly_panel.csv is strict.assay.S0. alternative_panels.csv has eleven other views. Use axis, client and month inside one view. Never concatenate views as extra outcomes.

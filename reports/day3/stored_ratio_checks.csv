@@ -1,0 +1,17 @@
+file,sheet,ratio,denominator,n,within_1e-9,median_absolute_error,max_absolute_error
+dataset_01.xlsx,Sheet_01,CaO/P,raw,849,849,1.1102230246251565e-16,4.440892098500626e-16
+dataset_01.xlsx,Sheet_01,CaO/P,BPL hypothesis,849,0,0.8922814870758388,0.9233375083972989
+dataset_01.xlsx,Sheet_01,Cd/P x100,raw,849,849,3.552713678800501e-15,2.1316282072803006e-14
+dataset_01.xlsx,Sheet_01,Cd/P x100,BPL hypothesis,849,0,32.85063845368053,50.60401222522315
+dataset_01.xlsx,Sheet_02,CaO/P,raw,778,778,1.2212453270876722e-15,2.55351295663786e-15
+dataset_01.xlsx,Sheet_02,CaO/P,BPL hypothesis,778,0,0.889905708459412,0.9305486350127158
+dataset_01.xlsx,Sheet_02,Cd/P x100,raw,778,778,1.4210854715202004e-14,4.973799150320701e-14
+dataset_01.xlsx,Sheet_02,Cd/P x100,BPL hypothesis,778,0,33.91653118464519,53.635588994476116
+dataset_01.xlsx,Sheet_03,CaO/P,raw,0,0,,
+dataset_01.xlsx,Sheet_03,CaO/P,BPL hypothesis,0,0,,
+dataset_01.xlsx,Sheet_03,Cd/P x100,raw,0,0,,
+dataset_01.xlsx,Sheet_03,Cd/P x100,BPL hypothesis,0,0,,
+dataset_02.xlsx,Sheet_01,CaO/P,raw,497,497,1.1102230246251565e-16,3.3306690738754696e-16
+dataset_02.xlsx,Sheet_01,CaO/P,BPL hypothesis,497,0,0.9289168236647137,0.9521536325246087
+dataset_02.xlsx,Sheet_01,Cd/P x100,raw,497,497,7.105427357601002e-15,2.1316282072803006e-14
+dataset_02.xlsx,Sheet_01,Cd/P x100,BPL hypothesis,497,0,50.196334773685535,58.00310800312257

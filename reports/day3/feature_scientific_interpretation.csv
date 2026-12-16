@@ -1,0 +1,36 @@
+alias,feature,interpretation,evidence,association,prediction,causal_evidence
+anon_B,Al2O3?,Aluminium oxide may mark impurity-rich rock. No reaction or recovery coefficient.,domain hypothesis only,chemical_feature_stability.csv,not tested in targeted models,none
+anon_C,As?,Possible compositional marker. No specific acid-demand mechanism assigned.,domain hypothesis only,chemical_feature_stability.csv,not tested in targeted models,none
+cao_proxy,CaO_raw,Numerator of the workbook contrast. Neither the acid-consuming fraction nor mineral source is known.,simulator structure,chemical_feature_stability.csv,ablation_results.csv,none
+anon_E,Cd?,Possible compositional marker. No specific acid-demand mechanism assigned.,domain hypothesis only,chemical_feature_stability.csv,not tested in targeted models,none
+anon_F,CO2?,Carbonate indicator hypothesis. Check association after Ca and P adjustment. No carbonate species or stoichiometric yield identified.,domain hypothesis only,chemical_feature_stability.csv,ablation_results.csv,none
+anon_G,Cr?,Possible compositional marker. No specific acid-demand mechanism assigned.,domain hypothesis only,chemical_feature_stability.csv,not tested in targeted models,none
+anon_H,Density?,Density may reflect slurry concentration. Sample medium and relation to reactor unknown.,domain hypothesis only,chemical_feature_stability.csv,not tested in targeted models,none
+anon_I,Fluoride?,Fluoride may track mineral composition. No speciation or process loss data.,domain hypothesis only,chemical_feature_stability.csv,not tested in targeted models,none
+anon_J,Fe2O3?,Iron oxide may mark impurity-rich rock. No reaction or recovery coefficient.,domain hypothesis only,chemical_feature_stability.csv,not tested in targeted models,none
+anon_K,K2O?,Possible compositional marker. No specific acid-demand mechanism assigned.,domain hypothesis only,chemical_feature_stability.csv,not tested in targeted models,none
+anon_L,MgO?,Possible mineral composition proxy. Do not transfer the simulator E3 threshold onto this scale.,domain hypothesis only,chemical_feature_stability.csv,ablation_results.csv,none
+anon_M,Na2O?,Possible compositional marker. No specific acid-demand mechanism assigned.,domain hypothesis only,chemical_feature_stability.csv,not tested in targeted models,none
+anon_N,Ni?,Possible compositional marker. No specific acid-demand mechanism assigned.,domain hypothesis only,chemical_feature_stability.csv,not tested in targeted models,none
+p2o5_proxy,P2O5_raw,Potential grade or denominator effect. Physical scale unresolved.,simulator structure,chemical_feature_stability.csv,ablation_results.csv,none
+anon_P,Pb?,Possible compositional marker. No specific acid-demand mechanism assigned.,domain hypothesis only,chemical_feature_stability.csv,not tested in targeted models,none
+anon_Q,Si_reactive?,Operationally reactive silica may distinguish reactivity from bulk silica. Method unknown.,domain hypothesis only,chemical_feature_stability.csv,ablation_results.csv,none
+anon_R,Si_total?,Bulk silica may mark gangue variation. Fraction shared with reactive silica unknown.,domain hypothesis only,chemical_feature_stability.csv,ablation_results.csv,none
+rock_so4_proxy,Rock_SO4_raw,Rock sulfate enters the workbook contrast with negative sign. Separate from free reactor sulfate.,simulator structure,chemical_feature_stability.csv,ablation_results.csv,none
+anon_T,sup_10?,Sieve descriptor hypothesis only. Cumulative definition unconfirmed.,domain hypothesis only,chemical_feature_stability.csv,not tested in targeted models,none
+anon_U,sup_125?,Sieve descriptor hypothesis only. Cumulative definition unconfirmed.,domain hypothesis only,chemical_feature_stability.csv,not tested in targeted models,none
+anon_V,sup_160?,Sieve descriptor hypothesis only. Cumulative definition unconfirmed.,domain hypothesis only,chemical_feature_stability.csv,not tested in targeted models,none
+anon_W,sup_250?,Sieve descriptor hypothesis only. Cumulative definition unconfirmed.,domain hypothesis only,chemical_feature_stability.csv,not tested in targeted models,none
+anon_X,sup_315?,Sieve descriptor hypothesis only. Cumulative definition unconfirmed.,domain hypothesis only,chemical_feature_stability.csv,not tested in targeted models,none
+anon_Y,sup_40?,Sieve descriptor hypothesis only. Cumulative definition unconfirmed.,domain hypothesis only,chemical_feature_stability.csv,not tested in targeted models,none
+anon_Z,sup_400?,Sieve descriptor hypothesis only. Cumulative definition unconfirmed.,domain hypothesis only,chemical_feature_stability.csv,not tested in targeted models,none
+anon_AA,sup_500?,Sieve descriptor hypothesis only. Cumulative definition unconfirmed.,domain hypothesis only,chemical_feature_stability.csv,not tested in targeted models,none
+anon_AB,sup_80?,Sieve descriptor hypothesis only. Cumulative definition unconfirmed.,domain hypothesis only,chemical_feature_stability.csv,not tested in targeted models,none
+anon_AC,TS?,TS meaning unresolved. No solids interpretation assumed.,domain hypothesis only,chemical_feature_stability.csv,not tested in targeted models,none
+ratio_cao_p2o5,CaO_raw/P2O5_raw,Normalize by raw grade for a statistical contrast only. No common mass basis verified.,domain hypothesis only,chemical_feature_stability.csv,not tested in targeted models,none
+ratio_so4_p2o5,Rock_SO4_raw/P2O5_raw,Normalize by raw grade for a statistical contrast only. No common mass basis verified.,domain hypothesis only,chemical_feature_stability.csv,not tested in targeted models,none
+A_proxy,A_proxy,Two terms from the simulator equation. Missing operating terms preclude a simulated Cs.,simulator structure,chemical_feature_stability.csv,ablation_results.csv,none
+anon_F_over_raw_P,CO2?/P2O5_raw,Normalize by raw grade for a statistical contrast only. No common mass basis verified.,domain hypothesis only,chemical_feature_stability.csv,ablation_results.csv,none
+anon_L_over_raw_P,MgO?/P2O5_raw,Normalize by raw grade for a statistical contrast only. No common mass basis verified.,domain hypothesis only,chemical_feature_stability.csv,ablation_results.csv,none
+anon_J_over_raw_P,Fe2O3?/P2O5_raw,Normalize by raw grade for a statistical contrast only. No common mass basis verified.,domain hypothesis only,chemical_feature_stability.csv,ablation_results.csv,none
+anon_B_over_raw_P,Al2O3?/P2O5_raw,Normalize by raw grade for a statistical contrast only. No common mass basis verified.,domain hypothesis only,chemical_feature_stability.csv,ablation_results.csv,none

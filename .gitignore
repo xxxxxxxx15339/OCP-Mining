@@ -1,0 +1,7 @@
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+/*.xlsx
+/cs_prediction.zip
+/reports/reserved_2024/

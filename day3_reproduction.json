@@ -1,0 +1,28 @@
+{
+  "initial_head": "3ef84f6b376a59874117307a4acd8a262591fbf5",
+  "initial_test_collection_errors": 5,
+  "original_root_only_collection_errors": 1,
+  "existing_tests_after_repair": 210,
+  "final_tests": "227 passed in 104.71s (0:01:44)",
+  "runs": [
+    {
+      "PYTHONHASHSEED": 11,
+      "manifest_sha256": "b58100186cf1fa746499ebf369f0f8190c8eb831add0c50897b490343b304b5f"
+    },
+    {
+      "PYTHONHASHSEED": 203,
+      "manifest_sha256": "b58100186cf1fa746499ebf369f0f8190c8eb831add0c50897b490343b304b5f"
+    }
+  ],
+  "same_sources_code_versions_outputs": true,
+  "outputs": 124,
+  "compared": {
+    "model_predictions.csv": "588795692a93f5d627c57a7c0080b0dbce41fa0886dcf66f9b190cf7f8b082f1",
+    "feature_selection_by_fold.csv": "9757c8fe2260a13ad79d138445e92cde621f7e1ad57fafb0b237b6794cfdafba",
+    "model_scores.csv": "6bf700ecfc18b5d161d5a687cb5728a7482b7785983fa7a99dc25e819fe6cb54",
+    "paired_comparisons.csv": "a0263385afb3e7bc163755cebfc70c8dfad2fba35c6761a7dc4602f8567d7e4d",
+    "ablation_results.csv": "810c7f25cfc6d05d5006e70f9604e8e1febd5c803d3802149045c65bfcdf3952"
+  },
+  "freeze_sha256": "ab67d98c25ce473c733a624b581a249924e50aac08ea8642b21d33ee9161aedf",
+  "reserved_evaluation": "not run"
+}

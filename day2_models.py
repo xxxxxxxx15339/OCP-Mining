@@ -18,8 +18,8 @@ SCENARIOS = {
 CTX = ["latest", "exact", "mean2", "mean3", "ewm", "trend", "sd3", "age"]
 
 
-def context(y: pd.DataFrame, lag: int) -> dict:
-    y = y.reindex(CAL)
+def context(y: pd.DataFrame, lag: int, *, calendar=CAL) -> dict:
+    y = y.reindex(calendar)
     h = y.shift(lag)
     t = pd.DataFrame(
         np.broadcast_to(np.arange(len(y))[:, None], y.shape),
@@ -40,12 +40,12 @@ def context(y: pd.DataFrame, lag: int) -> dict:
     }
 
 
-def align(x: pd.DataFrame, scenario: str) -> pd.DataFrame:
+def align(x: pd.DataFrame, scenario: str, *, calendar=CAL) -> pd.DataFrame:
     if scenario == "retro-S2":
-        x = x.reindex(CAL)
+        x = x.reindex(calendar)
         mix = 0.75 * x[CORE] + 0.25 * x[CORE].shift()
         return pd.concat([mix, physics(mix)], axis=1)
-    return x.reindex(CAL).shift(SCENARIOS[scenario][1])
+    return x.reindex(calendar).shift(SCENARIOS[scenario][1])
 
 
 def specs(anonymous: list) -> dict:
@@ -89,6 +89,19 @@ def prepare(train: np.ndarray, test: np.ndarray, names: list, compact=False) -> 
     valid = np.isfinite(train)
     count = valid.sum(0)
     use = np.where(count >= max(3, len(train) * 0.5))[0]
+    if compact:
+        # Retain declared context first. Prioritize the carbonate, magnesium,
+        # silica and oxide hypotheses, then support and lexical alias.
+        priority = ["anon_F", "anon_L", "anon_Q", "anon_R", "anon_J", "anon_B"]
+
+        def order(i):
+            name = names[i]
+            if not name.startswith("anon_"):
+                return (0, i)
+            rank = priority.index(name) if name in priority else len(priority)
+            return (1, rank, -int(count[i]), name)
+
+        use = sorted(use, key=order)
     if not len(use):
         return train[:, :0], test[:, :0], [], {}
     train = np.where(valid, train, np.nan)[:, use]
@@ -153,12 +166,19 @@ def fit(x: np.ndarray, z: np.ndarray, y: np.ndarray, model: str) -> tuple:
 
 
 def evaluate(
-    y: pd.DataFrame, x: pd.DataFrame, scenario: str, only=None, omit=None
+    y: pd.DataFrame,
+    x: pd.DataFrame,
+    scenario: str,
+    only=None,
+    omit=None,
+    *,
+    calendar=CAL,
+    start=VALIDATE,
 ) -> tuple:
     """One origin per month. Hold shared exposures together even for residual models."""
     l, _c = SCENARIOS[scenario]
-    y = y.reindex(CAL)
-    h = context(y, l)
+    y = y.reindex(calendar)
+    h = context(y, l, calendar=calendar)
     names = list(y.columns)
     n = len(names)
     t = np.repeat(np.arange(len(y)), n)
@@ -166,7 +186,7 @@ def evaluate(
     identities = np.eye(n)[client]
     target = y.to_numpy().ravel()
     base = h["latest"].to_numpy().ravel()
-    chem = align(x, scenario).reindex(CAL)
+    chem = align(x, scenario, calendar=calendar).reindex(calendar)
     data = {k: v.to_numpy().ravel() for k, v in h.items()}
     data.update({k: np.repeat(chem[k].to_numpy(), n) for k in chem})
     data["time"] = t
@@ -179,8 +199,8 @@ def evaluate(
         plans = {k: plans[k] for k in ["E0", "E1", "E2", "E3"]}
     values = []
     selection = []
-    for i, m in enumerate(CAL):
-        if str(m) < VALIDATE:
+    for i, m in enumerate(calendar):
+        if str(m) < start:
             continue
         tr = (t <= i - l) & np.isfinite(target) & np.isfinite(base)
         if omit is not None:
@@ -297,7 +317,7 @@ def evaluate(
                             len(set(features + kept)),
                             len(kept),
                             len(np.unique(t[train])),
-                            str(CAL[i - l]),
+                            str(calendar[i - l]),
                             f in kept,
                             coefs.get(f, np.nan),
                             *params.get(f, (np.nan,) * 4),

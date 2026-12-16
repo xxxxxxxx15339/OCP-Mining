@@ -61,8 +61,8 @@ def hashes(path: Path) -> dict:
 def main() -> None:
     checks = {}
     for args in (
-        [sys.executable, "-m", "pytest", "-q", "private/"],
-        ["ruff", "check", "private/"],
+        [sys.executable, "-m", "pytest", "-q", "."],
+        ["ruff", "check", "."],
     ):
         checks[" ".join(args)] = command(args)
     require("skipped" not in next(iter(checks.values())), "inspect skipped tests")

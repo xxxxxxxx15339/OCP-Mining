@@ -1,6 +1,6 @@
 # OCP Mining • Day 2 technical report
 
-[Methods, assumptions and file guide](day2_protocol.md) · [Results](reports/day2_latest) · [Notebook](day2_review.ipynb) · [Frozen evaluation](evaluation_protocol.md)
+[Methods, assumptions and file guide](day2_protocol.md) · [Results](day2-d6f10e0cf6bd432bb1508d709f613059) · [Notebook](day2_review.ipynb) · [Frozen evaluation](evaluation_protocol.md)
 
 ## 1. Executive summary
 
@@ -16,7 +16,7 @@ Strict same-month A_proxy tracked equal-client Cs closely (Pearson 0.722 over 36
 
 The calendar-only trend benchmark also deserves attention. Its L2-C2 MAE of 0.015329 beats every B model there. With t−2 chemistry the core-plus-trend model deteriorates to 0.015639. Compare assumptions separately.
 
-![Paired timing comparison](reports/day2_latest/figures/robustness.png)
+![Paired timing comparison](day2-d6f10e0cf6bd432bb1508d709f613059/figures/robustness.png)
 
 ## 2. Data and feature inventory
 
@@ -34,17 +34,17 @@ The source audit recovered 474 verified development ratios on eight clients. Six
 
 The retrospective context view adds 308 observations. Only 159 additional observations survive the independent cutoff reconstruction. The analysis does not assume a future anchor was available at month start. The 82 derived columns include diagnostics and alternative representations. Twelve additional history, client and calendar entries have separate registry records. No model consumes all columns.
 
-Strict L1-C1 chemistry training expands from 11 to 34 distinct outcome months. The direct core model retains three inputs at every origin. The augmented core design retains 15–17 columns including indicators, versus 12–14 for context and 13–15 with A_proxy. Broad Ridge retains 11–27. Lasso has 4–9 nonzero coefficients and Elastic Net 6–13. See [fold-level designs](reports/day2_latest/fold_inventory.csv) and [support](reports/day2_latest/strict/assay_support.csv).
+Strict L1-C1 chemistry training expands from 11 to 34 distinct outcome months. The direct core model retains three inputs at every origin. The augmented core design retains 15–17 columns including indicators, versus 12–14 for context and 13–15 with A_proxy. Broad Ridge retains 11–27. Lasso has 4–9 nonzero coefficients and Elastic Net 6–13. See [fold-level designs](day2-d6f10e0cf6bd432bb1508d709f613059/fold_inventory.csv) and [support](day2-d6f10e0cf6bd432bb1508d709f613059/strict/assay_support.csv).
 
 **Data quality.** Anonymous T has 234 measurements in 2021, 86 in 2022 and none in 2023. Its 15 monthly means cannot characterize the final period. K has eight values, zero assay IQR and nonzero SD. J and AA have sample skewness 24.5 and 20.9. AA has zeros in 69.7% of 468 observed assays. These patterns warrant instrument, censoring, rounding and sampling review. No geological extremes were removed. Among complete monthly fields, K and J have small maximum absolute annual mean shifts of 0.145 pooled SD each. Stable means can coexist with unusual tails. Assay count has Pearson 0.313 but Spearman 0.059 against same-month persistence residuals (36 pairs). Sample density stays diagnostic.
 
 **Yield.** The candidate grid has 285 numeric development values at verified keys, spanning 88.535–94.203. Client means range from 91.70 to 93.63. A percentage interpretation is plausible. The denominator, vintages and overlap with Cs components are unknown. No historical value was converted to simulator recovery or used for prediction. Neither compatible aggregate quantity scope nor production weights for an economic loss function were established.
 
-![Sampling](reports/day2_latest/strict/figures/missing.png)
+![Sampling](day2-d6f10e0cf6bd432bb1508d709f613059/strict/figures/missing.png)
 
 ## 3. Correlation analysis
 
-[Complete matrices](reports/day2_latest/strict) · [Target definitions and pair dates](reports/day2_latest/strict/target_correlations.csv) · [Stability](reports/day2_latest/strict/correlation_stability.csv)
+[Complete matrices](day2-d6f10e0cf6bd432bb1508d709f613059/strict) · [Target definitions and pair dates](day2-d6f10e0cf6bd432bb1508d709f613059/strict/target_correlations.csv) · [Stability](day2-d6f10e0cf6bd432bb1508d709f613059/strict/correlation_stability.csv)
 
 Equal-assay means, equal active clients and strict dates reproduce the reviewed same-month coefficients to rounding. Level and detrended columns use 36 monthly pairs. Differences use 35. Detrending removes a separate straight line from each series on common dates.
 
@@ -66,11 +66,11 @@ A_proxy Pearson correlations with Cs at lags 0/1/2/3 are 0.722, 0.676, 0.314, 0.
 
 **Redundancy.** Monthly Spearman correlations are −0.928 for P2O5 versus CaO/P2O5 and 0.946 for rock SO4 versus its ratio (36 each). Absolute correlations for W/X and U/V reach 0.979 and 0.977 on 25 months, H/AC 0.975 on 36. Shared missingness can strengthen apparent clusters. No deterministic derivation of anonymous fields follows. Strict monthly standardized PCA after the documented support screen has 27 fields, rank 27, condition number 737 and a VIF near 29,586 for U. The first three components explain 31.3%, 20.1% and 12.1%. The first assay component explains 20.3%. Across year prefixes monthly PC1 shares fall from 36.1% to 32.3% to 31.3%. Absolute PC1 cosine on common coordinates between 2021 and 2023 is about 0.66 monthly versus 0.88 for assays. Early centered monthly ranks are 11 and 23. The combined final design has rank 34 of 35. Ratios and products expand dimension much faster than support.
 
-![Monthly ranks](reports/day2_latest/strict/figures/spearman_monthly.png)
+![Monthly ranks](day2-d6f10e0cf6bd432bb1508d709f613059/strict/figures/spearman_monthly.png)
 
 ## 4. Scientific feature engineering
 
-[Registry](reports/day2_latest/feature_registry.csv) · [Eligibility](reports/day2_latest/optimization_eligibility.csv) · [Monthly calculations](reports/day2_latest/strict/engineered_features.csv)
+[Registry](day2-d6f10e0cf6bd432bb1508d709f613059/feature_registry.csv) · [Eligibility](day2-d6f10e0cf6bd432bb1508d709f613059/optimization_eligibility.csv) · [Monthly calculations](day2-d6f10e0cf6bd432bb1508d709f613059/strict/engineered_features.csv)
 
 O, D and S map to p2o5_proxy, cao_proxy and rock_so4_proxy. The first two identities have reported independent ratio corroboration. The last relies on the project lead. The strict assay P2O5 mean is 55.916 against simulator examples near 30. Scale, concentration units and mixing law remain unknown. No transformation was inferred. Reactor free_sulfate remains a separate unavailable input.
 
@@ -84,7 +84,7 @@ The three product correlations are −0.742, −0.632 and −0.562 (36). Their v
 
 ## 5. Model comparison
 
-Strict L1-C1, equal client-month weight. Values in workbook Cs units. A dash means no incremental skill definition. D and broad corrections use B2, W uses B5, remaining references are E0. An A model has no context inputs. The matched column for direct or benchmark rows is a comparison only. [All scores](reports/day2_latest/model_scores.csv) include both weighting conventions and coverage. [Predictions](reports/day2_latest/model_predictions.csv) preserve client keys.
+Strict L1-C1, equal client-month weight. Values in workbook Cs units. A dash means no incremental skill definition. D and broad corrections use B2, W uses B5, remaining references are E0. An A model has no context inputs. The matched column for direct or benchmark rows is a comparison only. [All scores](day2-d6f10e0cf6bd432bb1508d709f613059/model_scores.csv) include both weighting conventions and coverage. [Predictions](day2-d6f10e0cf6bd432bb1508d709f613059/model_predictions.csv) preserve client keys.
 
 |Model|Feature family|Months|Rows|MAE|RMSE|Bias|R²|Matched context MAE|Chemistry skill|
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -134,11 +134,11 @@ Strict L1-C1, equal client-month weight. Values in workbook Cs units. A dash mea
 
 The shared Ridge correction D2 under L1-C1 loses 0.001241 to persistence. This agrees directionally with the preliminary review. Exact numbers depend on penalty scaling, averaging historical errors by month, label availability and the starting month. The client slope and intercept variants both lose to D_row. No robust gain from pooling extra client parameters appears. W_A and W_core are follow-up checks after observing B5 performance, with both increasing MAE.
 
-![Predicted and observed monthly means](reports/day2_latest/figures/timeline.png)
+![Predicted and observed monthly means](day2-d6f10e0cf6bd432bb1508d709f613059/figures/timeline.png)
 
 ## 6. Ablation study
 
-Strict L1-C1 Ridge, same E0 offset, chronology, paired keys and preprocessing. The parent contrast isolates the specific addition. Skill always uses E0. Counts include client indicators. [Full results](reports/day2_latest/ablation_results.csv) · [Client](reports/day2_latest/client_model_comparison.csv) · [Half-year](reports/day2_latest/period_comparison.csv)
+Strict L1-C1 Ridge, same E0 offset, chronology, paired keys and preprocessing. The parent contrast isolates the specific addition. Skill always uses E0. Counts include client indicators. [Full results](day2-d6f10e0cf6bd432bb1508d709f613059/ablation_results.csv) · [Client](day2-d6f10e0cf6bd432bb1508d709f613059/client_model_comparison.csv) · [Half-year](day2-d6f10e0cf6bd432bb1508d709f613059/period_comparison.csv)
 
 |Model|Addition|Parent|Candidates|Retained|MAE|RMSE|Bias|R²|Parent gain|Skill|
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -178,7 +178,7 @@ The [notebook](day2_review.ipynb) separately refits A1 versus the A0 intercept a
 
 Real profiles can outperform disrupted profiles while both lose to a simple forecast. Ridge16 illustrates this clearly. A permutation can disrupt a common trend as well as a material link. Repetition, a short series and exploratory comparisons limit inference.
 
-![Placebo comparison](reports/day2_latest/figures/placebo.png)
+![Placebo comparison](day2-d6f10e0cf6bd432bb1508d709f613059/figures/placebo.png)
 
 **Date and material sensitivity.** Cutoff-reconstructed E3 skills are 1.83%, 7.87% and −7.79%. The higher full-history contextual correlation did not improve forecast skill. Same-month S0 gives E3 MAE 0.014013 versus 0.015007 E0. Previous-month S1 gives 0.014832 versus 0.015155. Statistical S2 gives 0.014368 versus 0.015155. S0 can use an extra training month. S0 and S2 use current observations and are ineligible for a month-start forecast.
 
@@ -190,22 +190,22 @@ Paired equal-month E3 gains have circular four-month bootstrap 95% percentile ra
 
 Strict L1-C1 E3 empirical 90% intervals calibrated on six earlier months cover 88.65% of 141 rows over 18 months at mean width 0.05898. Twelve-month calibration covers 88.30% of 94 rows over 12 months at width 0.05651. These are different scoring windows. Six-month coverage spans 77.8–100% by client and falls from 91.5% to 89.1% to 85.4% across the three eligible half-years. There are too few time blocks for dependable tail estimates. The bands cannot be treated as optimizer safety margins.
 
-![Forward intervals](reports/day2_latest/figures/intervals.png)
+![Forward intervals](day2-d6f10e0cf6bd432bb1508d709f613059/figures/intervals.png)
 
 ## 9. Software verification
 
 Run from the repository root with the project Python environment.
 
 ```bash
-.venv/bin/python private/run_day2.py
-.venv/bin/python -m pytest -q private
-.venv/bin/ruff check --no-respect-gitignore private
+.venv/bin/python run_day2.py
+.venv/bin/python -m pytest -q
+.venv/bin/ruff check --no-respect-gitignore .
 ```
 
-* Created private/day2_features.py, day2_analysis.py, day2_models.py, day2_validation.py, day2_figures.py, run_day2.py, test_day2.py, day2_protocol.md, day2_report.md and day2_review.ipynb. Updated private/mapping_registry.py and requirements.txt. There was one local source tree, with several historical report snapshots. No competing root source files required removal. Git metadata was inaccessible. No commit or push. The workbook hashes and simulator were unchanged.
-* PyPI DNS was unavailable. Compatible locally installed Python 3.14 packages were copied into the project virtual environment and verified. Recreate dependencies from requirements.txt in a connected environment. Matplotlib used a temporary writable cache. A standard LibreOffice headless conversion failed with exit 1. A temporary adapter invoked installed LibreOfficeKit 26.8.1.1 on isolated formula copies, including the version query on retry. The fresh [Day 1 audit](reports/day1-eda4bf63917a4359bc3e48e14cbb22d1/audit/simulator_checks.csv) and optimized replay passed. No native Excel run. The adapter was local to this verification. Day 2 does not require it.
+* Created day2_features.py, day2_analysis.py, day2_models.py, day2_validation.py, day2_figures.py, run_day2.py, test_day2.py, day2_protocol.md, day2_report.md and day2_review.ipynb. Updated mapping_registry.py and requirements.txt. There was one local source tree, with several historical report snapshots. No competing root source files required removal. Git metadata was inaccessible. No commit or push. The workbook hashes and simulator were unchanged.
+* PyPI DNS was unavailable. Compatible locally installed Python 3.14 packages were copied into the project virtual environment and verified. Recreate dependencies from requirements.txt in a connected environment. Matplotlib used a temporary writable cache. A standard LibreOffice headless conversion failed with exit 1. A temporary adapter invoked installed LibreOfficeKit 26.8.1.1 on isolated formula copies, including the version query on retry. The fresh [Day 1 audit](day1-eda4bf63917a4359bc3e48e14cbb22d1/audit/simulator_checks.csv) and optimized replay passed. No native Excel run. The adapter was local to this verification. Day 2 does not require it.
 * The first complete suite had 209 passes and one failed test. The fixture expected a duplicate even after replacing one endpoint by a training median. The corrected test checks both imperfect and exact duplicates. Final suite **210 passed, 0 failed, 0 skipped** including an independent full numerical run. Explicit lint passed. The local ignore rules otherwise hide all Python files from default Ruff traversal.
-* [Run one](reports/day2-17b19d64285a493a8a14e3b214d78d1a/manifest.json) and [run two](reports/day2-4c2ee87fe6df42f091f4247366ebaa96/manifest.json) have identical manifests, 173 identical CSV hashes and 97 byte-identical PNGs. Each figure decoded successfully. The notebook provides a separate diagnostic view. Run directories are independent and the latest link advances after success.
+* [Run one](day2-17b19d64285a493a8a14e3b214d78d1a/manifest.json) and [run two](day2-4c2ee87fe6df42f091f4247366ebaa96/manifest.json) have identical manifests, 173 identical CSV hashes and 97 byte-identical PNGs. Each figure decoded successfully. The notebook provides a separate diagnostic view. Run directories are independent and the latest link advances after success.
 
 ## 10. Scientific conclusion
 

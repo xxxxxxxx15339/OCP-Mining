@@ -1,0 +1,47 @@
+policy,alias,review_flag,support,count
+strict,anon_B,outside nominal 0-100,776,0
+strict,cao_proxy,outside nominal 0-100,775,0
+strict,anon_F,outside nominal 0-100,776,0
+strict,anon_I,outside nominal 0-100,768,0
+strict,anon_J,outside nominal 0-100,777,0
+strict,anon_K,outside nominal 0-100,777,0
+strict,anon_L,outside nominal 0-100,777,0
+strict,anon_M,outside nominal 0-100,777,0
+strict,p2o5_proxy,outside nominal 0-100,777,0
+strict,anon_Q,outside nominal 0-100,615,0
+strict,anon_R,outside nominal 0-100,638,0
+strict,rock_so4_proxy,outside nominal 0-100,773,0
+strict,anon_T,outside nominal 0-100,320,0
+strict,anon_U,outside nominal 0-100,468,1
+strict,anon_V,outside nominal 0-100,468,0
+strict,anon_W,outside nominal 0-100,468,0
+strict,anon_X,outside nominal 0-100,468,0
+strict,anon_Y,outside nominal 0-100,468,0
+strict,anon_Z,outside nominal 0-100,468,0
+strict,anon_AA,outside nominal 0-100,468,0
+strict,anon_AB,outside nominal 0-100,468,0
+strict,anon_AC,outside nominal 0-100,769,54
+strict,Q and R,reactive above total,614,0
+context,anon_B,outside nominal 0-100,1084,0
+context,cao_proxy,outside nominal 0-100,1081,0
+context,anon_F,outside nominal 0-100,1084,0
+context,anon_I,outside nominal 0-100,1073,0
+context,anon_J,outside nominal 0-100,1085,0
+context,anon_K,outside nominal 0-100,1085,0
+context,anon_L,outside nominal 0-100,1085,0
+context,anon_M,outside nominal 0-100,1085,0
+context,p2o5_proxy,outside nominal 0-100,1085,0
+context,anon_Q,outside nominal 0-100,873,0
+context,anon_R,outside nominal 0-100,910,0
+context,rock_so4_proxy,outside nominal 0-100,1075,0
+context,anon_T,outside nominal 0-100,423,0
+context,anon_U,outside nominal 0-100,639,1
+context,anon_V,outside nominal 0-100,639,0
+context,anon_W,outside nominal 0-100,639,0
+context,anon_X,outside nominal 0-100,639,0
+context,anon_Y,outside nominal 0-100,639,0
+context,anon_Z,outside nominal 0-100,639,0
+context,anon_AA,outside nominal 0-100,639,0
+context,anon_AB,outside nominal 0-100,639,0
+context,anon_AC,outside nominal 0-100,1073,70
+context,Q and R,reactive above total,872,1

@@ -1,0 +1,39 @@
+{
+  "manifest": "b58100186cf1fa746499ebf369f0f8190c8eb831add0c50897b490343b304b5f",
+  "protocol": "2fb41d2f2d33ef5e4a9e1443b5db40e2e5ede913a570749879d34442a9faa35e",
+  "spec": {
+    "action": "approve one reserved 2024 evaluation and disclosure",
+    "metrics": [
+      "mae",
+      "rmse",
+      "bias",
+      "r2",
+      "paired gain vs B5",
+      "wins/losses",
+      "4-month block sensitivity"
+    ],
+    "models": [
+      "B2",
+      "B5",
+      "T",
+      "A1",
+      "E3"
+    ],
+    "policy": "strict",
+    "preprocessing": "Day 2 prepare, train only, pooled, Ridge 16, no tuning",
+    "primary": "A1 vs B5 on L1-C1, client-month MAE",
+    "timing": [
+      "L1-C1",
+      "L2-C1",
+      "L2-C2"
+    ],
+    "weighting": [
+      "client_month",
+      "month"
+    ],
+    "window": [
+      "2024-01",
+      "2024-11"
+    ]
+  }
+}

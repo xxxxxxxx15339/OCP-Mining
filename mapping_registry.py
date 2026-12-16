@@ -5,6 +5,11 @@ from datetime import datetime
 
 from audit_config import FILES, number, require
 
+PROXIES = {
+    "e1": ("O", "feature_9160cc088e5c", "p2o5_proxy"),
+    "e4": ("D", "feature_06ba777180c7", "cao_proxy"),
+    "e15": ("S", "feature_9f45928fdf18", "rock_so4_proxy"),
+}
 CHEM = {"e1", "e4", "e15"}
 OPERATING = {"d", "k", "eta"}
 REQUIRED = {"B": CHEM | OPERATING | {"s"}, "C": CHEM | OPERATING | {"e3"}}
@@ -50,6 +55,26 @@ def registry(yields: dict) -> list[dict]:
                 else None,
             }
         )
+        rows[-1]["excel_column"] = None
+        if name in PROXIES:
+            col, field, label = PROXIES[name]
+            rows[-1].update(
+                excel_column=col,
+                source_field=field,
+                physical_meaning=label,
+                source_workbook=FILES[2],
+                source_sheet="Sheet_02",
+                source_scope="shared proxy",
+                mapping_status="PROVISIONAL",
+                evidence="project lead"
+                if name == "e15"
+                else "project lead + independent stored ratio checks (reported)",
+                temporal_granularity="assay",
+                confidence_category="identity only",
+                exclusion_reason="unverified basis and release",
+            )
+        if name == "s":
+            rows[-1]["physical_meaning"] = "free_sulfate"
     return rows
 
 
