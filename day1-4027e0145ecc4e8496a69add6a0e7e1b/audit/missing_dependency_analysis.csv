@@ -1,0 +1,15 @@
+scenario,input,status,verified,unverified,reason
+B,e4,PROVISIONAL,0,474,"unknown transformation, basis, attribution and release"
+C,e4,PROVISIONAL,0,474,"unknown transformation, basis, attribution and release"
+B,e1,PROVISIONAL,0,474,"unknown transformation, basis, attribution and release"
+C,e1,PROVISIONAL,0,474,"unknown transformation, basis, attribution and release"
+B,e15,PROVISIONAL,0,474,"unknown transformation, basis, attribution and release"
+C,e15,PROVISIONAL,0,474,"unknown transformation, basis, attribution and release"
+C,e3,UNKNOWN,0,474,unmapped
+B,s,UNAVAILABLE,0,474,unmapped
+B,d,UNAVAILABLE,0,474,unmapped
+C,d,UNAVAILABLE,0,474,unmapped
+B,k,UNAVAILABLE,0,474,unmapped
+C,k,UNAVAILABLE,0,474,unmapped
+B,eta,PROVISIONAL,0,474,unverified basis and release
+C,eta,PROVISIONAL,0,474,unverified basis and release

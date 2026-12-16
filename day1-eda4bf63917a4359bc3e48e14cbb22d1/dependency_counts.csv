@@ -1,0 +1,9 @@
+input,denominator,candidate,verified,unknown,incompatible,missing,unevaluated,verified_rate,status
+e4,474,0,0,0,0,474,0,0.0,PROVISIONAL
+e1,474,0,0,0,0,474,0,0.0,PROVISIONAL
+e15,474,0,0,0,0,474,0,0.0,PROVISIONAL
+e3,474,0,0,474,0,,474,0.0,UNKNOWN
+s,474,0,0,0,0,474,474,0.0,UNAVAILABLE
+d,474,0,0,0,0,474,474,0.0,UNAVAILABLE
+k,474,0,0,0,0,474,474,0.0,UNAVAILABLE
+eta,474,285,0,0,0,189,0,0.0,PROVISIONAL

@@ -1,0 +1,11 @@
+sheet,policy,raw_inventory_rows,n_assays,distinct_dates,monthly_histories,n_unique_histories,n_client_months,n_calendar_months,overlapping_client_months,shared_months,potential_repeats,verified_independent_histories
+1.1,strict,2388,849,570,20,20,,,0,0,0,UNKNOWN
+1.1,context,2388,849,570,20,20,,,0,0,0,UNKNOWN
+1.2,strict,2442,778,484,19,19,,,0,0,0,UNKNOWN
+1.2,context,2442,778,484,19,19,,,0,0,0,UNKNOWN
+1.3,strict,1170,0,0,0,0,,,0,0,0,UNKNOWN
+1.3,context,1170,0,0,0,0,,,0,0,0,UNKNOWN
+2.1,strict,1479,497,496,24,24,474,60,189,24,165,UNKNOWN
+2.1,context,1479,497,496,24,24,474,60,189,24,165,UNKNOWN
+2.2,strict,1839,777,758,36,36,474,60,285,36,249,UNKNOWN
+2.2,context,1839,1085,1066,36,36,474,60,285,36,249,UNKNOWN

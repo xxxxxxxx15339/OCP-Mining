@@ -1,0 +1,183 @@
+feature_name,retrospective_eligibility,forecast_eligibility,recipe_computability
+anon_B,True,conditional on cutoff and release,blocked
+anon_C,True,conditional on cutoff and release,blocked
+cao_proxy,True,conditional on cutoff and release,blocked
+anon_E,True,conditional on cutoff and release,blocked
+anon_F,True,conditional on cutoff and release,blocked
+anon_G,True,conditional on cutoff and release,blocked
+anon_H,True,conditional on cutoff and release,blocked
+anon_I,True,conditional on cutoff and release,blocked
+anon_J,True,conditional on cutoff and release,blocked
+anon_K,True,conditional on cutoff and release,blocked
+anon_L,True,conditional on cutoff and release,blocked
+anon_M,True,conditional on cutoff and release,blocked
+anon_N,True,conditional on cutoff and release,blocked
+p2o5_proxy,True,conditional on cutoff and release,blocked
+anon_P,True,conditional on cutoff and release,blocked
+anon_Q,True,conditional on cutoff and release,blocked
+anon_R,True,conditional on cutoff and release,blocked
+rock_so4_proxy,True,conditional on cutoff and release,blocked
+anon_T,True,conditional on cutoff and release,blocked
+anon_U,True,conditional on cutoff and release,blocked
+anon_V,True,conditional on cutoff and release,blocked
+anon_W,True,conditional on cutoff and release,blocked
+anon_X,True,conditional on cutoff and release,blocked
+anon_Y,True,conditional on cutoff and release,blocked
+anon_Z,True,conditional on cutoff and release,blocked
+anon_AA,True,conditional on cutoff and release,blocked
+anon_AB,True,conditional on cutoff and release,blocked
+anon_AC,True,conditional on cutoff and release,blocked
+ratio_cao_p2o5,True,conditional on cutoff and release,blocked
+ratio_so4_p2o5,True,conditional on cutoff and release,blocked
+inverse_p2o5,True,conditional on cutoff and release,blocked
+inverse_p2o5_squared,True,conditional on cutoff and release,blocked
+A_proxy,True,conditional on cutoff and release,blocked
+p2o5_cao,True,conditional on cutoff and release,blocked
+p2o5_rock_so4,True,conditional on cutoff and release,blocked
+cao_rock_so4,True,conditional on cutoff and release,blocked
+p2o5_proxy_median,True,conditional on cutoff and release,blocked
+p2o5_proxy_sd,True,conditional on cutoff and release,blocked
+p2o5_proxy_variance,True,conditional on cutoff and release,blocked
+p2o5_proxy_iqr,True,conditional on cutoff and release,blocked
+p2o5_proxy_mad,True,conditional on cutoff and release,blocked
+p2o5_proxy_q10,True,conditional on cutoff and release,blocked
+p2o5_proxy_q90,True,conditional on cutoff and release,blocked
+p2o5_proxy_q90_minus_q10,True,conditional on cutoff and release,blocked
+p2o5_proxy_cv,True,conditional on cutoff and release,blocked
+cao_proxy_median,True,conditional on cutoff and release,blocked
+cao_proxy_sd,True,conditional on cutoff and release,blocked
+cao_proxy_variance,True,conditional on cutoff and release,blocked
+cao_proxy_iqr,True,conditional on cutoff and release,blocked
+cao_proxy_mad,True,conditional on cutoff and release,blocked
+cao_proxy_q10,True,conditional on cutoff and release,blocked
+cao_proxy_q90,True,conditional on cutoff and release,blocked
+cao_proxy_q90_minus_q10,True,conditional on cutoff and release,blocked
+cao_proxy_cv,True,conditional on cutoff and release,blocked
+rock_so4_proxy_median,True,conditional on cutoff and release,blocked
+rock_so4_proxy_sd,True,conditional on cutoff and release,blocked
+rock_so4_proxy_variance,True,conditional on cutoff and release,blocked
+rock_so4_proxy_iqr,True,conditional on cutoff and release,blocked
+rock_so4_proxy_mad,True,conditional on cutoff and release,blocked
+rock_so4_proxy_q10,True,conditional on cutoff and release,blocked
+rock_so4_proxy_q90,True,conditional on cutoff and release,blocked
+rock_so4_proxy_q90_minus_q10,True,conditional on cutoff and release,blocked
+rock_so4_proxy_cv,True,conditional on cutoff and release,blocked
+pairs,True,conditional on cutoff and release,blocked
+mean_ratio,True,conditional on cutoff and release,blocked
+ratio_means,True,conditional on cutoff and release,blocked
+aggregation_gap,True,conditional on cutoff and release,blocked
+F_cov,True,conditional on cutoff and release,blocked
+F_var,True,conditional on cutoff and release,blocked
+F_taylor,True,conditional on cutoff and release,blocked
+F_approximation_error,True,conditional on cutoff and release,blocked
+denominator_cv,True,conditional on cutoff and release,blocked
+max_gap_shift,True,conditional on cutoff and release,blocked
+p2o5_proxy_lag1,True,conditional on cutoff and release,blocked
+p2o5_proxy_lag2,True,conditional on cutoff and release,blocked
+p2o5_proxy_change,True,conditional on cutoff and release,blocked
+p2o5_proxy_previous_change,True,conditional on cutoff and release,blocked
+p2o5_proxy_rolling_mean_2,True,conditional on cutoff and release,blocked
+p2o5_proxy_rolling_mean_3,True,conditional on cutoff and release,blocked
+p2o5_proxy_rolling_sd_3,True,conditional on cutoff and release,blocked
+cao_proxy_lag1,True,conditional on cutoff and release,blocked
+cao_proxy_lag2,True,conditional on cutoff and release,blocked
+cao_proxy_change,True,conditional on cutoff and release,blocked
+cao_proxy_previous_change,True,conditional on cutoff and release,blocked
+cao_proxy_rolling_mean_2,True,conditional on cutoff and release,blocked
+cao_proxy_rolling_mean_3,True,conditional on cutoff and release,blocked
+cao_proxy_rolling_sd_3,True,conditional on cutoff and release,blocked
+rock_so4_proxy_lag1,True,conditional on cutoff and release,blocked
+rock_so4_proxy_lag2,True,conditional on cutoff and release,blocked
+rock_so4_proxy_change,True,conditional on cutoff and release,blocked
+rock_so4_proxy_previous_change,True,conditional on cutoff and release,blocked
+rock_so4_proxy_rolling_mean_2,True,conditional on cutoff and release,blocked
+rock_so4_proxy_rolling_mean_3,True,conditional on cutoff and release,blocked
+rock_so4_proxy_rolling_sd_3,True,conditional on cutoff and release,blocked
+A_proxy_lag1,True,conditional on cutoff and release,blocked
+A_proxy_lag2,True,conditional on cutoff and release,blocked
+A_proxy_change,True,conditional on cutoff and release,blocked
+A_proxy_previous_change,True,conditional on cutoff and release,blocked
+A_proxy_rolling_mean_2,True,conditional on cutoff and release,blocked
+A_proxy_rolling_mean_3,True,conditional on cutoff and release,blocked
+A_proxy_rolling_sd_3,True,conditional on cutoff and release,blocked
+assays,True,diagnostic only,blocked
+days,True,diagnostic only,blocked
+missing_fraction,True,diagnostic only,blocked
+max_gap,True,diagnostic only,blocked
+coverage,True,diagnostic only,blocked
+complete,True,diagnostic only,blocked
+min_core_support,True,diagnostic only,blocked
+reconstructed,True,diagnostic only,blocked
+reconstructed_fraction,True,diagnostic only,blocked
+latest,True,conditional,fixed context only
+exact,True,conditional,fixed context only
+mean2,True,conditional,fixed context only
+mean3,True,conditional,fixed context only
+ewm,True,conditional,fixed context only
+trend,True,conditional,fixed context only
+sd3,True,conditional,fixed context only
+age,True,conditional,fixed context only
+historical_mean,True,conditional,fixed context only
+historical_median,True,conditional,fixed context only
+client,True,conditional,fixed context only
+time,True,conditional,fixed context only
+model_B0,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_B1,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_B2,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_B3,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_B4,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_B5,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_W_core,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_W_A,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_A0,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_B6,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_B7,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_B7_full,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_D0,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_D1,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_D2,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_D3,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_D4,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_D_intercept,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_T,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_T_X,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_A1,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_A2,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_A3,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_A4,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_A5,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_A6,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_C0,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_C1,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_C2,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_C3,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_C4,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_C5,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_C6,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_E0,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_E1,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_E2,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_E3,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_E4,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_E5,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_E6,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_E7,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_E8,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_Lasso,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_ElasticNet,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_PLS1,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_PLS2,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_Ridge4,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_Ridge64,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_Ridge16,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_omit_p2o5_proxy,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_omit_cao_proxy,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_omit_rock_so4_proxy,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_omit_p2o5_proxy_sd,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_omit_cao_proxy_sd,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_omit_rock_so4_proxy_sd,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_omit_aggregation_gap,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_omit_F_cov,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_omit_p2o5_cao,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_omit_p2o5_rock_so4,True,"scenario only, retrospective S0/S2 excluded",blocked
+model_omit_cao_rock_so4,True,"scenario only, retrospective S0/S2 excluded",blocked
