@@ -1,0 +1,336 @@
+source_file,source_sheet,source_column_or_cell,original_column_name,client_scope,mapping_status,simulator_input,planning_availability
+Data_to_Complete_hackathon.xlsx,Cs ACS SIMULATOR,B2:C2,Element 4,"B,C",PROVISIONAL,e4,scenario-dependent
+Data_to_Complete_hackathon.xlsx,Cs ACS SIMULATOR,B3:C3,Element 1,"B,C",PROVISIONAL,e1,scenario-dependent
+Data_to_Complete_hackathon.xlsx,Cs ACS SIMULATOR,B4:C4,Element 15,"B,C",PROVISIONAL,e15,scenario-dependent
+Data_to_Complete_hackathon.xlsx,Cs ACS SIMULATOR,B5:C5,Element 3,"B,C",PROVISIONAL,e3,scenario-dependent
+Data_to_Complete_hackathon.xlsx,Cs ACS SIMULATOR,B6:C6,Sulfate libre,"B,C",VERIFIED,s,scenario-dependent
+Data_to_Complete_hackathon.xlsx,Cs ACS SIMULATOR,B7:C7,Densité g/l,"B,C",VERIFIED,d,scenario-dependent
+Data_to_Complete_hackathon.xlsx,Cs ACS SIMULATOR,B8:C8,-,"B,C",PROVISIONAL,k,scenario-dependent
+Data_to_Complete_hackathon.xlsx,Cs ACS SIMULATOR,B9:C9,Rendement,"B,C",VERIFIED,eta,scenario-dependent
+Data_to_Complete_hackathon.xlsx,Cs ACS SIMULATOR,B10:C10,Performance_client,"B,C",VERIFIED,cs,scenario-dependent
+Data_to_Complete_hackathon.xlsx,Rdmt_industriel Client,A,metric,row labels,VERIFIED,unknown,unknown
+Data_to_Complete_hackathon.xlsx,Rdmt_industriel Client,B,metric,row labels,VERIFIED,unknown,unknown
+Data_to_Complete_hackathon.xlsx,Rdmt_industriel Client,C,scope,row labels,VERIFIED,unknown,unknown
+Data_to_Complete_hackathon.xlsx,Rdmt_industriel Client,D,metric,row labels,VERIFIED,unknown,unknown
+Data_to_Complete_hackathon.xlsx,Rdmt_industriel Client,E2:AW2,period header,column labels,VERIFIED,unknown,unknown
+Data_to_Complete_hackathon.xlsx,Rdmt_industriel Client,E3:AW3,Rendement industriel,Client01_Axe01,VERIFIED,eta?,post-production
+Data_to_Complete_hackathon.xlsx,Rdmt_industriel Client,E4:AW4,Rendement industriel,Client02_Axe01,VERIFIED,eta?,post-production
+Data_to_Complete_hackathon.xlsx,Rdmt_industriel Client,E5:AW5,Rendement industriel,Client03_Axe01,VERIFIED,eta?,post-production
+Data_to_Complete_hackathon.xlsx,Rdmt_industriel Client,E6:AW6,Rendement industriel,Client04_Axe01,VERIFIED,eta?,post-production
+Data_to_Complete_hackathon.xlsx,Rdmt_industriel Client,E7:AW7,Rendement industriel,Client05_Axe01,VERIFIED,eta?,post-production
+Data_to_Complete_hackathon.xlsx,Rdmt_industriel Client,E8:AW8,Rendement industriel,Client06_Axe01,VERIFIED,eta?,post-production
+Data_to_Complete_hackathon.xlsx,Rdmt_industriel Client,E9:AW9,Rendement industriel,Client07_Axe01,VERIFIED,eta?,post-production
+Data_to_Complete_hackathon.xlsx,Rdmt_industriel Client,E10:AW10,Rendement industriel,Client08_Axe01,VERIFIED,eta?,post-production
+Data_to_Complete_hackathon.xlsx,Hist Cs_,A,Entité,row labels,VERIFIED,unknown,unknown
+Data_to_Complete_hackathon.xlsx,Hist Cs_,B,KPI,row labels,VERIFIED,unknown,unknown
+Data_to_Complete_hackathon.xlsx,Hist Cs_,C2:DH2,period header,column labels,VERIFIED,unknown,unknown
+Data_to_Complete_hackathon.xlsx,Hist Cs_,C3:DH3,ACP produced,Client01_Axe01,VERIFIED,unknown,post-production
+Data_to_Complete_hackathon.xlsx,Hist Cs_,C4:DH4,ACP produced,Client02_Axe01,VERIFIED,unknown,post-production
+Data_to_Complete_hackathon.xlsx,Hist Cs_,C5:DH5,ACP produced,Client03_Axe01,VERIFIED,unknown,post-production
+Data_to_Complete_hackathon.xlsx,Hist Cs_,C6:DH6,ACP produced,Client04_Axe01,VERIFIED,unknown,post-production
+Data_to_Complete_hackathon.xlsx,Hist Cs_,C7:DH7,ACP produced,Client05_Axe01,VERIFIED,unknown,post-production
+Data_to_Complete_hackathon.xlsx,Hist Cs_,C8:DH8,ACP produced,Client06_Axe01,VERIFIED,unknown,post-production
+Data_to_Complete_hackathon.xlsx,Hist Cs_,C9:DH9,ACP produced,Client07_Axe01,VERIFIED,unknown,post-production
+Data_to_Complete_hackathon.xlsx,Hist Cs_,C10:DH10,ACP produced,Client08_Axe01,VERIFIED,unknown,post-production
+Data_to_Complete_hackathon.xlsx,Hist Cs_,C11:DH11,ACS consummed,Client01_Axe01,VERIFIED,unknown,post-production
+Data_to_Complete_hackathon.xlsx,Hist Cs_,C12:DH12,ACS consummed,Client02_Axe01,VERIFIED,unknown,post-production
+Data_to_Complete_hackathon.xlsx,Hist Cs_,C13:DH13,ACS consummed,Client03_Axe01,VERIFIED,unknown,post-production
+Data_to_Complete_hackathon.xlsx,Hist Cs_,C14:DH14,ACS consummed,Client04_Axe01,VERIFIED,unknown,post-production
+Data_to_Complete_hackathon.xlsx,Hist Cs_,C15:DH15,ACS consummed,Client05_Axe01,VERIFIED,unknown,post-production
+Data_to_Complete_hackathon.xlsx,Hist Cs_,C16:DH16,ACS consummed,Client06_Axe01,VERIFIED,unknown,post-production
+Data_to_Complete_hackathon.xlsx,Hist Cs_,C17:DH17,ACS consummed,Client07_Axe01,VERIFIED,unknown,post-production
+Data_to_Complete_hackathon.xlsx,Hist Cs_,C18:DH18,ACS consummed,Client08_Axe01,VERIFIED,unknown,post-production
+Data_to_Complete_hackathon.xlsx,Hist Cs_,C21:DH21,Cs ACS,Client01_Axe01,VERIFIED,unknown,target-derived
+Data_to_Complete_hackathon.xlsx,Hist Cs_,C22:DH22,Cs ACS,Client02_Axe01,VERIFIED,unknown,target-derived
+Data_to_Complete_hackathon.xlsx,Hist Cs_,C23:DH23,Cs ACS,Client03_Axe01,VERIFIED,unknown,target-derived
+Data_to_Complete_hackathon.xlsx,Hist Cs_,C24:DH24,Cs ACS,Client04_Axe01,VERIFIED,unknown,target-derived
+Data_to_Complete_hackathon.xlsx,Hist Cs_,C25:DH25,Cs ACS,Client05_Axe01,VERIFIED,unknown,target-derived
+Data_to_Complete_hackathon.xlsx,Hist Cs_,C26:DH26,Cs ACS,Client06_Axe01,VERIFIED,unknown,target-derived
+Data_to_Complete_hackathon.xlsx,Hist Cs_,C27:DH27,Cs ACS,Client07_Axe01,VERIFIED,unknown,target-derived
+Data_to_Complete_hackathon.xlsx,Hist Cs_,C28:DH28,Cs ACS,Client08_Axe01,VERIFIED,unknown,target-derived
+dataset_01.xlsx,Sheet_01,A,train_id,1.1,VERIFIED,unknown,unknown
+dataset_01.xlsx,Sheet_01,B,record_day,1.1,VERIFIED,unknown,unknown
+dataset_01.xlsx,Sheet_01,C,unload_day,1.1,VERIFIED,unknown,unknown
+dataset_01.xlsx,Sheet_01,D,dispatch_id,1.1,VERIFIED,unknown,unknown
+dataset_01.xlsx,Sheet_01,E,feature_9160cc088e5c,1.1,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_01,F,feature_06ba777180c7,1.1,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_01,G,feature_d49b0a809ac1,1.1,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_01,H,feature_627d63ff5f8b,1.1,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_01,I,feature_43da2bf11a8c,1.1,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_01,J,feature_e2808ebdc0c2,1.1,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_01,K,feature_8041293f5b4a,1.1,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_01,L,feature_d302787d43e0,1.1,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_01,M,feature_f0ebc9ec7e29,1.1,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_01,N,feature_08f6c3b04a06,1.1,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_01,O,feature_a2ac6aa6c058,1.1,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_01,P,feature_c498f0e8864e,1.1,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_01,Q,feature_66ca1aec3e38,1.1,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_01,R,feature_45955bc8e4b8,1.1,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_02,A,train_id,1.2,VERIFIED,unknown,unknown
+dataset_01.xlsx,Sheet_02,B,record_day,1.2,VERIFIED,unknown,unknown
+dataset_01.xlsx,Sheet_02,C,feature_9160cc088e5c,1.2,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_02,D,feature_06ba777180c7,1.2,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_02,E,feature_627d63ff5f8b,1.2,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_02,F,feature_43da2bf11a8c,1.2,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_02,G,feature_e2808ebdc0c2,1.2,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_02,H,feature_8041293f5b4a,1.2,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_02,I,feature_d302787d43e0,1.2,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_02,J,feature_f0ebc9ec7e29,1.2,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_02,K,feature_08f6c3b04a06,1.2,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_02,L,feature_a2ac6aa6c058,1.2,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_02,M,feature_66ca1aec3e38,1.2,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_02,N,feature_45955bc8e4b8,1.2,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_02,O,feature_d49b0a809ac1,1.2,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_02,P,feature_c498f0e8864e,1.2,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_03,A,train_id,1.3,VERIFIED,unknown,unknown
+dataset_01.xlsx,Sheet_03,B,record_day,1.3,VERIFIED,unknown,unknown
+dataset_01.xlsx,Sheet_03,C,feature_9160cc088e5c,1.3,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_03,D,feature_06ba777180c7,1.3,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_03,E,feature_d49b0a809ac1,1.3,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_03,F,feature_627d63ff5f8b,1.3,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_03,G,feature_8041293f5b4a,1.3,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_03,H,feature_45955bc8e4b8,1.3,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_03,I,feature_d302787d43e0,1.3,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_03,J,feature_08f6c3b04a06,1.3,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_03,K,feature_f0ebc9ec7e29,1.3,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_03,L,feature_531216c7e6fa,1.3,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_03,M,feature_c66e2c7d63b0,1.3,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_03,N,feature_6d9abdabfe0c,1.3,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_03,O,feature_43da2bf11a8c,1.3,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_03,P,feature_e2808ebdc0c2,1.3,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_03,Q,feature_66ca1aec3e38,1.3,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_03,R,feature_ae9bedd73e5b,1.3,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_03,S,feature_a2ac6aa6c058,1.3,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_03,T,feature_c498f0e8864e,1.3,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_03,U,feature_f1e4b30753b0,1.3,UNKNOWN,unknown,unknown
+dataset_01.xlsx,Sheet_03,V,feature_b84a0282168f,1.3,UNKNOWN,unknown,unknown
+dataset_01.xlsx,CS Spec,B,feature_f2ytnoe00a,row labels,VERIFIED,unknown,unknown
+dataset_01.xlsx,CS Spec,D3:O3,period header,column labels,VERIFIED,unknown,unknown
+dataset_01.xlsx,CS Spec,D4:O4,feature_f2ytnoe00a,MC_1azerty2,PROVISIONAL,unknown,unknown
+dataset_01.xlsx,CS Spec,D5:O5,feature_f2ytnoe00a,MP1_2ytreza1,PROVISIONAL,unknown,unknown
+dataset_01.xlsx,CS Spec,D6:O6,feature_f2ytnoe00a,MP2_3aeztry3,PROVISIONAL,unknown,unknown
+dataset_01.xlsx,CS Spec,D8:O8,feature_f2ytnoe00a,position 1,PROVISIONAL,unknown,unknown
+dataset_01.xlsx,CS Spec,D9:O9,feature_f2ytnoe00a,position 2,PROVISIONAL,unknown,unknown
+dataset_01.xlsx,CS Spec,D10:O10,feature_f2ytnoe00a,position 3,PROVISIONAL,unknown,unknown
+dataset_01.xlsx,CS Spec,D12:O12,feature_f2ytnoe00a,position 1,PROVISIONAL,unknown,unknown
+dataset_01.xlsx,CS Spec,D13:O13,feature_f2ytnoe00a,position 2,PROVISIONAL,unknown,unknown
+dataset_01.xlsx,CS Spec,D14:O14,feature_f2ytnoe00a,position 3,PROVISIONAL,unknown,unknown
+dataset_01.xlsx,CS Spec,D16:O16,feature_f2ytnoe00a,position 1,PROVISIONAL,unknown,unknown
+dataset_01.xlsx,CS Spec,D17:O17,feature_f2ytnoe00a,position 2,PROVISIONAL,unknown,unknown
+dataset_01.xlsx,CS Spec,D18:O18,feature_f2ytnoe00a,position 3,PROVISIONAL,unknown,unknown
+dataset_01.xlsx,CS Spec,D20:O20,feature_f2ytnoe00a,position 1,PROVISIONAL,unknown,unknown
+dataset_01.xlsx,CS Spec,D21:O21,feature_f2ytnoe00a,position 2,PROVISIONAL,unknown,unknown
+dataset_01.xlsx,CS Spec,D22:O22,feature_f2ytnoe00a,position 3,PROVISIONAL,unknown,unknown
+dataset_01.xlsx,CS Spec,D24:O24,feature_f2ytnoe00a,position 1,PROVISIONAL,unknown,unknown
+dataset_01.xlsx,CS Spec,D25:O25,feature_f2ytnoe00a,position 2,PROVISIONAL,unknown,unknown
+dataset_01.xlsx,CS Spec,D26:O26,feature_f2ytnoe00a,position 3,PROVISIONAL,unknown,unknown
+dataset_01.xlsx,CS Spec,D28:O28,feature_f2ytnoe00a,position 1,PROVISIONAL,unknown,unknown
+dataset_01.xlsx,CS Spec,D29:O29,feature_f2ytnoe00a,position 2,PROVISIONAL,unknown,unknown
+dataset_01.xlsx,CS Spec,D30:O30,feature_f2ytnoe00a,position 3,PROVISIONAL,unknown,unknown
+dataset_02.xlsx,Sheet_01,A,record_day,2.1,VERIFIED,unknown,unknown
+dataset_02.xlsx,Sheet_01,B,feature_9160cc088e5c,2.1,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_01,C,feature_06ba777180c7,2.1,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_01,D,feature_d49b0a809ac1,2.1,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_01,E,feature_43da2bf11a8c,2.1,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_01,F,feature_8041293f5b4a,2.1,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_01,G,feature_d302787d43e0,2.1,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_01,H,feature_f0ebc9ec7e29,2.1,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_01,I,feature_08f6c3b04a06,2.1,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_01,J,feature_a2ac6aa6c058,2.1,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_01,K,feature_c498f0e8864e,2.1,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_01,L,feature_66ca1aec3e38,2.1,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_01,M,feature_45955bc8e4b8,2.1,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_02,A,record_day,2.2,VERIFIED,unknown,unknown
+dataset_02.xlsx,Sheet_02,B,feature_f0ebc9ec7e29,2.2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_02,C,feature_35d4f4ee0339,2.2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_02,D,feature_06ba777180c7,2.2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_02,E,feature_a2ac6aa6c058,2.2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_02,F,feature_43da2bf11a8c,2.2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_02,G,feature_c71a392f5e72,2.2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_02,H,feature_3a55e0b57e97,2.2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_02,I,feature_66ca1aec3e38,2.2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_02,J,feature_08f6c3b04a06,2.2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_02,K,feature_531216c7e6fa,2.2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_02,L,feature_d302787d43e0,2.2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_02,M,feature_c66e2c7d63b0,2.2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_02,N,feature_c8927c5e5d59,2.2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_02,O,feature_9160cc088e5c,2.2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_02,P,feature_c0757aea1d30,2.2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_02,Q,feature_45955bc8e4b8,2.2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_02,R,feature_8041293f5b4a,2.2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_02,S,feature_9f45928fdf18,2.2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_02,T,feature_1bf084adcf09,2.2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_02,U,feature_e063cdc44db5,2.2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_02,V,feature_b7ce04025bd9,2.2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_02,W,feature_6ca60c9a91cb,2.2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_02,X,feature_67187b482514,2.2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_02,Y,feature_943822fc6ab2,2.2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_02,Z,feature_bc7eb9cff1c2,2.2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_02,AA,feature_223a0c5236b3,2.2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_02,AB,feature_93ede481f06a,2.2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_02,AC,feature_9c7d9ba2392c,2.2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_03,A,metric,row labels,VERIFIED,unknown,unknown
+dataset_02.xlsx,Sheet_03,B,scope,row labels,VERIFIED,unknown,unknown
+dataset_02.xlsx,Sheet_03,C,metric,row labels,VERIFIED,unknown,unknown
+dataset_02.xlsx,Sheet_03,D2:AV2,period header,column labels,VERIFIED,unknown,unknown
+dataset_02.xlsx,Sheet_03,D3:AV3,feature_5aa617f95f9f,group_b14c1d0c0900,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_03,D4:AV4,feature_5aa617f95f9f,group_ab07f5b096c0,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_03,D5:AV5,feature_5aa617f95f9f,group_6a529bc1fe07,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_03,D6:AV6,feature_5aa617f95f9f,group_0fca7ba44a98,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_03,D7:AV7,feature_5aa617f95f9f,group_7b2146b70158,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_03,D8:AV8,feature_5aa617f95f9f,group_af56c0a781ba,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_03,D9:AV9,feature_5aa617f95f9f,group_3ba40e770490,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_03,D10:AV10,feature_5aa617f95f9f,group_66d9acf0659a,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,A,group_id,row labels,VERIFIED,unknown,unknown
+dataset_02.xlsx,Sheet_04,B,metric_id,row labels,VERIFIED,unknown,unknown
+dataset_02.xlsx,Sheet_04,C2:BV2,period header,column labels,VERIFIED,unknown,unknown
+dataset_02.xlsx,Sheet_04,C3:BV3,feature_120e9f515a84,group_b14c1d0c0900,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C4:BV4,feature_120e9f515a84,group_ab07f5b096c0,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C5:BV5,feature_120e9f515a84,group_6a529bc1fe07,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C6:BV6,feature_120e9f515a84,group_0fca7ba44a98,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C7:BV7,feature_120e9f515a84,group_7b2146b70158,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C8:BV8,feature_120e9f515a84,group_af56c0a781ba,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C9:BV9,feature_120e9f515a84,group_3ba40e770490,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C10:BV10,feature_120e9f515a84,group_66d9acf0659a,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C11:BV11,feature_279f3f1232f1,group_b14c1d0c0900,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C12:BV12,feature_279f3f1232f1,group_ab07f5b096c0,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C13:BV13,feature_279f3f1232f1,group_6a529bc1fe07,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C14:BV14,feature_279f3f1232f1,group_0fca7ba44a98,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C15:BV15,feature_279f3f1232f1,group_7b2146b70158,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C16:BV16,feature_279f3f1232f1,group_af56c0a781ba,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C17:BV17,feature_279f3f1232f1,group_3ba40e770490,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C18:BV18,feature_279f3f1232f1,group_66d9acf0659a,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C19:BV19,feature_fdb4394cb605,group_b14c1d0c0900,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C20:BV20,feature_fdb4394cb605,group_ab07f5b096c0,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C21:BV21,feature_fdb4394cb605,group_6a529bc1fe07,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C22:BV22,feature_fdb4394cb605,group_0fca7ba44a98,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C23:BV23,feature_fdb4394cb605,group_7b2146b70158,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C24:BV24,feature_fdb4394cb605,group_af56c0a781ba,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C25:BV25,feature_fdb4394cb605,group_3ba40e770490,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C26:BV26,feature_fdb4394cb605,group_66d9acf0659a,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C27:BV27,feature_fdab2eecd41d,group_b14c1d0c0900,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C28:BV28,feature_fdab2eecd41d,group_ab07f5b096c0,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C29:BV29,feature_fdab2eecd41d,group_6a529bc1fe07,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C30:BV30,feature_fdab2eecd41d,group_0fca7ba44a98,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C31:BV31,feature_fdab2eecd41d,group_7b2146b70158,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C32:BV32,feature_fdab2eecd41d,group_af56c0a781ba,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C33:BV33,feature_fdab2eecd41d,group_9d783e82a9d4,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C34:BV34,feature_515b581ef59c,group_b14c1d0c0900,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C35:BV35,feature_515b581ef59c,group_ab07f5b096c0,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C36:BV36,feature_515b581ef59c,group_6a529bc1fe07,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C37:BV37,feature_515b581ef59c,group_0fca7ba44a98,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C38:BV38,feature_515b581ef59c,group_7b2146b70158,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C39:BV39,feature_515b581ef59c,group_af56c0a781ba,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C40:BV40,feature_831922b9a28a,group_b14c1d0c0900,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C41:BV41,feature_831922b9a28a,group_ab07f5b096c0,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C42:BV42,feature_831922b9a28a,group_6a529bc1fe07,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C43:BV43,feature_831922b9a28a,group_0fca7ba44a98,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C44:BV44,feature_831922b9a28a,group_7b2146b70158,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C45:BV45,feature_831922b9a28a,group_af56c0a781ba,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C46:BV46,feature_d8885d3ce77c,group_b14c1d0c0900,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C47:BV47,feature_d8885d3ce77c,group_ab07f5b096c0,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C48:BV48,feature_d8885d3ce77c,group_6a529bc1fe07,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C49:BV49,feature_d8885d3ce77c,group_0fca7ba44a98,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C50:BV50,feature_d8885d3ce77c,group_7b2146b70158,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C51:BV51,feature_d8885d3ce77c,group_af56c0a781ba,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C52:BV52,feature_9309c8b16b35,group_b14c1d0c0900,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C53:BV53,feature_9309c8b16b35,group_ab07f5b096c0,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C54:BV54,feature_9309c8b16b35,group_6a529bc1fe07,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C55:BV55,feature_9309c8b16b35,group_0fca7ba44a98,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C56:BV56,feature_9309c8b16b35,group_7b2146b70158,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C57:BV57,feature_9309c8b16b35,group_af56c0a781ba,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C58:BV58,feature_4185cc3f1254,group_b14c1d0c0900,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C59:BV59,feature_4185cc3f1254,group_ab07f5b096c0,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C60:BV60,feature_4185cc3f1254,group_6a529bc1fe07,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C61:BV61,feature_4185cc3f1254,group_0fca7ba44a98,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C62:BV62,feature_4185cc3f1254,group_7b2146b70158,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C63:BV63,feature_4185cc3f1254,group_af56c0a781ba,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C64:BV64,feature_8a9a723958e1,group_b14c1d0c0900,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C65:BV65,feature_8a9a723958e1,group_ab07f5b096c0,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C66:BV66,feature_8a9a723958e1,group_6a529bc1fe07,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C67:BV67,feature_8a9a723958e1,group_0fca7ba44a98,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C68:BV68,feature_8a9a723958e1,group_7b2146b70158,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C69:BV69,feature_8a9a723958e1,group_af56c0a781ba,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C70:BV70,feature_91a6d88f078c,group_b14c1d0c0900,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C71:BV71,feature_d8885d3ce77c,group_c1d5197cb4a2,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C72:BV72,feature_d8885d3ce77c,group_8f3692b01594,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C73:BV73,feature_9ec3cc3607f6,group_2fb6b3f6b548,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C74:BV74,feature_0ea158281617,group_b14c1d0c0900,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C75:BV75,feature_0ea158281617,group_ab07f5b096c0,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C76:BV76,feature_0ea158281617,group_6a529bc1fe07,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C77:BV77,feature_0ea158281617,group_0fca7ba44a98,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C78:BV78,feature_0ea158281617,group_7b2146b70158,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C79:BV79,feature_0ea158281617,group_af56c0a781ba,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C80:BV80,feature_0ea158281617,group_3ba40e770490,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C81:BV81,feature_0ea158281617,group_66d9acf0659a,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C82:BV82,feature_ec6380bf23d6,group_b14c1d0c0900,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C83:BV83,feature_ec6380bf23d6,group_ab07f5b096c0,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C84:BV84,feature_ec6380bf23d6,group_6a529bc1fe07,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C85:BV85,feature_ec6380bf23d6,group_0fca7ba44a98,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C86:BV86,feature_ec6380bf23d6,group_7b2146b70158,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C87:BV87,feature_ec6380bf23d6,group_af56c0a781ba,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C88:BV88,feature_49559c756245,group_b14c1d0c0900,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C89:BV89,feature_49559c756245,group_ab07f5b096c0,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C90:BV90,feature_49559c756245,group_6a529bc1fe07,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C91:BV91,feature_49559c756245,group_0fca7ba44a98,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C92:BV92,feature_49559c756245,group_7b2146b70158,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C93:BV93,feature_49559c756245,group_af56c0a781ba,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C94:BV94,feature_2d184d91a166,group_b14c1d0c0900,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C95:BV95,feature_2d184d91a166,group_ab07f5b096c0,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C96:BV96,feature_2d184d91a166,group_6a529bc1fe07,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C97:BV97,feature_2d184d91a166,group_0fca7ba44a98,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C98:BV98,feature_2d184d91a166,group_7b2146b70158,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C99:BV99,feature_2d184d91a166,group_af56c0a781ba,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C100:BV100,feature_d0d99636c0f9,group_b14c1d0c0900,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C101:BV101,feature_d0d99636c0f9,group_ab07f5b096c0,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C102:BV102,feature_d0d99636c0f9,group_6a529bc1fe07,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C103:BV103,feature_d0d99636c0f9,group_0fca7ba44a98,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C104:BV104,feature_d0d99636c0f9,group_7b2146b70158,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C105:BV105,feature_d0d99636c0f9,group_af56c0a781ba,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C106:BV106,feature_b3573976451a,group_b14c1d0c0900,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C107:BV107,feature_b3573976451a,group_ab07f5b096c0,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C108:BV108,feature_b3573976451a,group_6a529bc1fe07,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C109:BV109,feature_b3573976451a,group_0fca7ba44a98,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C110:BV110,feature_b3573976451a,group_7b2146b70158,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C111:BV111,feature_b3573976451a,group_af56c0a781ba,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C112:BV112,feature_049335f11c2e,group_b14c1d0c0900,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C113:BV113,feature_2fb283d68f6a,group_b14c1d0c0900,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C114:BV114,feature_2fb283d68f6a,group_ab07f5b096c0,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C115:BV115,feature_2fb283d68f6a,group_6a529bc1fe07,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C116:BV116,feature_2fb283d68f6a,group_0fca7ba44a98,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C117:BV117,feature_2fb283d68f6a,group_7b2146b70158,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C118:BV118,feature_2fb283d68f6a,group_af56c0a781ba,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C119:BV119,feature_2fb283d68f6a,group_efc223b3890b,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C120:BV120,feature_2fb283d68f6a,group_66d9acf0659a,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C121:BV121,feature_57e66709e96c,group_b14c1d0c0900,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C122:BV122,feature_57e66709e96c,group_ab07f5b096c0,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C123:BV123,feature_57e66709e96c,group_6a529bc1fe07,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C124:BV124,feature_57e66709e96c,group_0fca7ba44a98,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C125:BV125,feature_57e66709e96c,group_7b2146b70158,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C126:BV126,feature_57e66709e96c,group_af56c0a781ba,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C127:BV127,feature_57e66709e96c,group_efc223b3890b,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C128:BV128,feature_57e66709e96c,group_66d9acf0659a,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C131:BV131,feature_11747172ebe7,group_b14c1d0c0900,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C132:BV132,feature_11747172ebe7,group_ab07f5b096c0,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C133:BV133,feature_11747172ebe7,group_6a529bc1fe07,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C134:BV134,feature_11747172ebe7,group_0fca7ba44a98,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C135:BV135,feature_11747172ebe7,group_7b2146b70158,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C136:BV136,feature_11747172ebe7,group_af56c0a781ba,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C137:BV137,feature_11747172ebe7,group_3ba40e770490,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C138:BV138,feature_11747172ebe7,group_66d9acf0659a,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C140:BV140,feature_9dfceb436d9b,group_b14c1d0c0900,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C141:BV141,feature_9dfceb436d9b,group_ab07f5b096c0,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C142:BV142,feature_9dfceb436d9b,group_6a529bc1fe07,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C143:BV143,feature_9dfceb436d9b,group_0fca7ba44a98,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C144:BV144,feature_9dfceb436d9b,group_7b2146b70158,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C145:BV145,feature_9dfceb436d9b,group_af56c0a781ba,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C146:BV146,feature_9dfceb436d9b,group_3ba40e770490,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_04,C147:BV147,feature_9dfceb436d9b,group_66d9acf0659a,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_05,A,feature_11747172ebe7,row labels,VERIFIED,unknown,unknown
+dataset_02.xlsx,Sheet_05,B3:L3,period header,column labels,VERIFIED,unknown,unknown
+dataset_02.xlsx,Sheet_05,B4:L4,feature_11747172ebe7,group_63bf23056bd8,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_05,B5:L5,feature_11747172ebe7,group_93fa2ae27bb6,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_05,B6:L6,feature_11747172ebe7,group_b14c1d0c0900,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_05,B7:L7,feature_11747172ebe7,group_3ba40e770490,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_05,B8:L8,feature_11747172ebe7,group_66d9acf0659a,UNKNOWN,unknown,unknown
+dataset_02.xlsx,Sheet_05,B9:L9,feature_11747172ebe7,Objectif,UNKNOWN,unknown,unknown

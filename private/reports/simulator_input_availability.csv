@@ -1,0 +1,9 @@
+key,identified_cell,meaning,scale,unit,historical,preproduction,recipe,operating,target_derived,aligned,backed_rows,matched,percent_mapped
+e4,B2:C2,unknown,simulator only,unknown,unmapped,unknown,unverified,False,unknown,unknown,562,0,0.0
+e1,B3:C3,unknown,simulator only,unknown,unmapped,unknown,unverified,False,unknown,unknown,562,0,0.0
+e15,B4:C4,unknown,simulator only,unknown,unmapped,unknown,unverified,False,unknown,unknown,562,0,0.0
+e3,B5:C5,unknown,simulator only,unknown,unmapped,unknown,unverified,False,unknown,unknown,562,0,0.0
+s,B6:C6,label only,simulator only,unknown,unmapped,unknown,unverified,True,unknown,unknown,562,0,0.0
+d,B7:C7,label only,simulator only,g/L,unmapped,unknown,unverified,True,unknown,unknown,562,0,0.0
+k,B8:C8,unknown,simulator only,unknown,unmapped,unknown,unverified,unknown,unknown,unknown,562,0,0.0
+eta,B9:C9,label only,simulator only,fraction in simulator,candidate,unknown,unverified,True,possible,calendar only,562,357,63.52313167259786
