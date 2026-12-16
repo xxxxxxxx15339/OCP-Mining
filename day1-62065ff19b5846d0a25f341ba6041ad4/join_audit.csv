@@ -1,0 +1,13 @@
+view,cardinality,spine,joined,matched,unmatched,dropped,multiplied,distinct_aligned
+strict.assay.S0,many to one,474,474,285,189,0,0,36
+strict.assay.S1,many to one,474,474,277,197,0,0,35
+strict.assay.S2,many to one,474,474,277,197,0,0,35
+strict.day.S0,many to one,474,474,285,189,0,0,36
+strict.day.S1,many to one,474,474,277,197,0,0,35
+strict.day.S2,many to one,474,474,277,197,0,0,35
+context.assay.S0,many to one,474,474,285,189,0,0,36
+context.assay.S1,many to one,474,474,277,197,0,0,35
+context.assay.S2,many to one,474,474,277,197,0,0,35
+context.day.S0,many to one,474,474,285,189,0,0,36
+context.day.S1,many to one,474,474,277,197,0,0,35
+context.day.S2,many to one,474,474,277,197,0,0,35

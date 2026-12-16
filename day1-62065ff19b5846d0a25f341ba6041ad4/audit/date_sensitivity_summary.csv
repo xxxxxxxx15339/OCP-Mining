@@ -1,0 +1,6 @@
+sheet,affected_variable_months,defined_relative,changed_means,median_relative,maximum_relative,maximum_month,maximum_variable
+1.1,0,0,0,,,,
+1.2,0,0,0,,,,
+1.3,0,0,0,,,,
+2.1,0,0,0,,,,
+2.2,868,738,717,0.006895281440429217,1.2473118279569892,2022-03,feature_bc7eb9cff1c2
