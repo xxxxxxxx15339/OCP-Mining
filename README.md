@@ -4,6 +4,25 @@
 
 This repository studies monthly Axe01 ACS consumption per unit of ACP produced. The model comparison uses development outcomes through December 2023 only. The 2024 block is reserved. No historical model is authorized for industrial recipe optimization.
 
+## Day 5 • Cs from a supplied chemical profile
+
+The [Day 5 report](reports/day5/day5_report.md) evaluates the same-month association using 36 monthly profiles. Adaptive PCR had the lowest strict development MAE, but covered only six validation profiles under the full support rule. The original Profile_core (B2) remains the reference. No model is approved to rank changed recipes.
+
+[Validation plan](reports/day5/supplied_profile_validation_protocol.md) · [Scores](reports/day5/supplied_profile_model_scores.csv) · [Service](day5/service.py) · [Frozen equations](reports/day5/frozen_profile_model.json) · [Questions for OCP](reports/day5/ocp_questions.md) · [Separate test proposal](reports/day5/profile_evaluation_proposal.md)
+
+Use the pinned environment and local private inputs described below. Run these commands from the repository root. Supply new directories for each build.
+
+~~~bash
+python -m day5 --check
+python -m pytest -q
+PYTHONHASHSEED=11 python -m day5 --out /tmp/ocp-d5-a
+PYTHONHASHSEED=203 python -m day5 --out /tmp/ocp-d5-b
+python -m day5 --compare /tmp/ocp-d5-a /tmp/ocp-d5-b
+PYTHONPATH=. python tests/replay_day5.py
+~~~
+
+The package verifies Day 4 and uses development extracts. It checks availability on the 2024 assay sheet only. The [build manifest](reports/day5/manifest.json) covers the new code, archived study documents, upstream fingerprints and generated evidence. The two development builds regenerate the tables, plots, model and synthetic checks, and copy the registered study documents. The independent replay checks G9 choices and reconstructs B2 from individual training responses. See the [reproduction record](day5_reproduction.json). Neither Day 5 command path unlocks outcomes.
+
 ## Day 4 • Forward model and constrained inverse research
 
 Start with the [main report](day4_report.md), [development protocol](master_pipeline_protocol.md), [full comparison](model_selection_report.md), [prediction API](forward_prediction_report.md) and [synthetic solver](optimization_readiness.md#synthetic-verification). Read the [approval procedure](final_evaluation_protocol.md) before considering any reserved evaluation. The archived A1 reference is retained. Only the dimensionless synthetic optimizer can return candidates.

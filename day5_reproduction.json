@@ -1,0 +1,46 @@
+{
+  "base_commit": "7c0f3ffb03b0603af036ecff8117e9c7369b5f11",
+  "builds": [
+    {
+      "PYTHONHASHSEED": 11,
+      "manifest_sha256": "fb9ab7b46a95eeb45dbba835b721c3d538c3d54e56188639935e585bc8100f77"
+    },
+    {
+      "PYTHONHASHSEED": 203,
+      "manifest_sha256": "fb9ab7b46a95eeb45dbba835b721c3d538c3d54e56188639935e585bc8100f77"
+    }
+  ],
+  "differences": [],
+  "matching_files_excluding_manifest": 27,
+  "documents": "Four authored Markdown documents copied and verified in each build. All numerical outputs, plots and equations regenerated.",
+  "model_sha256": "3236540ba4a2a047b934a3c0afbfae302d1d9381f6ebf4623c2f99a4801e2308",
+  "pin_sha256": "5e24e0d28e213daccc943d6b61234ccfdc4dcf39aaba5b5d240ef6e590d9d49a",
+  "python": "3.14.8",
+  "execution": "PYTHONHASHSEED=<seed> python -W error -m day5 --out <fresh-directory>",
+  "tests": {
+    "baseline": "247 passed in 96.37s (0:01:36)",
+    "day5": "14 passed in 3.99s",
+    "full_suite": "261 passed in 100.03s (0:01:40)",
+    "command": "python -m pytest -q",
+    "new_tests_sha256": "981e2ad0ca92fa26c6b0928f4677a4768603014ce35216d08fbe516dc72fbf74"
+  },
+  "additional_replay": {
+    "command": "PYTHONPATH=. python tests/replay_day5.py",
+    "sha256": "c8ca1066f2a3f4778b7e4b0d0fbefd65cdf6f9accadb627d71404f14c5e0e38f",
+    "checks": [
+      "strict B2 origins 24 max_abs_diff 4.884981308350689e-15",
+      "strict PCR_G9 origins 24 max_abs_diff 4.884981308350689e-15",
+      "context B2 origins 24 max_abs_diff 4.884981308350689e-15",
+      "context PCR_G9 origins 24 max_abs_diff 5.329070518200751e-15"
+    ]
+  },
+  "checks_passed": [
+    "python day3_final.py --check",
+    "python -m day4 --check",
+    "python -m day5 --check",
+    "python -m day5 --compare /tmp/ocp5-final11 /tmp/ocp5-final203",
+    "ruff check .",
+    "ruff format --check *.py day4 day5 tests"
+  ],
+  "reserved_outcomes": "LOCKED"
+}

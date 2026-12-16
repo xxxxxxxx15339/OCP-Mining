@@ -1,0 +1,74 @@
+{
+  "domain": {
+    "checked_again": null,
+    "objective": null,
+    "reason": "domain",
+    "scope": "SYNTHETIC_DIMENSIONLESS",
+    "solver_status": "INFEASIBLE",
+    "status": "OUTSIDE VALIDATED MODEL DOMAIN"
+  },
+  "impossible": {
+    "checked_again": null,
+    "objective": null,
+    "reason": "hard requirements",
+    "scope": "SYNTHETIC_DIMENSIONLESS",
+    "solver_status": "INFEASIBLE",
+    "status": "INFEASIBLE"
+  },
+  "interval": {
+    "checked_again": true,
+    "objective": 2.45,
+    "reason": null,
+    "scope": "SYNTHETIC_DIMENSIONLESS",
+    "solver_status": "OPTIMAL",
+    "status": "CONDITIONALLY FEASIBLE"
+  },
+  "missing_cost": {
+    "checked_again": null,
+    "objective": null,
+    "reason": "missing costs",
+    "scope": "SYNTHETIC_DIMENSIONLESS",
+    "solver_status": "NOT RUN",
+    "status": "BLOCKED BY DATA"
+  },
+  "nominal": {
+    "checked_again": true,
+    "objective": 2.3000000000000003,
+    "reason": null,
+    "scope": "SYNTHETIC_DIMENSIONLESS",
+    "solver_status": "OPTIMAL",
+    "status": "CONDITIONALLY FEASIBLE"
+  },
+  "nominal_tight": {
+    "checked_again": true,
+    "objective": 3.4400000000000004,
+    "reason": null,
+    "scope": "SYNTHETIC_DIMENSIONLESS",
+    "solver_status": "OPTIMAL",
+    "status": "CONDITIONALLY FEASIBLE"
+  },
+  "robust": {
+    "checked_again": true,
+    "objective": 2.4800000000000004,
+    "reason": null,
+    "scope": "SYNTHETIC_DIMENSIONLESS",
+    "solver_status": "OPTIMAL",
+    "status": "CONDITIONALLY FEASIBLE"
+  },
+  "target": {
+    "checked_again": true,
+    "objective": 2.54,
+    "reason": null,
+    "scope": "SYNTHETIC_DIMENSIONLESS",
+    "solver_status": "OPTIMAL",
+    "status": "CONDITIONALLY FEASIBLE"
+  },
+  "uncertain": {
+    "checked_again": null,
+    "objective": null,
+    "reason": "uncertainty",
+    "scope": "SYNTHETIC_DIMENSIONLESS",
+    "solver_status": "INFEASIBLE",
+    "status": "INFEASIBLE"
+  }
+}
