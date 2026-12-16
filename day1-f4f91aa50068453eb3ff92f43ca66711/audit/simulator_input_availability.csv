@@ -1,0 +1,9 @@
+key,identified_cell,meaning,scale,unit,historical,preproduction,recipe,operating,target_derived,aligned,backed_rows,matched,verified,percent_mapped
+e4,B2:C2,unknown,unknown,worksheet scale,UNKNOWN,unknown,unknown,False,unknown,unverified,474,0,0,0.0
+e1,B3:C3,unknown,unknown,worksheet scale,UNKNOWN,unknown,unknown,False,unknown,unverified,474,0,0,0.0
+e15,B4:C4,unknown,unknown,worksheet scale,UNKNOWN,unknown,unknown,False,unknown,unverified,474,0,0,0.0
+e3,B5:C5,unknown,unknown,worksheet scale,UNKNOWN,unknown,unknown,False,unknown,unverified,474,0,0,0.0
+s,B6:C6,unknown,unknown,worksheet scale,UNAVAILABLE,unknown,unknown,True,unknown,unverified,474,0,0,0.0
+d,B7:C7,unknown,unknown,g/L,UNAVAILABLE,unknown,unknown,True,unknown,unverified,474,0,0,0.0
+k,B8:C8,unknown,unknown,worksheet scale,UNAVAILABLE,unknown,unknown,True,unknown,unverified,474,0,0,0.0
+eta,B9:C9,industrial recovery candidate,unknown,fraction,PROVISIONAL,unknown,unknown,True,unknown,unverified,474,285,0,0.0

@@ -1,0 +1,8 @@
+task,status,evidence,blocker
+D1.0,verified calendar,splits.csv,unknown release and vintage
+D1.1,verified inventory,audit/coverage_funnel.csv,physical crosswalk missing
+D1.2,Calc verified,audit/simulator_checks.csv,native Excel unavailable
+D1.3,verified development,cleaning_log.csv and audit/target_audit.csv,unresolved records quarantined
+D1.4,proxy panels complete,join_audit.csv,no consumption attribution
+D1.5,illustrative comparisons complete,baseline_scores.csv,published and M2d/M3 blocked
+D1.6,conditional C or D,route_decision.csv,no causal or deployment support

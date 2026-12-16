@@ -1,0 +1,9 @@
+axis,scope,intended_use,route,status,evidence
+01,eight client series,retrospective label baselines,context,illustrative only,"verified arithmetic, assumed vintage and lag"
+01,2.2 shared-month proxy,retrospective anonymous association,C,conditional research only,"calendar-supported aggregate, no client-specific material claim"
+01,client-specific consumed material,industrial attribution,D,blocked,no inventory or consumption crosswalk
+01,all clients,prospective forecast,D,blocked,"label publication, vintage and feature timing unknown"
+01,all clients,recipe assessment,D,blocked,"no compatible source blends, mappings or linked operating conditions"
+02?,three train streams,retrospective association,D,blocked,no verified measured Cs or scope crosswalk
+02?,three train streams,prospective forecast,D,blocked,specification grid lacks verified actuals and releases
+02?,three train streams,recipe assessment,D,blocked,"missing target, attribution and recipe inputs"

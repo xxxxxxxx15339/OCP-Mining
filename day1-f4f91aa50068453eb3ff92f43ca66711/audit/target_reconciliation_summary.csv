@@ -1,0 +1,17 @@
+group,theoretical_slots,candidates,verified_development,reserved_keys,excluded,numerical_checked,numerical_status,zero_with_acid,zero_without_acid,zero_production,missing_components,formula_inconsistencies,invalid_cache,numerical_mismatches,maximum_absolute_error,mean_absolute_error,maximum_relative_error
+overall,568,562,474,88,6,474,DEVELOPMENT_ONLY,2,4,6,0,0,0,0,0.0,0.0,0.0
+Client01_Axe01,71,71,60,11,0,60,DEVELOPMENT_ONLY,0,0,0,0,0,0,0,0.0,0.0,0.0
+warmup,288,285,285,0,3,285,DEVELOPMENT_ONLY,2,1,3,0,0,0,0,0.0,0.0,0.0
+development,480,474,474,0,6,474,DEVELOPMENT_ONLY,2,4,6,0,0,0,0,0.0,0.0,0.0
+2022H1,48,48,48,0,0,48,DEVELOPMENT_ONLY,0,0,0,0,0,0,0,0.0,0.0,0.0
+2022H2,48,47,47,0,1,47,DEVELOPMENT_ONLY,0,1,1,0,0,0,0,0.0,0.0,0.0
+2023H1,48,46,46,0,2,46,DEVELOPMENT_ONLY,0,2,2,0,0,0,0,0.0,0.0,0.0
+2023H2,48,48,48,0,0,48,DEVELOPMENT_ONLY,0,0,0,0,0,0,0,0.0,0.0,0.0
+reserved,88,88,0,88,0,0,DEFERRED,0,0,0,0,0,0,0,,,
+Client02_Axe01,71,71,60,11,0,60,DEVELOPMENT_ONLY,0,0,0,0,0,0,0,0.0,0.0,0.0
+Client03_Axe01,71,69,58,11,2,58,DEVELOPMENT_ONLY,0,2,2,0,0,0,0,0.0,0.0,0.0
+Client04_Axe01,71,71,60,11,0,60,DEVELOPMENT_ONLY,0,0,0,0,0,0,0,0.0,0.0,0.0
+Client05_Axe01,71,71,60,11,0,60,DEVELOPMENT_ONLY,0,0,0,0,0,0,0,0.0,0.0,0.0
+Client06_Axe01,71,70,59,11,1,59,DEVELOPMENT_ONLY,0,1,1,0,0,0,0,0.0,0.0,0.0
+Client07_Axe01,71,69,58,11,2,58,DEVELOPMENT_ONLY,2,0,2,0,0,0,0,0.0,0.0,0.0
+Client08_Axe01,71,70,59,11,1,59,DEVELOPMENT_ONLY,0,1,1,0,0,0,0,0.0,0.0,0.0

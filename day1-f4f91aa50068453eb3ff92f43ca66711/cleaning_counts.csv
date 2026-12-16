@@ -1,0 +1,8 @@
+sheet,action,rows
+1.1,separate scope,2388
+1.2,separate scope,2442
+1.3,separate scope,1170
+2.1,separate scope,1479
+2.2,context,308
+2.2,quarantine,754
+2.2,strict+context,777
