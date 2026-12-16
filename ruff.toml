@@ -1,0 +1,2 @@
+# The earlier audit created a second, local virtual environment here.
+extend-exclude = [".audit-env"]
