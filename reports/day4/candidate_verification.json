@@ -1,0 +1,344 @@
+[
+  {
+    "valid": true,
+    "violations": [],
+    "nominal_cost": 2.3,
+    "objective": 2.3,
+    "shares": [
+      0.5,
+      0.2,
+      0.3
+    ],
+    "profile": [
+      0.2,
+      0.3
+    ],
+    "quality_by_corner": [
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.0,
+            "upper_margin": 0.6000000000000001
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.19999999999999998,
+            "upper_margin": 0.39999999999999997
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      },
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.0,
+            "upper_margin": 0.6000000000000001
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.19999999999999998,
+            "upper_margin": 0.39999999999999997
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      },
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.0,
+            "upper_margin": 0.6000000000000001
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.19999999999999998,
+            "upper_margin": 0.39999999999999997
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      },
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.0,
+            "upper_margin": 0.6000000000000001
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.19999999999999998,
+            "upper_margin": 0.39999999999999997
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      }
+    ],
+    "forward": {
+      "model": "synthetic affine",
+      "prediction": 0.6000000000000001,
+      "interval": [
+        0.6000000000000001,
+        0.6000000000000001
+      ],
+      "features": [
+        "u",
+        "v"
+      ],
+      "assumption": "SYNTHETIC_DIMENSIONLESS"
+    }
+  },
+  {
+    "valid": true,
+    "violations": [],
+    "nominal_cost": 2.4000000000000004,
+    "objective": 2.4000000000000004,
+    "shares": [
+      0.4,
+      0.4,
+      0.2
+    ],
+    "profile": [
+      0.4,
+      0.2
+    ],
+    "quality_by_corner": [
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.2,
+            "upper_margin": 0.4
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.1,
+            "upper_margin": 0.49999999999999994
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      },
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.2,
+            "upper_margin": 0.4
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.1,
+            "upper_margin": 0.49999999999999994
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      },
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.2,
+            "upper_margin": 0.4
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.1,
+            "upper_margin": 0.49999999999999994
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      },
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.2,
+            "upper_margin": 0.4
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.1,
+            "upper_margin": 0.49999999999999994
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      }
+    ],
+    "forward": {
+      "model": "synthetic affine",
+      "prediction": 0.6000000000000001,
+      "interval": [
+        0.6000000000000001,
+        0.6000000000000001
+      ],
+      "features": [
+        "u",
+        "v"
+      ],
+      "assumption": "SYNTHETIC_DIMENSIONLESS"
+    }
+  },
+  {
+    "valid": true,
+    "violations": [],
+    "nominal_cost": 2.45,
+    "objective": 2.45,
+    "shares": [
+      0.45,
+      0.2,
+      0.35
+    ],
+    "profile": [
+      0.2,
+      0.35
+    ],
+    "quality_by_corner": [
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.0,
+            "upper_margin": 0.6000000000000001
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.24999999999999997,
+            "upper_margin": 0.35
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      },
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.0,
+            "upper_margin": 0.6000000000000001
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.24999999999999997,
+            "upper_margin": 0.35
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      },
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.0,
+            "upper_margin": 0.6000000000000001
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.24999999999999997,
+            "upper_margin": 0.35
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      },
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.0,
+            "upper_margin": 0.6000000000000001
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.24999999999999997,
+            "upper_margin": 0.35
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      }
+    ],
+    "forward": {
+      "model": "synthetic affine",
+      "prediction": 0.55,
+      "interval": [
+        0.55,
+        0.55
+      ],
+      "features": [
+        "u",
+        "v"
+      ],
+      "assumption": "SYNTHETIC_DIMENSIONLESS"
+    }
+  }
+]

@@ -1,0 +1,73 @@
+route,component,amount,currency,quantity_basis,client,start,end,source,status
+THT / Laverie BA,source,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+THT / Laverie BA,processing,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+THT / Laverie BA,transport,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+THT / Laverie BA,other,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+THT / Laverie Daoui,source,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+THT / Laverie Daoui,processing,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+THT / Laverie Daoui,transport,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+THT / Laverie Daoui,other,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+THT / Laverie MEA,source,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+THT / Laverie MEA,processing,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+THT / Laverie MEA,transport,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+THT / Laverie MEA,other,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+HTN - HTM / Laverie BA,source,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+HTN - HTM / Laverie BA,processing,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+HTN - HTM / Laverie BA,transport,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+HTN - HTM / Laverie BA,other,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+HTN - HTM / Laverie Daoui,source,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+HTN - HTM / Laverie Daoui,processing,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+HTN - HTM / Laverie Daoui,transport,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+HTN - HTM / Laverie Daoui,other,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+HTN - HTM / Laverie MEA,source,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+HTN - HTM / Laverie MEA,processing,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+HTN - HTM / Laverie MEA,transport,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+HTN - HTM / Laverie MEA,other,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+MT / Laverie BA,source,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+MT / Laverie BA,processing,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+MT / Laverie BA,transport,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+MT / Laverie BA,other,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+MT / Laverie Daoui,source,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+MT / Laverie Daoui,processing,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+MT / Laverie Daoui,transport,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+MT / Laverie Daoui,other,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+MT / Laverie MEA,source,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+MT / Laverie MEA,processing,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+MT / Laverie MEA,transport,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+MT / Laverie MEA,other,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+BTR / Laverie BA,source,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+BTR / Laverie BA,processing,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+BTR / Laverie BA,transport,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+BTR / Laverie BA,other,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+BTR / Laverie Daoui,source,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+BTR / Laverie Daoui,processing,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+BTR / Laverie Daoui,transport,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+BTR / Laverie Daoui,other,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+BTR / Laverie MEA,source,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+BTR / Laverie MEA,processing,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+BTR / Laverie MEA,transport,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+BTR / Laverie MEA,other,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+BT / Laverie BA,source,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+BT / Laverie BA,processing,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+BT / Laverie BA,transport,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+BT / Laverie BA,other,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+BT / Laverie Daoui,source,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+BT / Laverie Daoui,processing,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+BT / Laverie Daoui,transport,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+BT / Laverie Daoui,other,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+BT / Laverie MEA,source,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+BT / Laverie MEA,processing,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+BT / Laverie MEA,transport,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+BT / Laverie MEA,other,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+TBT / Laverie BA,source,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+TBT / Laverie BA,processing,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+TBT / Laverie BA,transport,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+TBT / Laverie BA,other,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+TBT / Laverie Daoui,source,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+TBT / Laverie Daoui,processing,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+TBT / Laverie Daoui,transport,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+TBT / Laverie Daoui,other,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+TBT / Laverie MEA,source,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+TBT / Laverie MEA,processing,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+TBT / Laverie MEA,transport,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE
+TBT / Laverie MEA,other,,UNKNOWN,UNKNOWN,unassigned,,,no documented economic schedule,UNAVAILABLE

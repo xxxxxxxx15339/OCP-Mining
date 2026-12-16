@@ -1,0 +1,80 @@
+model,algorithm,group,weighting,features,parent,grid,fallback
+B0,Day3,reference,archived,see Day 3 folds,,,
+B1,Day3,reference,archived,see Day 3 folds,,,
+B2,Day3,reference,archived,see Day 3 folds,,,
+B3,Day3,reference,archived,see Day 3 folds,,,
+B4,Day3,reference,archived,see Day 3 folds,,,
+B5,Day3,reference,archived,see Day 3 folds,,,
+B6,Day3,reference,archived,see Day 3 folds,,,
+B7_full,Day3,reference,archived,see Day 3 folds,,,
+E0,Day3,reference,archived,see Day 3 folds,,,
+T,Day3,reference,archived,see Day 3 folds,,,
+A1,Day3,reference,archived,see Day 3 folds,,,
+A3,Day3,reference,archived,see Day 3 folds,,,
+E3,Day3,reference,archived,see Day 3 folds,,,
+F1_pooled,Day3,reference,archived,see Day 3 folds,,,
+F2_pooled,Day3,reference,archived,see Day 3 folds,,,
+F3_pooled,Day3,reference,archived,see Day 3 folds,,,
+F4_pooled,Day3,reference,archived,see Day 3 folds,,,
+F5_pooled,Day3,reference,archived,see Day 3 folds,,,
+F7_pooled,Day3,reference,archived,see Day 3 folds,,,
+Fixed_E0,Fixed,E0,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy",A1,[16],16
+Fixed_E1,Fixed,E1,pooled,A_proxy,Fixed_E0,[16],16
+Fixed_E2,Fixed,E2,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F",Fixed_E0,[16],16
+Fixed_E3,Fixed,E3,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_L",Fixed_E0,[16],16
+Fixed_E4,Fixed,E4,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L",Fixed_E0,[16],16
+Fixed_E5,Fixed,E5,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_Q,anon_R",Fixed_E0,[16],16
+Fixed_E6,Fixed,E6,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_J,anon_B",Fixed_E0,[16],16
+Fixed_E7,Fixed,E7,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L,anon_Q,anon_J,anon_B",Fixed_E4,[16],16
+Fixed_E8,Fixed,E8,pooled,"ratio_cao_p2o5,ratio_so4_p2o5",Fixed_E0,[16],16
+Fixed_E9,Fixed,E9,pooled,"A_proxy,anon_F,anon_L",Fixed_E1,[16],16
+Fixed_E10,Fixed,E10,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L,A_proxy",Fixed_E4,[16],16
+Fixed_E11,Fixed,E11,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L,anon_F_over_raw_P,anon_L_over_raw_P",Fixed_E4,[16],16
+Ridge_E0,Ridge,E0,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy",A1,"[16, 64, 256, 4, 1, 0.1]",16
+Ridge_E1,Ridge,E1,pooled,A_proxy,Ridge_E0,"[16, 64, 256, 4, 1, 0.1]",16
+Ridge_E2,Ridge,E2,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F",Ridge_E0,"[16, 64, 256, 4, 1, 0.1]",16
+Ridge_E3,Ridge,E3,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_L",Ridge_E0,"[16, 64, 256, 4, 1, 0.1]",16
+Ridge_E4,Ridge,E4,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L",Ridge_E0,"[16, 64, 256, 4, 1, 0.1]",16
+Ridge_E5,Ridge,E5,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_Q,anon_R",Ridge_E0,"[16, 64, 256, 4, 1, 0.1]",16
+Ridge_E6,Ridge,E6,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_J,anon_B",Ridge_E0,"[16, 64, 256, 4, 1, 0.1]",16
+Ridge_E7,Ridge,E7,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L,anon_Q,anon_J,anon_B",Ridge_E4,"[16, 64, 256, 4, 1, 0.1]",16
+Ridge_E8,Ridge,E8,pooled,"ratio_cao_p2o5,ratio_so4_p2o5",Ridge_E0,"[16, 64, 256, 4, 1, 0.1]",16
+Ridge_E9,Ridge,E9,pooled,"A_proxy,anon_F,anon_L",Ridge_E1,"[16, 64, 256, 4, 1, 0.1]",16
+Ridge_E10,Ridge,E10,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L,A_proxy",Ridge_E4,"[16, 64, 256, 4, 1, 0.1]",16
+Ridge_E11,Ridge,E11,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L,anon_F_over_raw_P,anon_L_over_raw_P",Ridge_E4,"[16, 64, 256, 4, 1, 0.1]",16
+Elastic_E0,Elastic,E0,month,"p2o5_proxy,cao_proxy,rock_so4_proxy",A1,"[[0.002, 0.5], [0.002, 0.2], [0.0005, 0.5], [0.0005, 0.2]]","(0.002, 0.5)"
+Elastic_E4,Elastic,E4,month,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L",Elastic_E0,"[[0.002, 0.5], [0.002, 0.2], [0.0005, 0.5], [0.0005, 0.2]]","(0.002, 0.5)"
+Elastic_E7,Elastic,E7,month,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L,anon_Q,anon_J,anon_B",Elastic_E4,"[[0.002, 0.5], [0.002, 0.2], [0.0005, 0.5], [0.0005, 0.2]]","(0.002, 0.5)"
+PLS_E0,PLS,E0,month,"p2o5_proxy,cao_proxy,rock_so4_proxy",A1,"[1, 2, 3]",1
+PLS_E1,PLS,E1,month,A_proxy,PLS_E0,"[1, 2, 3]",1
+PLS_E4,PLS,E4,month,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L",PLS_E0,"[1, 2, 3]",1
+PLS_E5,PLS,E5,month,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_Q,anon_R",PLS_E0,"[1, 2, 3]",1
+PLS_E6,PLS,E6,month,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_J,anon_B",PLS_E0,"[1, 2, 3]",1
+PLS_E7,PLS,E7,month,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L,anon_Q,anon_J,anon_B",PLS_E4,"[1, 2, 3]",1
+PLS_E9,PLS,E9,month,"A_proxy,anon_F,anon_L",PLS_E1,"[1, 2, 3]",1
+PCR_E0,PCR,E0,month,"p2o5_proxy,cao_proxy,rock_so4_proxy",A1,"[1, 2, 3]",1
+PCR_E4,PCR,E4,month,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L",PCR_E0,"[1, 2, 3]",1
+PCR_E5,PCR,E5,month,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_Q,anon_R",PCR_E0,"[1, 2, 3]",1
+PCR_E6,PCR,E6,month,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_J,anon_B",PCR_E0,"[1, 2, 3]",1
+PCR_E7,PCR,E7,month,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L,anon_Q,anon_J,anon_B",PCR_E4,"[1, 2, 3]",1
+Bayes_E0,Bayes,E0,month,"p2o5_proxy,cao_proxy,rock_so4_proxy",A1,"[""evidence""]",evidence
+Bayes_E1,Bayes,E1,month,A_proxy,Bayes_E0,"[""evidence""]",evidence
+Bayes_E4,Bayes,E4,month,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L",Bayes_E0,"[""evidence""]",evidence
+Bayes_E7,Bayes,E7,month,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L,anon_Q,anon_J,anon_B",Bayes_E4,"[""evidence""]",evidence
+Bayes_E9,Bayes,E9,month,"A_proxy,anon_F,anon_L",Bayes_E1,"[""evidence""]",evidence
+Ridge_E0_month,Ridge,E0,equal_ridge,"p2o5_proxy,cao_proxy,rock_so4_proxy",Ridge_E0,"[16, 64, 256, 4, 1, 0.1]",16
+Ridge_E4_month,Ridge,E4,equal_ridge,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_F,anon_L",Ridge_E0_month,"[16, 64, 256, 4, 1, 0.1]",16
+Fixed_add_B,Fixed,add_B,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_B",Fixed_E0,[16],16
+Fixed_add_C,Fixed,add_C,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_C",Fixed_E0,[16],16
+Fixed_add_E,Fixed,add_E,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_E",Fixed_E0,[16],16
+Fixed_add_G,Fixed,add_G,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_G",Fixed_E0,[16],16
+Fixed_add_I,Fixed,add_I,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_I",Fixed_E0,[16],16
+Fixed_add_J,Fixed,add_J,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_J",Fixed_E0,[16],16
+Fixed_add_K,Fixed,add_K,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_K",Fixed_E0,[16],16
+Fixed_add_M,Fixed,add_M,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_M",Fixed_E0,[16],16
+Fixed_add_N,Fixed,add_N,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_N",Fixed_E0,[16],16
+Fixed_add_P,Fixed,add_P,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_P",Fixed_E0,[16],16
+Fixed_add_Q,Fixed,add_Q,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_Q",Fixed_E0,[16],16
+Fixed_add_R,Fixed,add_R,pooled,"p2o5_proxy,cao_proxy,rock_so4_proxy,anon_R",Fixed_E0,[16],16
+Residual_H3,Residual,H3,month,"anon_F,anon_L,Fixed_E0 offset",A1,[16],16
+Curve_H4,Curve,H4,pooled,"A_proxy,z_proxy_squared",A3,[16],16

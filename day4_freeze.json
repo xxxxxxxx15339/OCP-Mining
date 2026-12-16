@@ -1,0 +1,10 @@
+{
+  "version": "D4.1",
+  "scope": "development only",
+  "manifest_sha256": "82c7d236a82911c9986671e07ff352ab5121a4752e6af5e1496f7774daadc106",
+  "model_sha256": "32c22fd4343532999d42da6d40a7e18a8e910dd3a8924959a1027320388e7207",
+  "day3_freeze_sha256": "ab67d98c25ce473c733a624b581a249924e50aac08ea8642b21d33ee9161aedf",
+  "reserved_specification": "day3_freeze.json",
+  "reserved_authorization": false,
+  "intervention_authorization": false
+}

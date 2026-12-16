@@ -4,6 +4,23 @@
 
 This repository studies monthly Axe01 ACS consumption per unit of ACP produced. The model comparison uses development outcomes through December 2023 only. The 2024 block is reserved. No historical model is authorized for industrial recipe optimization.
 
+## Day 4 • Forward model and constrained inverse research
+
+Start with the [main report](day4_report.md), [development protocol](master_pipeline_protocol.md), [full comparison](model_selection_report.md), [prediction API](forward_prediction_report.md) and [synthetic solver](optimization_readiness.md#synthetic-verification). Read the [approval procedure](final_evaluation_protocol.md) before considering any reserved evaluation. The archived A1 reference is retained. Only the dimensionless synthetic optimizer can return candidates.
+
+Use the same root checkout, six private inputs and pinned environment described below. Keep data, outputs and approvals in approved storage. No installation change is needed. Validate the archived Day 4 run or supply two unused paths for independent builds.
+
+~~~bash
+python day3_final.py --check
+python -m day4 --check
+python -m pytest -q
+PYTHONHASHSEED=11 python -m day4 --out /tmp/ocp-d4-a
+PYTHONHASHSEED=203 python -m day4 --out /tmp/ocp-d4-b
+python -m day4 --compare /tmp/ocp-d4-a /tmp/ocp-d4-b
+~~~
+
+The [manifest](reports/day4/manifest.json) records source and implementation hashes. Comparison verifies all output bytes against the registered build, including PNGs. Version, BLAS, font or platform differences can change bytes. The Python package lives in day4/ to preserve all hash-pinned root modules from earlier work. The six local source files are required for fingerprint validation. The new pipeline reads verified development extracts and checks future assay presence without opening the outcome sheet.
+
 ## Reproduce Day 3
 
 Use the root checkout with Git symlinks intact and the six authorized local inputs listed in [the protocol](day3_protocol.md). Raw workbooks and the alternative archive stay local. With uv available, run the following from the repository root.

@@ -1,0 +1,49 @@
+{
+  "base_commit": "6c0acbd555ccff0c89e9a612374cf7a23cb2172f",
+  "python": "3.14.8",
+  "runs": [
+    {
+      "pythonhashseed": 11,
+      "manifest_sha256": "82c7d236a82911c9986671e07ff352ab5121a4752e6af5e1496f7774daadc106"
+    },
+    {
+      "pythonhashseed": 203,
+      "manifest_sha256": "82c7d236a82911c9986671e07ff352ab5121a4752e6af5e1496f7774daadc106"
+    },
+    {
+      "pythonhashseed": 47,
+      "manifest_sha256": "82c7d236a82911c9986671e07ff352ab5121a4752e6af5e1496f7774daadc106",
+      "isolation": "git archive HEAD plus changed and new files, six private inputs linked",
+      "tests": "20 passed in 3.84s (python -m pytest -q tests)"
+    }
+  ],
+  "matching_outputs_excluding_manifest": 36,
+  "differences": [],
+  "selected_identical_outputs_sha256": {
+    "forward_predictions.csv": "78f20452b97fdfb067205f666b39ca7a28bf06db63013da70b7bc345ed08d6d2",
+    "forward_model_scores.csv": "1adfb0c0201776d74bea30ad03066e71861beba070d5e5f882e85e92077093e6",
+    "experiment_registry.csv": "df3f133178d16128c7be71c7d5ad8971251ee5bdd70ac155a305f0f259df6937",
+    "coefficients_by_fold.csv": "bec64f997e18ee3695803ad1db3b6e6c2adb7645f36d3780fc8070e5585ecf6a",
+    "hyperparameter_selection_by_fold.csv": "1c18d407ed9e07dc2194ddc3f1e8d30d6c0023fdaf6856804637f34ff8f5bb45",
+    "frozen_model_specification.json": "32c22fd4343532999d42da6d40a7e18a8e910dd3a8924959a1027320388e7207",
+    "solver_results.json": "af00d2ccce0bb777f00c90008cacb27c38dd85811bd90dc45e5932e6cb20e2e9"
+  },
+  "group_digest_encoding": "SHA-256 of UTF-8 Python json.dumps with sort_keys=True, separators comma and colon, ensure_ascii=True",
+  "code_sha256": "13b32357bd207ac7897496bbf8d9bdc924330deb4ac9542df4c5a046a8063b06",
+  "inputs_sha256": "f04a1838f9fc92cc9a6b930b81ed38a62a233e81d77f2da401c81417a15f1944",
+  "pins_sha256": "0a06c97100511695fcbb0a80be037ccff12a43abb4d94bddce2e63f65fa76b74",
+  "tests": {
+    "baseline": "227 passed in 93.86s (0:01:33)",
+    "final": "247 passed in 96.71s (0:01:36)",
+    "command": "python -m pytest -q",
+    "test_day4_sha256": "c9d118b1ac53cd5435d688a4c9563481e285e0b97a2ea13dbc7465378ce1dae7"
+  },
+  "verification": [
+    "ruff check .",
+    "ruff format --check *.py day4 tests",
+    "python -m day4 --compare reports/day4 /tmp/day4-final-203",
+    "python -m day4 --check",
+    "python day3_final.py --check"
+  ],
+  "release": "LOCKED"
+}

@@ -1,0 +1,686 @@
+{
+  "nominal": {
+    "scope": "SYNTHETIC_DIMENSIONLESS",
+    "solver": "HiGHS LP",
+    "status": "CONDITIONALLY FEASIBLE",
+    "solver_status": "OPTIMAL",
+    "objective": 2.3000000000000003,
+    "profile": [
+      0.2,
+      0.30000000000000004
+    ],
+    "warnings": [
+      "artificial test data only; no industrial ranking"
+    ],
+    "assumptions": "independent bounded errors, common dimensionless basis",
+    "valid": true,
+    "violations": [],
+    "nominal_cost": 2.3000000000000003,
+    "shares": [
+      0.49999999999999994,
+      0.2,
+      0.30000000000000004
+    ],
+    "quality_by_corner": [
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.0,
+            "upper_margin": 0.6000000000000001
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.20000000000000004,
+            "upper_margin": 0.3999999999999999
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      },
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.0,
+            "upper_margin": 0.6000000000000001
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.20000000000000004,
+            "upper_margin": 0.3999999999999999
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      },
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.0,
+            "upper_margin": 0.6000000000000001
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.20000000000000004,
+            "upper_margin": 0.3999999999999999
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      },
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.0,
+            "upper_margin": 0.6000000000000001
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.20000000000000004,
+            "upper_margin": 0.3999999999999999
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      }
+    ],
+    "forward": {
+      "model": "synthetic affine",
+      "prediction": 0.6,
+      "interval": [
+        0.6,
+        0.6
+      ],
+      "features": [
+        "u",
+        "v"
+      ],
+      "assumption": "SYNTHETIC_DIMENSIONLESS"
+    },
+    "lattice_objective": 2.3
+  },
+  "robust": {
+    "scope": "SYNTHETIC_DIMENSIONLESS",
+    "solver": "HiGHS LP",
+    "status": "CONDITIONALLY FEASIBLE",
+    "solver_status": "OPTIMAL",
+    "objective": 2.4800000000000004,
+    "profile": [
+      0.22,
+      0.33000000000000007
+    ],
+    "warnings": [
+      "artificial test data only; no industrial ranking"
+    ],
+    "assumptions": "independent bounded errors, common dimensionless basis",
+    "valid": true,
+    "violations": [],
+    "nominal_cost": 2.4300000000000006,
+    "shares": [
+      0.45,
+      0.22,
+      0.33000000000000007
+    ],
+    "quality_by_corner": [
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.0,
+            "upper_margin": 0.6000000000000001
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.21000000000000005,
+            "upper_margin": 0.3899999999999999
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      },
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.0,
+            "upper_margin": 0.6000000000000001
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.2500000000000001,
+            "upper_margin": 0.34999999999999987
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      },
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.03999999999999998,
+            "upper_margin": 0.56
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.21000000000000005,
+            "upper_margin": 0.3899999999999999
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      },
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.03999999999999998,
+            "upper_margin": 0.56
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.2500000000000001,
+            "upper_margin": 0.34999999999999987
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      }
+    ],
+    "forward": {
+      "model": "synthetic affine",
+      "prediction": 0.5599999999999999,
+      "interval": [
+        0.5199999999999999,
+        0.6
+      ],
+      "features": [
+        "u",
+        "v"
+      ],
+      "assumption": "SYNTHETIC_DIMENSIONLESS"
+    },
+    "lattice_objective": 2.4799999999999995
+  },
+  "impossible": {
+    "scope": "SYNTHETIC_DIMENSIONLESS",
+    "solver": "HiGHS LP",
+    "status": "INFEASIBLE",
+    "solver_status": "INFEASIBLE",
+    "objective": null,
+    "profile": null,
+    "warnings": [
+      "artificial test data only; no industrial ranking"
+    ],
+    "assumptions": "independent bounded errors, common dimensionless basis",
+    "reason": "hard requirements",
+    "conflict": [
+      "rule 1 v max",
+      "response max"
+    ],
+    "implicit_constraints": "unit simplex",
+    "nominal_feasible": false
+  },
+  "uncertain": {
+    "scope": "SYNTHETIC_DIMENSIONLESS",
+    "solver": "HiGHS LP",
+    "status": "INFEASIBLE",
+    "solver_status": "INFEASIBLE",
+    "objective": null,
+    "profile": null,
+    "warnings": [
+      "artificial test data only; no industrial ranking"
+    ],
+    "assumptions": "independent bounded errors, common dimensionless basis",
+    "reason": "uncertainty",
+    "conflict": [
+      "capacity",
+      "rule 1 v max",
+      "response max"
+    ],
+    "implicit_constraints": "unit simplex",
+    "nominal_feasible": true
+  },
+  "nominal_tight": {
+    "scope": "SYNTHETIC_DIMENSIONLESS",
+    "solver": "HiGHS LP",
+    "status": "CONDITIONALLY FEASIBLE",
+    "solver_status": "OPTIMAL",
+    "objective": 3.4400000000000004,
+    "profile": [
+      0.2,
+      0.68
+    ],
+    "warnings": [
+      "artificial test data only; no industrial ranking"
+    ],
+    "assumptions": "independent bounded errors, common dimensionless basis",
+    "valid": true,
+    "violations": [],
+    "nominal_cost": 3.4400000000000004,
+    "shares": [
+      0.11999999999999994,
+      0.2,
+      0.68
+    ],
+    "quality_by_corner": [
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.0,
+            "upper_margin": 0.6000000000000001
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.5800000000000001,
+            "upper_margin": 0.019999999999999907
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      },
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.0,
+            "upper_margin": 0.6000000000000001
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.5800000000000001,
+            "upper_margin": 0.019999999999999907
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      },
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.0,
+            "upper_margin": 0.6000000000000001
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.5800000000000001,
+            "upper_margin": 0.019999999999999907
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      },
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.0,
+            "upper_margin": 0.6000000000000001
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.5800000000000001,
+            "upper_margin": 0.019999999999999907
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      }
+    ],
+    "forward": {
+      "model": "synthetic affine",
+      "prediction": 0.21999999999999997,
+      "interval": [
+        0.21999999999999997,
+        0.21999999999999997
+      ],
+      "features": [
+        "u",
+        "v"
+      ],
+      "assumption": "SYNTHETIC_DIMENSIONLESS"
+    },
+    "lattice_objective": 3.44
+  },
+  "missing_cost": {
+    "scope": "SYNTHETIC_DIMENSIONLESS",
+    "solver": "HiGHS LP",
+    "status": "BLOCKED BY DATA",
+    "solver_status": "NOT RUN",
+    "objective": null,
+    "profile": null,
+    "warnings": [
+      "artificial test data only; no industrial ranking"
+    ],
+    "assumptions": "independent bounded errors, common dimensionless basis",
+    "reason": "missing costs"
+  },
+  "domain": {
+    "scope": "SYNTHETIC_DIMENSIONLESS",
+    "solver": "HiGHS LP",
+    "status": "OUTSIDE VALIDATED MODEL DOMAIN",
+    "solver_status": "INFEASIBLE",
+    "objective": null,
+    "profile": null,
+    "warnings": [
+      "artificial test data only; no industrial ranking"
+    ],
+    "assumptions": "independent bounded errors, common dimensionless basis",
+    "reason": "domain",
+    "conflict": [
+      "rule 0 u min",
+      "domain joint"
+    ],
+    "implicit_constraints": "unit simplex",
+    "nominal_feasible": false
+  },
+  "interval": {
+    "scope": "SYNTHETIC_DIMENSIONLESS",
+    "solver": "HiGHS LP",
+    "status": "CONDITIONALLY FEASIBLE",
+    "solver_status": "OPTIMAL",
+    "objective": 2.45,
+    "profile": [
+      0.2,
+      0.35
+    ],
+    "warnings": [
+      "artificial test data only; no industrial ranking"
+    ],
+    "assumptions": "independent bounded errors, common dimensionless basis",
+    "valid": true,
+    "violations": [],
+    "nominal_cost": 2.45,
+    "shares": [
+      0.45,
+      0.2,
+      0.35
+    ],
+    "quality_by_corner": [
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.0,
+            "upper_margin": 0.6000000000000001
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.24999999999999997,
+            "upper_margin": 0.35
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      },
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.0,
+            "upper_margin": 0.6000000000000001
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.24999999999999997,
+            "upper_margin": 0.35
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      },
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.0,
+            "upper_margin": 0.6000000000000001
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.24999999999999997,
+            "upper_margin": 0.35
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      },
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.0,
+            "upper_margin": 0.6000000000000001
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.24999999999999997,
+            "upper_margin": 0.35
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      }
+    ],
+    "forward": {
+      "model": "synthetic affine",
+      "prediction": 0.55,
+      "interval": [
+        0.55,
+        0.55
+      ],
+      "features": [
+        "u",
+        "v"
+      ],
+      "assumption": "SYNTHETIC_DIMENSIONLESS"
+    }
+  },
+  "target": {
+    "scope": "SYNTHETIC_DIMENSIONLESS",
+    "solver": "HiGHS LP",
+    "status": "CONDITIONALLY FEASIBLE",
+    "solver_status": "OPTIMAL",
+    "objective": 2.54,
+    "profile": [
+      0.2,
+      0.38
+    ],
+    "warnings": [
+      "artificial test data only; no industrial ranking"
+    ],
+    "assumptions": "independent bounded errors, common dimensionless basis",
+    "valid": true,
+    "violations": [],
+    "nominal_cost": 2.54,
+    "shares": [
+      0.42,
+      0.2,
+      0.38
+    ],
+    "quality_by_corner": [
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.0,
+            "upper_margin": 0.6000000000000001
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.28,
+            "upper_margin": 0.31999999999999995
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      },
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.0,
+            "upper_margin": 0.6000000000000001
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.28,
+            "upper_margin": 0.31999999999999995
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      },
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.0,
+            "upper_margin": 0.6000000000000001
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.28,
+            "upper_margin": 0.31999999999999995
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      },
+      {
+        "status": "COMPLIANT",
+        "constraints": [
+          {
+            "property": "u",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.0,
+            "upper_margin": 0.6000000000000001
+          },
+          {
+            "property": "v",
+            "status": "PASS",
+            "hardness": "hard",
+            "lower_margin": 0.28,
+            "upper_margin": 0.31999999999999995
+          }
+        ],
+        "violations": [],
+        "unknown": []
+      }
+    ],
+    "forward": {
+      "model": "synthetic affine",
+      "prediction": 0.52,
+      "interval": [
+        0.52,
+        0.52
+      ],
+      "features": [
+        "u",
+        "v"
+      ],
+      "assumption": "SYNTHETIC_DIMENSIONLESS"
+    }
+  }
+}

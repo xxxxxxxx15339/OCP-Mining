@@ -1,0 +1,1117 @@
+{
+  "nominal": {
+    "scope": "SYNTHETIC_DIMENSIONLESS",
+    "client": "artificial",
+    "period": "2000-01",
+    "profiles": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "available": [
+      1,
+      1,
+      1
+    ],
+    "capacity": 0.9,
+    "rules": [
+      {
+        "client": "artificial",
+        "property": "u",
+        "minimum": 0.2,
+        "maximum": 0.8,
+        "unit": "1",
+        "basis": "test",
+        "hardness": "hard",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      },
+      {
+        "client": "artificial",
+        "property": "v",
+        "minimum": 0.1,
+        "maximum": 0.7,
+        "unit": "1",
+        "basis": "test",
+        "hardness": "hard",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      }
+    ],
+    "costs": [
+      {
+        "route": "A",
+        "component": "source",
+        "amount": 1,
+        "currency": "artificial",
+        "quantity_basis": "unit share",
+        "client": "artificial",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      },
+      {
+        "route": "B",
+        "component": "source",
+        "amount": 3,
+        "currency": "artificial",
+        "quantity_basis": "unit share",
+        "client": "artificial",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      },
+      {
+        "route": "C",
+        "component": "source",
+        "amount": 4,
+        "currency": "artificial",
+        "quantity_basis": "unit share",
+        "client": "artificial",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      }
+    ],
+    "target": {
+      "mode": "maximum",
+      "maximum": 0.6
+    },
+    "uncertainty": {
+      "material": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "measurement": [
+        0.0,
+        0.0
+      ],
+      "transformation": [
+        0.0,
+        0.0
+      ],
+      "model": 0.0,
+      "economic": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "robust": {
+    "scope": "SYNTHETIC_DIMENSIONLESS",
+    "client": "artificial",
+    "period": "2000-01",
+    "profiles": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "available": [
+      1,
+      1,
+      1
+    ],
+    "capacity": 0.9,
+    "rules": [
+      {
+        "client": "artificial",
+        "property": "u",
+        "minimum": 0.2,
+        "maximum": 0.8,
+        "unit": "1",
+        "basis": "test",
+        "hardness": "hard",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      },
+      {
+        "client": "artificial",
+        "property": "v",
+        "minimum": 0.1,
+        "maximum": 0.7,
+        "unit": "1",
+        "basis": "test",
+        "hardness": "hard",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      }
+    ],
+    "costs": [
+      {
+        "route": "A",
+        "component": "source",
+        "amount": 1,
+        "currency": "artificial",
+        "quantity_basis": "unit share",
+        "client": "artificial",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      },
+      {
+        "route": "B",
+        "component": "source",
+        "amount": 3,
+        "currency": "artificial",
+        "quantity_basis": "unit share",
+        "client": "artificial",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      },
+      {
+        "route": "C",
+        "component": "source",
+        "amount": 4,
+        "currency": "artificial",
+        "quantity_basis": "unit share",
+        "client": "artificial",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      }
+    ],
+    "target": {
+      "mode": "maximum",
+      "maximum": 0.6
+    },
+    "uncertainty": {
+      "material": [
+        [
+          0.01,
+          0.01
+        ],
+        [
+          0.01,
+          0.01
+        ],
+        [
+          0.01,
+          0.01
+        ]
+      ],
+      "measurement": [
+        0.005,
+        0.005
+      ],
+      "transformation": [
+        0.005,
+        0.005
+      ],
+      "model": 0.01,
+      "economic": [
+        0.05,
+        0.05,
+        0.05
+      ]
+    }
+  },
+  "impossible": {
+    "scope": "SYNTHETIC_DIMENSIONLESS",
+    "client": "artificial",
+    "period": "2000-01",
+    "profiles": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "available": [
+      1,
+      1,
+      1
+    ],
+    "capacity": 0.9,
+    "rules": [
+      {
+        "client": "artificial",
+        "property": "u",
+        "minimum": 0.2,
+        "maximum": 0.8,
+        "unit": "1",
+        "basis": "test",
+        "hardness": "hard",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      },
+      {
+        "client": "artificial",
+        "property": "v",
+        "minimum": 0.1,
+        "maximum": 0.7,
+        "unit": "1",
+        "basis": "test",
+        "hardness": "hard",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      }
+    ],
+    "costs": [
+      {
+        "route": "A",
+        "component": "source",
+        "amount": 1,
+        "currency": "artificial",
+        "quantity_basis": "unit share",
+        "client": "artificial",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      },
+      {
+        "route": "B",
+        "component": "source",
+        "amount": 3,
+        "currency": "artificial",
+        "quantity_basis": "unit share",
+        "client": "artificial",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      },
+      {
+        "route": "C",
+        "component": "source",
+        "amount": 4,
+        "currency": "artificial",
+        "quantity_basis": "unit share",
+        "client": "artificial",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      }
+    ],
+    "target": {
+      "mode": "maximum",
+      "maximum": 0.1
+    },
+    "uncertainty": {
+      "material": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "measurement": [
+        0.0,
+        0.0
+      ],
+      "transformation": [
+        0.0,
+        0.0
+      ],
+      "model": 0.0,
+      "economic": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "uncertain": {
+    "scope": "SYNTHETIC_DIMENSIONLESS",
+    "client": "artificial",
+    "period": "2000-01",
+    "profiles": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "available": [
+      1,
+      1,
+      1
+    ],
+    "capacity": 0.9,
+    "rules": [
+      {
+        "client": "artificial",
+        "property": "u",
+        "minimum": 0.2,
+        "maximum": 0.8,
+        "unit": "1",
+        "basis": "test",
+        "hardness": "hard",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      },
+      {
+        "client": "artificial",
+        "property": "v",
+        "minimum": 0.1,
+        "maximum": 0.7,
+        "unit": "1",
+        "basis": "test",
+        "hardness": "hard",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      }
+    ],
+    "costs": [
+      {
+        "route": "A",
+        "component": "source",
+        "amount": 1,
+        "currency": "artificial",
+        "quantity_basis": "unit share",
+        "client": "artificial",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      },
+      {
+        "route": "B",
+        "component": "source",
+        "amount": 3,
+        "currency": "artificial",
+        "quantity_basis": "unit share",
+        "client": "artificial",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      },
+      {
+        "route": "C",
+        "component": "source",
+        "amount": 4,
+        "currency": "artificial",
+        "quantity_basis": "unit share",
+        "client": "artificial",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      }
+    ],
+    "target": {
+      "mode": "maximum",
+      "maximum": 0.22
+    },
+    "uncertainty": {
+      "material": [
+        [
+          0.01,
+          0.01
+        ],
+        [
+          0.01,
+          0.01
+        ],
+        [
+          0.01,
+          0.01
+        ]
+      ],
+      "measurement": [
+        0.005,
+        0.005
+      ],
+      "transformation": [
+        0.005,
+        0.005
+      ],
+      "model": 0.01,
+      "economic": [
+        0.05,
+        0.05,
+        0.05
+      ]
+    }
+  },
+  "nominal_tight": {
+    "scope": "SYNTHETIC_DIMENSIONLESS",
+    "client": "artificial",
+    "period": "2000-01",
+    "profiles": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "available": [
+      1,
+      1,
+      1
+    ],
+    "capacity": 0.9,
+    "rules": [
+      {
+        "client": "artificial",
+        "property": "u",
+        "minimum": 0.2,
+        "maximum": 0.8,
+        "unit": "1",
+        "basis": "test",
+        "hardness": "hard",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      },
+      {
+        "client": "artificial",
+        "property": "v",
+        "minimum": 0.1,
+        "maximum": 0.7,
+        "unit": "1",
+        "basis": "test",
+        "hardness": "hard",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      }
+    ],
+    "costs": [
+      {
+        "route": "A",
+        "component": "source",
+        "amount": 1,
+        "currency": "artificial",
+        "quantity_basis": "unit share",
+        "client": "artificial",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      },
+      {
+        "route": "B",
+        "component": "source",
+        "amount": 3,
+        "currency": "artificial",
+        "quantity_basis": "unit share",
+        "client": "artificial",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      },
+      {
+        "route": "C",
+        "component": "source",
+        "amount": 4,
+        "currency": "artificial",
+        "quantity_basis": "unit share",
+        "client": "artificial",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      }
+    ],
+    "target": {
+      "mode": "maximum",
+      "maximum": 0.22
+    },
+    "uncertainty": {
+      "material": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "measurement": [
+        0.0,
+        0.0
+      ],
+      "transformation": [
+        0.0,
+        0.0
+      ],
+      "model": 0.0,
+      "economic": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "missing_cost": {
+    "scope": "SYNTHETIC_DIMENSIONLESS",
+    "client": "artificial",
+    "period": "2000-01",
+    "profiles": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "available": [
+      1,
+      1,
+      1
+    ],
+    "capacity": 0.9,
+    "rules": [
+      {
+        "client": "artificial",
+        "property": "u",
+        "minimum": 0.2,
+        "maximum": 0.8,
+        "unit": "1",
+        "basis": "test",
+        "hardness": "hard",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      },
+      {
+        "client": "artificial",
+        "property": "v",
+        "minimum": 0.1,
+        "maximum": 0.7,
+        "unit": "1",
+        "basis": "test",
+        "hardness": "hard",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      }
+    ],
+    "costs": [
+      {
+        "route": "A",
+        "component": "source",
+        "amount": 1,
+        "currency": "artificial",
+        "quantity_basis": "unit share",
+        "client": "artificial",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      },
+      {
+        "route": "B",
+        "component": "source",
+        "amount": 3,
+        "currency": "artificial",
+        "quantity_basis": "unit share",
+        "client": "artificial",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      }
+    ],
+    "target": {
+      "mode": "maximum",
+      "maximum": 0.6
+    },
+    "uncertainty": {
+      "material": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "measurement": [
+        0.0,
+        0.0
+      ],
+      "transformation": [
+        0.0,
+        0.0
+      ],
+      "model": 0.0,
+      "economic": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "domain": {
+    "scope": "SYNTHETIC_DIMENSIONLESS",
+    "client": "artificial",
+    "period": "2000-01",
+    "profiles": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "available": [
+      1,
+      1,
+      1
+    ],
+    "capacity": 0.9,
+    "rules": [
+      {
+        "client": "artificial",
+        "property": "u",
+        "minimum": 0.75,
+        "maximum": 0.8,
+        "unit": "1",
+        "basis": "test",
+        "hardness": "hard",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      },
+      {
+        "client": "artificial",
+        "property": "v",
+        "minimum": 0.1,
+        "maximum": 0.7,
+        "unit": "1",
+        "basis": "test",
+        "hardness": "hard",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      }
+    ],
+    "costs": [
+      {
+        "route": "A",
+        "component": "source",
+        "amount": 1,
+        "currency": "artificial",
+        "quantity_basis": "unit share",
+        "client": "artificial",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      },
+      {
+        "route": "B",
+        "component": "source",
+        "amount": 3,
+        "currency": "artificial",
+        "quantity_basis": "unit share",
+        "client": "artificial",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      },
+      {
+        "route": "C",
+        "component": "source",
+        "amount": 4,
+        "currency": "artificial",
+        "quantity_basis": "unit share",
+        "client": "artificial",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      }
+    ],
+    "target": {
+      "mode": "maximum",
+      "maximum": 0.6
+    },
+    "uncertainty": {
+      "material": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "measurement": [
+        0.0,
+        0.0
+      ],
+      "transformation": [
+        0.0,
+        0.0
+      ],
+      "model": 0.0,
+      "economic": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "interval": {
+    "scope": "SYNTHETIC_DIMENSIONLESS",
+    "client": "artificial",
+    "period": "2000-01",
+    "profiles": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "available": [
+      1,
+      1,
+      1
+    ],
+    "capacity": 0.9,
+    "rules": [
+      {
+        "client": "artificial",
+        "property": "u",
+        "minimum": 0.2,
+        "maximum": 0.8,
+        "unit": "1",
+        "basis": "test",
+        "hardness": "hard",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      },
+      {
+        "client": "artificial",
+        "property": "v",
+        "minimum": 0.1,
+        "maximum": 0.7,
+        "unit": "1",
+        "basis": "test",
+        "hardness": "hard",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      }
+    ],
+    "costs": [
+      {
+        "route": "A",
+        "component": "source",
+        "amount": 1,
+        "currency": "artificial",
+        "quantity_basis": "unit share",
+        "client": "artificial",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      },
+      {
+        "route": "B",
+        "component": "source",
+        "amount": 3,
+        "currency": "artificial",
+        "quantity_basis": "unit share",
+        "client": "artificial",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      },
+      {
+        "route": "C",
+        "component": "source",
+        "amount": 4,
+        "currency": "artificial",
+        "quantity_basis": "unit share",
+        "client": "artificial",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      }
+    ],
+    "target": {
+      "mode": "interval",
+      "minimum": 0.45,
+      "maximum": 0.55
+    },
+    "uncertainty": {
+      "material": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "measurement": [
+        0.0,
+        0.0
+      ],
+      "transformation": [
+        0.0,
+        0.0
+      ],
+      "model": 0.0,
+      "economic": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "target": {
+    "scope": "SYNTHETIC_DIMENSIONLESS",
+    "client": "artificial",
+    "period": "2000-01",
+    "profiles": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "available": [
+      1,
+      1,
+      1
+    ],
+    "capacity": 0.9,
+    "rules": [
+      {
+        "client": "artificial",
+        "property": "u",
+        "minimum": 0.2,
+        "maximum": 0.8,
+        "unit": "1",
+        "basis": "test",
+        "hardness": "hard",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      },
+      {
+        "client": "artificial",
+        "property": "v",
+        "minimum": 0.1,
+        "maximum": 0.7,
+        "unit": "1",
+        "basis": "test",
+        "hardness": "hard",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      }
+    ],
+    "costs": [
+      {
+        "route": "A",
+        "component": "source",
+        "amount": 1,
+        "currency": "artificial",
+        "quantity_basis": "unit share",
+        "client": "artificial",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      },
+      {
+        "route": "B",
+        "component": "source",
+        "amount": 3,
+        "currency": "artificial",
+        "quantity_basis": "unit share",
+        "client": "artificial",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      },
+      {
+        "route": "C",
+        "component": "source",
+        "amount": 4,
+        "currency": "artificial",
+        "quantity_basis": "unit share",
+        "client": "artificial",
+        "start": "2000-01",
+        "end": "2000-01",
+        "source": "artificial benchmark",
+        "status": "VERIFIED"
+      }
+    ],
+    "target": {
+      "mode": "target",
+      "value": 0.5,
+      "tolerance": 0.02
+    },
+    "uncertainty": {
+      "material": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "measurement": [
+        0.0,
+        0.0
+      ],
+      "transformation": [
+        0.0,
+        0.0
+      ],
+      "model": 0.0,
+      "economic": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

@@ -1,0 +1,215 @@
+source_file,source_sheet,original_column_name,cost_term
+Data_to_Complete_hackathon.xlsx,Cs ACS SIMULATOR,Element 4,False
+Data_to_Complete_hackathon.xlsx,Cs ACS SIMULATOR,Element 1,False
+Data_to_Complete_hackathon.xlsx,Cs ACS SIMULATOR,Element 15,False
+Data_to_Complete_hackathon.xlsx,Cs ACS SIMULATOR,Element 3,False
+Data_to_Complete_hackathon.xlsx,Cs ACS SIMULATOR,Sulfate libre,False
+Data_to_Complete_hackathon.xlsx,Cs ACS SIMULATOR,Densité g/l,False
+Data_to_Complete_hackathon.xlsx,Cs ACS SIMULATOR,-,False
+Data_to_Complete_hackathon.xlsx,Cs ACS SIMULATOR,Rendement,False
+Data_to_Complete_hackathon.xlsx,Cs ACS SIMULATOR,Performance_client,False
+Data_to_Complete_hackathon.xlsx,Rdmt_industriel Client,metric,False
+Data_to_Complete_hackathon.xlsx,Rdmt_industriel Client,scope,False
+Data_to_Complete_hackathon.xlsx,Rdmt_industriel Client,period header,False
+Data_to_Complete_hackathon.xlsx,Rdmt_industriel Client,Rendement industriel,False
+Data_to_Complete_hackathon.xlsx,Hist Cs_,Entité,False
+Data_to_Complete_hackathon.xlsx,Hist Cs_,KPI,False
+Data_to_Complete_hackathon.xlsx,Hist Cs_,period header,False
+Data_to_Complete_hackathon.xlsx,Hist Cs_,ACP produced,False
+Data_to_Complete_hackathon.xlsx,Hist Cs_,ACS consummed,False
+Data_to_Complete_hackathon.xlsx,Hist Cs_,Cs ACS,False
+dataset_01.xlsx,Sheet_01,train_id,False
+dataset_01.xlsx,Sheet_01,record_day,False
+dataset_01.xlsx,Sheet_01,unload_day,False
+dataset_01.xlsx,Sheet_01,dispatch_id,False
+dataset_01.xlsx,Sheet_01,feature_9160cc088e5c,False
+dataset_01.xlsx,Sheet_01,feature_06ba777180c7,False
+dataset_01.xlsx,Sheet_01,feature_d49b0a809ac1,False
+dataset_01.xlsx,Sheet_01,feature_627d63ff5f8b,False
+dataset_01.xlsx,Sheet_01,feature_43da2bf11a8c,False
+dataset_01.xlsx,Sheet_01,feature_e2808ebdc0c2,False
+dataset_01.xlsx,Sheet_01,feature_8041293f5b4a,False
+dataset_01.xlsx,Sheet_01,feature_d302787d43e0,False
+dataset_01.xlsx,Sheet_01,feature_f0ebc9ec7e29,False
+dataset_01.xlsx,Sheet_01,feature_08f6c3b04a06,False
+dataset_01.xlsx,Sheet_01,feature_a2ac6aa6c058,False
+dataset_01.xlsx,Sheet_01,feature_c498f0e8864e,False
+dataset_01.xlsx,Sheet_01,feature_66ca1aec3e38,False
+dataset_01.xlsx,Sheet_01,feature_45955bc8e4b8,False
+dataset_01.xlsx,Sheet_02,train_id,False
+dataset_01.xlsx,Sheet_02,record_day,False
+dataset_01.xlsx,Sheet_02,feature_9160cc088e5c,False
+dataset_01.xlsx,Sheet_02,feature_06ba777180c7,False
+dataset_01.xlsx,Sheet_02,feature_627d63ff5f8b,False
+dataset_01.xlsx,Sheet_02,feature_43da2bf11a8c,False
+dataset_01.xlsx,Sheet_02,feature_e2808ebdc0c2,False
+dataset_01.xlsx,Sheet_02,feature_8041293f5b4a,False
+dataset_01.xlsx,Sheet_02,feature_d302787d43e0,False
+dataset_01.xlsx,Sheet_02,feature_f0ebc9ec7e29,False
+dataset_01.xlsx,Sheet_02,feature_08f6c3b04a06,False
+dataset_01.xlsx,Sheet_02,feature_a2ac6aa6c058,False
+dataset_01.xlsx,Sheet_02,feature_66ca1aec3e38,False
+dataset_01.xlsx,Sheet_02,feature_45955bc8e4b8,False
+dataset_01.xlsx,Sheet_02,feature_d49b0a809ac1,False
+dataset_01.xlsx,Sheet_02,feature_c498f0e8864e,False
+dataset_01.xlsx,Sheet_03,train_id,False
+dataset_01.xlsx,Sheet_03,record_day,False
+dataset_01.xlsx,Sheet_03,feature_9160cc088e5c,False
+dataset_01.xlsx,Sheet_03,feature_06ba777180c7,False
+dataset_01.xlsx,Sheet_03,feature_d49b0a809ac1,False
+dataset_01.xlsx,Sheet_03,feature_627d63ff5f8b,False
+dataset_01.xlsx,Sheet_03,feature_8041293f5b4a,False
+dataset_01.xlsx,Sheet_03,feature_45955bc8e4b8,False
+dataset_01.xlsx,Sheet_03,feature_d302787d43e0,False
+dataset_01.xlsx,Sheet_03,feature_08f6c3b04a06,False
+dataset_01.xlsx,Sheet_03,feature_f0ebc9ec7e29,False
+dataset_01.xlsx,Sheet_03,feature_531216c7e6fa,False
+dataset_01.xlsx,Sheet_03,feature_c66e2c7d63b0,False
+dataset_01.xlsx,Sheet_03,feature_6d9abdabfe0c,False
+dataset_01.xlsx,Sheet_03,feature_43da2bf11a8c,False
+dataset_01.xlsx,Sheet_03,feature_e2808ebdc0c2,False
+dataset_01.xlsx,Sheet_03,feature_66ca1aec3e38,False
+dataset_01.xlsx,Sheet_03,feature_ae9bedd73e5b,False
+dataset_01.xlsx,Sheet_03,feature_a2ac6aa6c058,False
+dataset_01.xlsx,Sheet_03,feature_c498f0e8864e,False
+dataset_01.xlsx,Sheet_03,feature_f1e4b30753b0,False
+dataset_01.xlsx,Sheet_03,feature_b84a0282168f,False
+dataset_01.xlsx,CS Spec,feature_f2ytnoe00a,False
+dataset_01.xlsx,CS Spec,period header,False
+dataset_02.xlsx,Sheet_01,record_day,False
+dataset_02.xlsx,Sheet_01,feature_9160cc088e5c,False
+dataset_02.xlsx,Sheet_01,feature_06ba777180c7,False
+dataset_02.xlsx,Sheet_01,feature_d49b0a809ac1,False
+dataset_02.xlsx,Sheet_01,feature_43da2bf11a8c,False
+dataset_02.xlsx,Sheet_01,feature_8041293f5b4a,False
+dataset_02.xlsx,Sheet_01,feature_d302787d43e0,False
+dataset_02.xlsx,Sheet_01,feature_f0ebc9ec7e29,False
+dataset_02.xlsx,Sheet_01,feature_08f6c3b04a06,False
+dataset_02.xlsx,Sheet_01,feature_a2ac6aa6c058,False
+dataset_02.xlsx,Sheet_01,feature_c498f0e8864e,False
+dataset_02.xlsx,Sheet_01,feature_66ca1aec3e38,False
+dataset_02.xlsx,Sheet_01,feature_45955bc8e4b8,False
+dataset_02.xlsx,Sheet_02,record_day,False
+dataset_02.xlsx,Sheet_02,feature_f0ebc9ec7e29,False
+dataset_02.xlsx,Sheet_02,feature_35d4f4ee0339,False
+dataset_02.xlsx,Sheet_02,feature_06ba777180c7,False
+dataset_02.xlsx,Sheet_02,feature_a2ac6aa6c058,False
+dataset_02.xlsx,Sheet_02,feature_43da2bf11a8c,False
+dataset_02.xlsx,Sheet_02,feature_c71a392f5e72,False
+dataset_02.xlsx,Sheet_02,feature_3a55e0b57e97,False
+dataset_02.xlsx,Sheet_02,feature_66ca1aec3e38,False
+dataset_02.xlsx,Sheet_02,feature_08f6c3b04a06,False
+dataset_02.xlsx,Sheet_02,feature_531216c7e6fa,False
+dataset_02.xlsx,Sheet_02,feature_d302787d43e0,False
+dataset_02.xlsx,Sheet_02,feature_c66e2c7d63b0,False
+dataset_02.xlsx,Sheet_02,feature_c8927c5e5d59,False
+dataset_02.xlsx,Sheet_02,feature_9160cc088e5c,False
+dataset_02.xlsx,Sheet_02,feature_c0757aea1d30,False
+dataset_02.xlsx,Sheet_02,feature_45955bc8e4b8,False
+dataset_02.xlsx,Sheet_02,feature_8041293f5b4a,False
+dataset_02.xlsx,Sheet_02,feature_9f45928fdf18,False
+dataset_02.xlsx,Sheet_02,feature_1bf084adcf09,False
+dataset_02.xlsx,Sheet_02,feature_e063cdc44db5,False
+dataset_02.xlsx,Sheet_02,feature_b7ce04025bd9,False
+dataset_02.xlsx,Sheet_02,feature_6ca60c9a91cb,False
+dataset_02.xlsx,Sheet_02,feature_67187b482514,False
+dataset_02.xlsx,Sheet_02,feature_943822fc6ab2,False
+dataset_02.xlsx,Sheet_02,feature_bc7eb9cff1c2,False
+dataset_02.xlsx,Sheet_02,feature_223a0c5236b3,False
+dataset_02.xlsx,Sheet_02,feature_93ede481f06a,False
+dataset_02.xlsx,Sheet_02,feature_9c7d9ba2392c,False
+dataset_02.xlsx,Sheet_03,metric,False
+dataset_02.xlsx,Sheet_03,scope,False
+dataset_02.xlsx,Sheet_03,period header,False
+dataset_02.xlsx,Sheet_03,feature_5aa617f95f9f,False
+dataset_02.xlsx,Sheet_04,group_id,False
+dataset_02.xlsx,Sheet_04,metric_id,False
+dataset_02.xlsx,Sheet_04,period header,False
+dataset_02.xlsx,Sheet_04,feature_120e9f515a84,False
+dataset_02.xlsx,Sheet_04,feature_279f3f1232f1,False
+dataset_02.xlsx,Sheet_04,feature_fdb4394cb605,False
+dataset_02.xlsx,Sheet_04,feature_fdab2eecd41d,False
+dataset_02.xlsx,Sheet_04,feature_515b581ef59c,False
+dataset_02.xlsx,Sheet_04,feature_831922b9a28a,False
+dataset_02.xlsx,Sheet_04,feature_d8885d3ce77c,False
+dataset_02.xlsx,Sheet_04,feature_9309c8b16b35,False
+dataset_02.xlsx,Sheet_04,feature_4185cc3f1254,False
+dataset_02.xlsx,Sheet_04,feature_8a9a723958e1,False
+dataset_02.xlsx,Sheet_04,feature_91a6d88f078c,False
+dataset_02.xlsx,Sheet_04,feature_9ec3cc3607f6,False
+dataset_02.xlsx,Sheet_04,feature_0ea158281617,False
+dataset_02.xlsx,Sheet_04,feature_ec6380bf23d6,False
+dataset_02.xlsx,Sheet_04,feature_49559c756245,False
+dataset_02.xlsx,Sheet_04,feature_2d184d91a166,False
+dataset_02.xlsx,Sheet_04,feature_d0d99636c0f9,False
+dataset_02.xlsx,Sheet_04,feature_b3573976451a,False
+dataset_02.xlsx,Sheet_04,feature_049335f11c2e,False
+dataset_02.xlsx,Sheet_04,feature_2fb283d68f6a,False
+dataset_02.xlsx,Sheet_04,feature_57e66709e96c,False
+dataset_02.xlsx,Sheet_04,feature_11747172ebe7,False
+dataset_02.xlsx,Sheet_04,feature_9dfceb436d9b,False
+dataset_02.xlsx,Sheet_05,feature_11747172ebe7,False
+dataset_02.xlsx,Sheet_05,period header,False
+mapping or grade,measurement labels,Al2O3 %,False
+mapping or grade,measurement labels,As ppm,False
+mapping or grade,measurement labels,CaO %,False
+mapping or grade,measurement labels,Cd ppm,False
+mapping or grade,measurement labels,CO2%,False
+mapping or grade,measurement labels,Cr ppm,False
+mapping or grade,measurement labels,Densité g/l,False
+mapping or grade,measurement labels,F-%,False
+mapping or grade,measurement labels,Fe2O3%,False
+mapping or grade,measurement labels,K2O%,False
+mapping or grade,measurement labels,MgO%,False
+mapping or grade,measurement labels,Na2O%,False
+mapping or grade,measurement labels,Ni PPM,False
+mapping or grade,measurement labels,P2O5%,False
+mapping or grade,measurement labels,Pb ppm,False
+mapping or grade,measurement labels,SiO2 R%,False
+mapping or grade,measurement labels,SiO2 T%,False
+mapping or grade,measurement labels,SO4%,False
+mapping or grade,measurement labels,sup_10µm,False
+mapping or grade,measurement labels,sup_125µm,False
+mapping or grade,measurement labels,sup_160µm,False
+mapping or grade,measurement labels,sup_250µm,False
+mapping or grade,measurement labels,sup_315µm,False
+mapping or grade,measurement labels,sup_40µm,False
+mapping or grade,measurement labels,sup_400µm,False
+mapping or grade,measurement labels,sup_500µm,False
+mapping or grade,measurement labels,sup_80µm,False
+mapping or grade,measurement labels,TS%,False
+mapping or grade,measurement labels,%P2O5*,False
+mapping or grade,measurement labels,% CaO*,False
+mapping or grade,measurement labels,CaO/P2O5,False
+mapping or grade,measurement labels,% H2O *,False
+mapping or grade,measurement labels,% CO2,False
+mapping or grade,measurement labels,% MO,False
+mapping or grade,measurement labels,% SiO2,False
+mapping or grade,measurement labels,% MgO*,False
+mapping or grade,measurement labels,%Al2O3,False
+mapping or grade,measurement labels,%Fe2O3,False
+mapping or grade,measurement labels,ppm Cd*,False
+mapping or grade,measurement labels,mg Cd/Kg P2O5,False
+mapping or grade,measurement labels,% F-,False
+mapping or grade,measurement labels,% SiO2 REACTIVE,False
+mapping or grade,measurement labels,%P2O5,False
+mapping or grade,measurement labels,%CaO,False
+mapping or grade,measurement labels,%H2O,False
+mapping or grade,measurement labels,%CO2,False
+mapping or grade,measurement labels,%MO,False
+mapping or grade,measurement labels,%SiO2,False
+mapping or grade,measurement labels,%MgO,False
+mapping or grade,measurement labels,ppm Cd,False
+mapping or grade,measurement labels,%F-,False
+mapping or grade,measurement labels,%SiO2 réactive,False
+mapping or grade,measurement labels,mg Cd/kg P2O5,False
+mapping or grade,measurement labels,%SiO2 totale,False
+mapping or grade,measurement labels,%K2O,False
+mapping or grade,measurement labels,%Na2O,False
+mapping or grade,measurement labels,%SO3,False
+mapping or grade,measurement labels,Cl- (ppm),False
+mapping or grade,measurement labels,Cd (ppm),False
+mapping or grade,measurement labels,Ba (ppm),False
+mapping or grade,measurement labels,Sr (ppm),False
+mapping or grade,measurement labels,P2O5,False
+mapping or grade,measurement labels,MgO,False
