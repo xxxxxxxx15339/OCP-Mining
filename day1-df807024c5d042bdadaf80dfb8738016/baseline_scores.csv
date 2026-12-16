@@ -1,0 +1,211 @@
+information,model,dimension,group,population,eligible,coverage,reference,r2_status,skill_status,status,n,clients,months,mae,rmse,bias,r2,reference_mae,mae_gain,skill
+L1,M0_mean,pooled,all,189,189,1.0,M0_mean,defined,defined,scored,189,8,24,0.03608228830261639,0.04572303298257562,-0.03164274227939916,-3.067823596277778,0.03608228830261639,0.0,0.0
+L1,M0_mean,equal_month,all,189,189,1.0,M0_mean,defined,defined,scored,189,8,24,0.036092651808196485,0.04565139899290014,-0.03159904216531651,-3.080557023662114,0.036092651808196485,0.0,0.0
+L1,M0_mean,client,Client01_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.017069808805121822,0.02601158811761859,-0.0035909914573348245,-0.08044667795864946,0.017069808805121822,0.0,0.0
+L1,M0_mean,client,Client02_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.053558857608274536,0.056557374787649425,-0.053558857608274536,-16.6877007261335,0.053558857608274536,0.0,0.0
+L1,M0_mean,client,Client03_Axe01,22,22,1.0,M0_mean,defined,defined,scored,22,1,22,0.03378907471600783,0.038538096257455204,-0.03281735116587296,-3.872916796151955,0.03378907471600783,0.0,0.0
+L1,M0_mean,client,Client04_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.04700558832891807,0.0504171142052436,-0.04700558832891807,-6.210109710394772,0.04700558832891807,0.0,0.0
+L1,M0_mean,client,Client05_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.06574113614877684,0.07184834804535743,-0.06574113614877684,-9.223823501509406,0.06574113614877684,0.0,0.0
+L1,M0_mean,client,Client06_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.03922384421500763,0.04277002737504143,-0.03783464006654182,-6.101468908688892,0.03922384421500763,0.0,0.0
+L1,M0_mean,client,Client07_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.017219370748243683,0.03253204371318006,-0.004251254726158726,-0.06784516702817478,0.017219370748243683,0.0,0.0
+L1,M0_mean,client,Client08_Axe01,23,23,1.0,M0_mean,defined,defined,scored,23,1,23,0.013936795866874043,0.02574124845979452,-0.007431188047526965,-0.18683774880073356,0.013936795866874043,0.0,0.0
+L1,M0_mean,block,2022H1,48,48,1.0,M0_mean,defined,defined,scored,48,8,6,0.05258402144923479,0.06266622069147772,-0.05213855600548792,-3.725276948725279,0.05258402144923479,0.0,0.0
+L1,M0_mean,block,2022H2,47,47,1.0,M0_mean,defined,defined,scored,47,8,6,0.03293790955262534,0.041010102656708805,-0.031421742782508415,-6.699890781240669,0.03293790955262534,0.0,0.0
+L1,M0_mean,block,2023H1,46,46,1.0,M0_mean,defined,defined,scored,46,8,6,0.033791898066325037,0.04029137394637368,-0.028210154437454026,-5.910965721808661,0.033791898066325037,0.0,0.0
+L1,M0_mean,block,2023H2,48,48,1.0,M0_mean,defined,defined,scored,48,8,6,0.02485438332514343,0.03319821894390732,-0.014652887242546672,-1.506392754083664,0.02485438332514343,0.0,0.0
+L1,M0_median,pooled,all,189,189,1.0,M0_mean,defined,defined,scored,189,8,24,0.03814247332205328,0.0514505483755156,-0.031994279832431693,-4.150768902164303,0.03608228830261639,-0.0020601850194368956,-0.05709685045910762
+L1,M0_median,equal_month,all,189,189,1.0,M0_mean,defined,defined,scored,189,8,24,0.03822128151537767,0.05143515751683533,-0.03208397103984056,-4.180019772122519,0.036092651808196485,-0.0021286297071811816,-0.05897681662442378
+L1,M0_median,client,Client01_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.01805296319804023,0.026487909234731422,-0.0057363732286342395,-0.12037900163336346,0.017069808805121822,-0.0009831543929184061,-0.057596098711041765
+L1,M0_median,client,Client02_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.06439428947859273,0.07028676427576411,-0.06305138608774069,-26.31743995717172,0.053558857608274536,-0.010835431870318192,-0.20230886830275074
+L1,M0_median,client,Client03_Axe01,22,22,1.0,M0_mean,defined,defined,scored,22,1,22,0.017121166709165123,0.022024975473873463,-0.008291025660352457,-0.5916198565313111,0.03378907471600783,0.01666790800684271,0.4932928216275233
+L1,M0_median,client,Client04_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.04939665509930961,0.05454861808148318,-0.04880474530491578,-7.440213085544739,0.04700558832891807,-0.0023910667703915395,-0.05086771286980252
+L1,M0_median,client,Client05_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.07185227249827825,0.08198985973662128,-0.07103012892819104,-12.313739524756704,0.06574113614877684,-0.006111136349501403,-0.0929575712788333
+L1,M0_median,client,Client06_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.048052688922228394,0.056258221726081206,-0.03536362390789386,-11.286866349802317,0.03922384421500763,-0.008828844707220763,-0.22508871539528275
+L1,M0_median,client,Client07_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.017470654986780947,0.03365965018137151,-0.01032746127802738,-0.14315412624282042,0.017219370748243683,-0.0002512842385372638,-0.014593113895459586
+L1,M0_median,client,Client08_Axe01,23,23,1.0,M0_mean,defined,defined,scored,23,1,23,0.016130139559518027,0.028235315762734126,-0.010477698876181083,-0.42796458275845195,0.013936795866874043,-0.002193343692643984,-0.15737790189330947
+L1,M0_median,block,2022H1,48,48,1.0,M0_mean,defined,defined,scored,48,8,6,0.061599715349876454,0.07347607562335566,-0.06138479822459474,-5.496091970046239,0.05258402144923479,-0.009015693900641664,-0.17145310784846535
+L1,M0_median,block,2022H2,47,47,1.0,M0_mean,defined,defined,scored,47,8,6,0.04215773187703023,0.05403763478213961,-0.040624828682452686,-12.368895103585604,0.03293790955262534,-0.009219822324404887,-0.2799152238145002
+L1,M0_median,block,2023H1,46,46,1.0,M0_mean,defined,defined,scored,46,8,6,0.02861454359907845,0.03919704465000391,-0.023797085671773396,-5.540654845934134,0.033791898066325037,0.005177354467246587,0.15321289313446484
+L1,M0_median,block,2023H2,48,48,1.0,M0_mean,defined,defined,scored,48,8,6,0.019884556610332744,0.026321702624636588,-0.002008660095253967,-0.5756055912497935,0.02485438332514343,0.0049698267148106864,0.19995775593366116
+L1,M1,pooled,all,189,189,1.0,M0_mean,defined,defined,scored,189,8,24,0.015379904385370926,0.024975314923266097,0.00011603088175814921,-0.21370738721220928,0.03608228830261639,0.02070238391724546,0.573754739267584
+L1,M1,equal_month,all,189,189,1.0,M0_mean,defined,defined,scored,189,8,24,0.015355956979646469,0.024879853861725396,6.40837140790369e-05,-0.2120119986667801,0.036092651808196485,0.020736694828550017,0.5745406277917435
+L1,M1,client,Client01_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.015955969877879877,0.02296871532046647,0.0008378996363573865,0.15755217855481274,0.017069808805121822,0.0011138389272419454,0.06525198612111793
+L1,M1,client,Client02_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.010863340242709666,0.014667175264286368,-0.0013258595893131202,-0.18955864955260915,0.053558857608274536,0.04269551736556487,0.7971700531373667
+L1,M1,client,Client03_Axe01,22,22,1.0,M0_mean,defined,defined,scored,22,1,22,0.013384718285183556,0.01745975933708175,0.0005513132869266721,-0.00019571123407602364,0.03378907471600783,0.020404356430824278,0.6038743766238013
+L1,M1,client,Client04_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.019943415580692275,0.027474182361928223,-0.00012595548016499278,-1.1410926409116446,0.04700558832891807,0.027062172748225793,0.5757224557824971
+L1,M1,client,Client05_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.018833203157149408,0.027674466432220313,-0.0003788645412035237,-0.5168347927372441,0.06574113614877684,0.04690793299162743,0.7135248299553489
+L1,M1,client,Client06_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.007978986252438999,0.014776895078501388,-2.4394000595784338e-05,0.152313019618045,0.03922384421500763,0.03124485796256863,0.7965781678944636
+L1,M1,client,Client07_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.018443615940410423,0.03580482602557692,0.0007068299486172047,-0.2935068344818965,0.017219370748243683,-0.0012242451921667397,-0.07109697619418576
+L1,M1,client,Client08_Axe01,23,23,1.0,M0_mean,defined,defined,scored,23,1,23,0.01756058179697093,0.030112546382521966,0.0007499652596161448,-0.6241536108543801,0.013936795866874043,-0.003623785930096886,-0.26001571413628555
+L1,M1,block,2022H1,48,48,1.0,M0_mean,defined,defined,scored,48,8,6,0.025694365490957754,0.039007841498651635,-0.003300133475930204,-0.8308977817378744,0.05258402144923479,0.026889655958277036,0.5113655292461154
+L1,M1,block,2022H2,47,47,1.0,M0_mean,defined,defined,scored,47,8,6,0.008806859784090062,0.01395918828947858,0.0007779739147118031,0.10788019094593637,0.03293790955262534,0.02413104976853528,0.7326223824247491
+L1,M1,block,2023H1,46,46,1.0,M0_mean,defined,defined,scored,46,8,6,0.01026182335301032,0.015572792894477563,-0.0011045715606569518,-0.03239905950545152,0.033791898066325037,0.023530074713314718,0.6963229667398697
+L1,M1,block,2023H2,48,48,1.0,M0_mean,defined,defined,scored,48,8,6,0.016406377107883858,0.022611097563671457,0.004053786693660522,-0.1626870747493896,0.02485438332514343,0.008448006217259572,0.3399000533122589
+L2,M0_mean,pooled,all,189,189,1.0,M0_mean,defined,defined,scored,189,8,24,0.03685894247937439,0.046621346305565074,-0.032372755088022245,-3.2292335660881815,0.03685894247937439,0.0,0.0
+L2,M0_mean,equal_month,all,189,189,1.0,M0_mean,defined,defined,scored,189,8,24,0.03686734916658283,0.04654717555826368,-0.0323262674529094,-3.2422663888784413,0.03686734916658283,0.0,0.0
+L2,M0_mean,client,Client01_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.01739266879905647,0.02639963660040496,-0.003738105056191765,-0.11292397664233533,0.01739266879905647,0.0,0.0
+L2,M0_mean,client,Client02_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.054743597474807414,0.057795810587966706,-0.054743597474807414,-17.47079610406833,0.054743597474807414,0.0,0.0
+L2,M0_mean,client,Client03_Axe01,22,22,1.0,M0_mean,defined,defined,scored,22,1,22,0.03451229371529629,0.03931467974622688,-0.03354373468658203,-4.071284395338,0.03451229371529629,0.0,0.0
+L2,M0_mean,client,Client04_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.048034937135328894,0.05136092952505551,-0.048034937135328894,-6.48258493993933,0.048034937135328894,0.0,0.0
+L2,M0_mean,client,Client05_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.067231610933824,0.07340264256303085,-0.067231610933824,-9.670951831115863,0.067231610933824,0.0,0.0
+L2,M0_mean,client,Client06_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.04009499467156121,0.043699305197079624,-0.038711623523628426,-6.413413035174489,0.04009499467156121,0.0,0.0
+L2,M0_mean,client,Client07_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.017536820888883864,0.032848650745185,-0.004421134263262627,-0.08873118646469602,0.017536820888883864,0.0,0.0
+L2,M0_mean,client,Client08_Axe01,23,23,1.0,M0_mean,defined,defined,scored,23,1,23,0.014184284747050347,0.026003598169540225,-0.007623667271407175,-0.21115305988382338,0.014184284747050347,0.0,0.0
+L2,M0_mean,block,2022H1,48,48,1.0,M0_mean,defined,defined,scored,48,8,6,0.05386516040191219,0.06394618761414846,-0.053445679085075824,-3.920277247240291,0.05386516040191219,0.0,0.0
+L2,M0_mean,block,2022H2,47,47,1.0,M0_mean,defined,defined,scored,47,8,6,0.03366874159520614,0.04191577259093559,-0.032170240553986394,-7.043735902607207,0.03366874159520614,0.0,0.0
+L2,M0_mean,block,2023H1,46,46,1.0,M0_mean,defined,defined,scored,46,8,6,0.0344069853273156,0.04100485747524072,-0.02871945503924383,-6.157892932152125,0.0344069853273156,0.0,0.0
+L2,M0_mean,block,2023H2,48,48,1.0,M0_mean,defined,defined,scored,48,8,6,0.025326255193307685,0.033727861326738696,-0.014999205785624766,-1.587004379372766,0.025326255193307685,0.0,0.0
+L2,M0_median,pooled,all,189,189,1.0,M0_mean,defined,defined,scored,189,8,24,0.039776805946265766,0.053159293331792,-0.033619576983411815,-4.498578722170955,0.03685894247937439,-0.0029178634668913725,-0.07916297296169472
+L2,M0_median,equal_month,all,189,189,1.0,M0_mean,defined,defined,scored,189,8,24,0.03987696677895905,0.05317079418307057,-0.0337282561555155,-4.53550902882174,0.03686734916658283,-0.0030096176123762183,-0.08163368618604627
+L2,M0_median,client,Client01_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.018255295930799924,0.026579397722754815,-0.005881695254786397,-0.128131882322146,0.01739266879905647,-0.0008626271317434542,-0.049597168882457465
+L2,M0_median,client,Client02_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.06674067857192074,0.07241041270983271,-0.0653977751810687,-27.99311923572557,0.054743597474807414,-0.011997081097113331,-0.21915039658535962
+L2,M0_median,client,Client03_Axe01,22,22,1.0,M0_mean,defined,defined,scored,22,1,22,0.017848701864735306,0.022801335240110132,-0.008926008178363108,-0.7058036584513596,0.03451229371529629,0.01666359185056098,0.4828306106810706
+L2,M0_median,client,Client04_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.05141677148386429,0.05628125852758145,-0.05117896739501367,-7.984905344872532,0.048034937135328894,-0.0033818343485353952,-0.07040363848104447
+L2,M0_median,client,Client05_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.07481051310916975,0.08415625073175041,-0.07398836953908254,-13.02660369956929,0.067231610933824,-0.00757890217534575,-0.11272825490981697
+L2,M0_median,client,Client06_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.0520617522718102,0.060319128500616194,-0.03910764145728526,-13.124700565949475,0.04009499467156121,-0.011966757600248991,-0.2984601369391586
+L2,M0_median,client,Client07_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.01773268640324956,0.0340272883931751,-0.010517152726862322,-0.16826206778443886,0.017536820888883864,-0.0001958655143656958,-0.011168815351809247
+L2,M0_median,client,Client08_Axe01,23,23,1.0,M0_mean,defined,defined,scored,23,1,23,0.01655304940523936,0.02855893034019292,-0.010956931854020493,-0.46088494107677835,0.014184284747050347,-0.0023687646581890126,-0.16699923192684096
+L2,M0_median,block,2022H1,48,48,1.0,M0_mean,defined,defined,scored,48,8,6,0.06257901510164672,0.07435381294701346,-0.06239546961327985,-5.6522222274061145,0.05386516040191219,-0.008713854699734527,-0.16177162816775326
+L2,M0_median,block,2022H2,47,47,1.0,M0_mean,defined,defined,scored,47,8,6,0.04371747338342699,0.05569562619588287,-0.04224626332917053,-13.20185370024297,0.03366874159520614,-0.010048731788220848,-0.29845878735341924
+L2,M0_median,block,2023H1,46,46,1.0,M0_mean,defined,defined,scored,46,8,6,0.03189625386898492,0.0436312147060557,-0.027153563685353883,-7.104182129365533,0.0344069853273156,0.002510731458330681,0.07297156186297493
+L2,M0_median,block,2023H2,48,48,1.0,M0_mean,defined,defined,scored,48,8,6,0.02066822233272525,0.02714392143082025,-0.0025933167172938845,-0.6755783330492349,0.025326255193307685,0.004658032860582435,0.18392110578642884
+L2,M1,pooled,all,189,189,1.0,M0_mean,defined,defined,scored,189,8,24,0.01811980470959751,0.027831646764885636,0.0015739013377132416,-0.5071964293898439,0.03685894247937439,0.018739137769776884,0.5084013948653836
+L2,M1,equal_month,all,189,189,1.0,M0_mean,defined,defined,scored,189,8,24,0.018043744375366627,0.027709723317986695,0.0016302649968834807,-0.5034038145635717,0.03686734916658283,0.018823604791216204,0.5105765729497641
+L2,M1,client,Client01_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.019595199884521335,0.029118076345720657,0.003932147229380734,-0.35392610598311935,0.01739266879905647,-0.002202531085464865,-0.12663560209830194
+L2,M1,client,Client02_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.011618780472939553,0.017458955021392445,-0.0003426206910133178,-0.6855024505580947,0.054743597474807414,0.04312481700186786,0.7877600119669441
+L2,M1,client,Client03_Axe01,22,22,1.0,M0_mean,defined,defined,scored,22,1,22,0.020051491410643472,0.02483336647020802,0.0008591973281458069,-1.0233903609131287,0.03451229371529629,0.014460802304652815,0.41900438214697977
+L2,M1,client,Client04_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.015025853192537594,0.019512234729205997,-0.0009391889725662664,-0.07994075080489838,0.048034937135328894,0.0330090839427913,0.6871890734403329
+L2,M1,client,Client05_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.02286321799056379,0.032092939545241735,0.0003523742357484094,-1.0398525001639252,0.067231610933824,0.04436839294326021,0.6599335093566622
+L2,M1,client,Client06_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.013472808238151982,0.022914185829930912,0.004281518548457837,-1.0383464210913864,0.04009499467156121,0.02662218643340923,0.6639778020045968
+L2,M1,client,Client07_Axe01,24,24,1.0,M0_mean,defined,defined,scored,24,1,24,0.02203987900285853,0.0379607357076919,0.00029555512892824137,-0.4539679506872456,0.017536820888883864,-0.004503058113974667,-0.25677733395960267
+L2,M1,client,Client08_Axe01,23,23,1.0,M0_mean,defined,defined,scored,23,1,23,0.020553589057479397,0.032387368754468855,0.00420218087452781,-0.878812626746929,0.014184284747050347,-0.00636930431042905,-0.4490395126728939
+L2,M1,block,2022H1,48,48,1.0,M0_mean,defined,defined,scored,48,8,6,0.026737976520097673,0.040300376800952414,-0.006204079242793546,-0.9542425879174432,0.05386516040191219,0.02712718388181452,0.5036127931190848
+L2,M1,block,2022H2,47,47,1.0,M0_mean,defined,defined,scored,47,8,6,0.013667383474174009,0.02386538989083499,0.004200894572037099,-1.6075936806411284,0.03366874159520614,0.020001358121032133,0.5940631331430573
+L2,M1,block,2023H1,46,46,1.0,M0_mean,defined,defined,scored,46,8,6,0.013774417668935756,0.019678651910371762,0.00047336012023613743,-0.6485619503205644,0.0344069853273156,0.02063256765837984,0.5996621750525674
+L2,M1,block,2023H2,48,48,1.0,M0_mean,defined,defined,scored,48,8,6,0.0180256246060837,0.022294939383767084,0.00783430304302681,-0.13039999928276536,0.025326255193307685,0.007300630587223984,0.28826332718755565
+hindsight,M2d,pooled,all,189,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M2d,equal_month,all,189,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M2d,client,Client01_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M2d,client,Client02_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M2d,client,Client03_Axe01,22,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M2d,client,Client04_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M2d,client,Client05_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M2d,client,Client06_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M2d,client,Client07_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M2d,client,Client08_Axe01,23,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M2d,block,2022H1,48,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M2d,block,2022H2,47,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M2d,block,2023H1,46,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M2d,block,2023H2,48,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M3_B,pooled,all,189,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M3_B,equal_month,all,189,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M3_B,client,Client01_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M3_B,client,Client02_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M3_B,client,Client03_Axe01,22,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M3_B,client,Client04_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M3_B,client,Client05_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M3_B,client,Client06_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M3_B,client,Client07_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M3_B,client,Client08_Axe01,23,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M3_B,block,2022H1,48,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M3_B,block,2022H2,47,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M3_B,block,2023H1,46,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M3_B,block,2023H2,48,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M3_C,pooled,all,189,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M3_C,equal_month,all,189,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M3_C,client,Client01_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M3_C,client,Client02_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M3_C,client,Client03_Axe01,22,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M3_C,client,Client04_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M3_C,client,Client05_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M3_C,client,Client06_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M3_C,client,Client07_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M3_C,client,Client08_Axe01,23,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M3_C,block,2022H1,48,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M3_C,block,2022H2,47,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M3_C,block,2023H1,46,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+hindsight,M3_C,block,2023H2,48,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M0_mean,pooled,all,189,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M0_mean,equal_month,all,189,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M0_mean,client,Client01_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M0_mean,client,Client02_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M0_mean,client,Client03_Axe01,22,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M0_mean,client,Client04_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M0_mean,client,Client05_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M0_mean,client,Client06_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M0_mean,client,Client07_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M0_mean,client,Client08_Axe01,23,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M0_mean,block,2022H1,48,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M0_mean,block,2022H2,47,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M0_mean,block,2023H1,46,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M0_mean,block,2023H2,48,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M0_median,pooled,all,189,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M0_median,equal_month,all,189,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M0_median,client,Client01_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M0_median,client,Client02_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M0_median,client,Client03_Axe01,22,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M0_median,client,Client04_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M0_median,client,Client05_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M0_median,client,Client06_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M0_median,client,Client07_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M0_median,client,Client08_Axe01,23,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M0_median,block,2022H1,48,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M0_median,block,2022H2,47,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M0_median,block,2023H1,46,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M0_median,block,2023H2,48,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M1,pooled,all,189,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M1,equal_month,all,189,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M1,client,Client01_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M1,client,Client02_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M1,client,Client03_Axe01,22,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M1,client,Client04_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M1,client,Client05_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M1,client,Client06_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M1,client,Client07_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M1,client,Client08_Axe01,23,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M1,block,2022H1,48,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M1,block,2022H2,47,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M1,block,2023H1,46,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M1,block,2023H2,48,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M2d,pooled,all,189,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M2d,equal_month,all,189,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M2d,client,Client01_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M2d,client,Client02_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M2d,client,Client03_Axe01,22,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M2d,client,Client04_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M2d,client,Client05_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M2d,client,Client06_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M2d,client,Client07_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M2d,client,Client08_Axe01,23,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M2d,block,2022H1,48,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M2d,block,2022H2,47,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M2d,block,2023H1,46,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M2d,block,2023H2,48,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M3_B,pooled,all,189,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M3_B,equal_month,all,189,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M3_B,client,Client01_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M3_B,client,Client02_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M3_B,client,Client03_Axe01,22,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M3_B,client,Client04_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M3_B,client,Client05_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M3_B,client,Client06_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M3_B,client,Client07_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M3_B,client,Client08_Axe01,23,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M3_B,block,2022H1,48,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M3_B,block,2022H2,47,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M3_B,block,2023H1,46,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M3_B,block,2023H2,48,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M3_C,pooled,all,189,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M3_C,equal_month,all,189,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M3_C,client,Client01_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M3_C,client,Client02_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M3_C,client,Client03_Axe01,22,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M3_C,client,Client04_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M3_C,client,Client05_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M3_C,client,Client06_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M3_C,client,Client07_Axe01,24,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M3_C,client,Client08_Axe01,23,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M3_C,block,2022H1,48,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M3_C,block,2022H2,47,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M3_C,block,2023H1,46,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,
+published,M3_C,block,2023H2,48,0,0.0,M0_mean,empty or constant,empty or zero reference,empty,0,0,0,,,,,,,

@@ -1,0 +1,15 @@
+scenario,input,status,verified,unverified,reason
+B,e4,UNKNOWN,0,474,unmapped
+C,e4,UNKNOWN,0,474,unmapped
+B,e1,UNKNOWN,0,474,unmapped
+C,e1,UNKNOWN,0,474,unmapped
+B,e15,UNKNOWN,0,474,unmapped
+C,e15,UNKNOWN,0,474,unmapped
+C,e3,UNKNOWN,0,474,unmapped
+B,s,UNAVAILABLE,0,474,unmapped
+B,d,UNAVAILABLE,0,474,unmapped
+C,d,UNAVAILABLE,0,474,unmapped
+B,k,UNAVAILABLE,0,474,unmapped
+C,k,UNAVAILABLE,0,474,unmapped
+B,eta,PROVISIONAL,0,474,unverified basis and release
+C,eta,PROVISIONAL,0,474,unverified basis and release
