@@ -132,6 +132,9 @@ class World:
         self.reach: dict[tuple[str, str], float] = dict(self.reach_start)
         self.no_refill: set[tuple[str, str]] = set()  # (mine, family) whose new ore is no longer opened
         self.shipped_week: dict[str, list[tuple[Lot, float]]] = {j: [] for j in CLIENTS}
+        self.consumed: dict[str, np.ndarray] = {j: np.zeros(8) for j in CLIENTS}  # today's rock, as mass() gives it
+        # What each opening batch at Jorf or in transit is made of: (class, share of its tonnes, chemistry).
+        self.opening: dict[str, list[tuple[tuple, float, np.ndarray]]] = {}
         self.treated_capacity = params["washing.stock_capacity"] * 1000
         share_a = params["client.share_A"]
         self.jorf_capacity = {
@@ -171,10 +174,13 @@ class World:
             chem = sum(product[k] * t for k, t in parts) / tonnes
             cost_t = sum(unit_cost[k] * t for k, t in parts) / tonnes
             mix = ("tank", "mix", "start")
+            made_of = [(k, t / tonnes, product[k]) for k, t in parts]
+            self.opening[f"START-JORF-{j}"] = made_of
             client.receive(j, self._start_lot(f"START-JORF-{j}", mix, jorf_start[j], chem, cost_t))
             for c in CORRIDORS:
                 t = sum(t for (k, cc, jj), t in orders.ship.items() if (cc, jj) == (c, j))
                 if t > 0:
+                    self.opening[f"START-TRANSIT-{j}-{c}"] = made_of
                     lot = self._start_lot(f"START-TRANSIT-{j}-{c}", ("tank", "mix", c), t, chem, cost_t)
                     transport._queue.append({"arrival": 0, "corridor": c, "client": j, "lot": lot})
 
@@ -284,7 +290,9 @@ class World:
             client.receive(j, lot)
         missing = {}
         for j in CLIENTS:
+            before = len(client.withdrawn)
             _, short = client.consume(d, j)
+            self.consumed[j] = mass(client.withdrawn[before:])
             missing[j] = short if short > 1e-6 else 0.0  # below a gram is rounding
         over = [j for j in CLIENTS if client.stock[j].tonnes() > self.jorf_capacity[j]]
         if over:

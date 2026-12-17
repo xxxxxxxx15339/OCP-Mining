@@ -100,6 +100,22 @@ def day_state(world, mines, plants, ship, missing, links: Links, totals) -> dict
             "missing_t": float(missing[j]),
             "cs_week": float(predict_cs(week, p)) if week is not None else None,
             "ceiling": world.ceilings.get(j),
+            "used_t": float(world.consumed[j][0]),
         }
     state["links"] = links.as_dict()
+    state["detail"] = _detail(world)
     return state
+
+
+def _detail(world) -> dict:
+    """What twin/physical.py needs to tell lines, tanks and clients apart: stocks by ore quality, and the
+    batches still held at Jorf."""
+    def held(piles):
+        return {k: (pile.tonnes(), pile.average()) for k, pile in piles.items() if pile.tonnes() > 0}
+
+    return {
+        "raw": held(world.agents["raw_stock"].piles),
+        "treated": held(world.treated),
+        "jorf": {j: [(lot.id, float(t)) for lot, t in world.agents["client"].stock[j].parts()] for j in CLIENTS},
+        "used": {j: world.consumed[j] for j in CLIENTS},
+    }

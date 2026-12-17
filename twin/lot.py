@@ -48,10 +48,14 @@ class Pile:
     def tonnes(self, day: int | None = None) -> float:
         return float(sum(left for _, left in self._ready(day)))
 
+    def parts(self) -> list[tuple[Lot, float]]:
+        """Every lot of the pile, with its tonnes left."""
+        return [(lot, left) for lot, left in self._layers]
+
     def average(self) -> np.ndarray | None:
         if self.tonnes() <= 0:
             return None
-        return blend([(lot, left) for lot, left in self._layers])[0]
+        return blend(self.parts())[0]
 
     def withdraw(
         self, tonnes: float, day: int, mode: str = "oldest"

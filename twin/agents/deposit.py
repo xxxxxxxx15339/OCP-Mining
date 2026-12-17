@@ -107,12 +107,15 @@ class Deposit(_DepositBase):
         self._fast_l = _chol(FAST_SD, FAST_R)
         # Start the shared drift from its stationary law.
         self._slow = self._slow_l @ self.rng.standard_normal(5)
+        self.path: np.ndarray | None = None  # a drift already drawn, one row per day: used as it is
 
     def day_chem(self, day: int) -> dict[tuple[str, str], np.ndarray]:
         rho = self.p["deposit.slow_persistence"]
         self._slow = rho * self._slow + np.sqrt(1 - rho**2) * (
             self._slow_l @ self.rng.standard_normal(5)
         )
+        if self.path is not None:
+            self._slow = self.path[day]
         size, fast_mult = self.p["deposit.variation"], self.p["deposit.fast_multiplier"]
         out = {}
         for mine in MINES:

@@ -48,6 +48,9 @@ class Run:
     ledger: Ledger = field(repr=False)
     params: Params = field(repr=False)  # defaults, the layout and the run's overrides
     layout: Layout = field(repr=False)
+    opening: dict = field(repr=False)  # what the opening batches at Jorf and in transit are made of
+    overrides: dict = field(repr=False)
+    models: dict | None = field(repr=False)
 
     def summary(self) -> dict:
         fed = sum(pl["t"] for s in self.states for pl in s["plants"].values())
@@ -210,10 +213,12 @@ def simulate(
     models: dict | None = None,
     on_day=None,
     layout: Layout | None = None,
+    drift=None,
 ) -> Run:
     """policy: a name from POLICIES or a Policy object.
     ceiling_changes: ((day, client, ceiling), ...); day 0 entries replace the starting ceiling.
-    layout: sources, lines, tanks and clients; None is the starting one, which changes no parameter."""
+    layout: sources, lines, tanks and clients; None is the starting one, which changes no parameter.
+    drift: the ore's slow drift day by day, instead of a random one (twin/history.py)."""
     sc = SCENARIOS[scenario] if isinstance(scenario, str) else scenario
     layout = layout or default_layout()
     base = layout.apply(load()).with_overrides(overrides or {})
@@ -222,6 +227,8 @@ def simulate(
         if day == 0:
             ceilings[client] = ceiling
     world = World(base.with_overrides(sc.world), seed, models, ceilings)
+    if drift is not None:
+        world.agents["deposit"].path = drift
     loop = _Loop(sc, world, base.with_overrides(sc.planner), ceiling_changes)
     chosen: Policy = policy if isinstance(policy, Policy) else POLICIES[policy]()
     replan = round(loop.planner["coordinator.replan_days"])
@@ -261,4 +268,7 @@ def simulate(
         ledger=world.ledger,
         params=base,
         layout=layout,
+        opening=world.opening,
+        overrides=dict(overrides or {}),
+        models=models,
     )
