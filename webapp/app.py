@@ -16,6 +16,7 @@ pages = [
     st.Page("views/component.py", title="Components", icon=":material/tune:"),
     st.Page("views/client_requests.py", title="Client requests", icon=":material/request_quote:"),
     st.Page("views/cs_model.py", title="Cs model", icon=":material/experiment:"),
+    st.Page("views/configure.py", title="Configure the chain", icon=":material/build:"),
     st.Page("views/bench.py", title="Test bench", icon=":material/science:"),
     st.Page("views/trace.py", title="Lot trace", icon=":material/timeline:"),
     st.Page("views/parameters.py", title="Parameters", icon=":material/table_view:"),
