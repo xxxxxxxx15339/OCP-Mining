@@ -83,6 +83,10 @@ class Transport(Agent):
             sum(x["lot"].tonnes for x in self._queue if client in (None, x["client"]))
         )
 
+    def travelling(self) -> list[tuple[str, str, int, Lot]]:
+        """(client, corridor, planned arrival day, lot) of every batch on its way."""
+        return [(x["client"], x["corridor"], x["arrival"], x["lot"]) for x in self._queue]
+
     def footprint(self, corridor: str, tonnes: float) -> dict[str, float]:
         power = self.p[f"transport.power.{corridor}"] * tonnes
         fuel = self.p[f"transport.fuel.{corridor}"] * tonnes

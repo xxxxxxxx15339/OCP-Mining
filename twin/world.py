@@ -112,6 +112,8 @@ class World:
         self.ledger = Ledger()
         self.day = 0
         self.availability: dict[str, float] = {}
+        # target -> (value, announced last day or None) of the outages running now
+        self.outages: dict[str, list[tuple[float, int | None]]] = {}
         ceiling = params["client.ceiling"]
         self.ceilings = dict(ceilings) if ceilings else {j: ceiling for j in ACID}
         self.treated: dict[tuple, Pile] = {

@@ -15,7 +15,8 @@ from twin.planner.network import Network, build_network
 
 MT_Y = 365 / 1e6  # t/day to Mt/y
 ACID_CLIENTS = ("A", "B")
-MGO_UPPER = (0.6, 0.8, np.inf)
+# OCP's formula uses S = 32 only for MgO strictly below 0.6: an LP has no strict "<".
+MGO_UPPER = (0.6 - 1e-6, 0.8, np.inf)
 TOL = 1e-6
 PLANT_NAMES = {"Daoui": "Daoui", "BeniAmir": "Beni Amir", "MEA": "MEA"}
 
@@ -51,7 +52,7 @@ def _coefs(net: Network, p: Params, g: dict[str, int], client: str) -> np.ndarra
 
 
 def _sulfate_class(mgo: float) -> int:
-    return 0 if mgo < MGO_UPPER[0] else 1 if mgo <= MGO_UPPER[1] else 2
+    return 0 if mgo < 0.6 else 1 if mgo <= MGO_UPPER[1] else 2  # OCP's own rule
 
 
 def _evaluate(

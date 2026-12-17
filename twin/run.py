@@ -88,11 +88,13 @@ class _Loop:
                 reasons.append("outage")
         for target in touched & {c.target for c in outages}:
             # Overlapping outages: the most severe one still running sets the availability.
-            active = [c.value for c in outages if c.target == target and c.day <= day
-                      and (c.until is None or day <= c.until)]
-            if active:
-                world.availability[target] = min(active)
+            running = [(c.value, c.until) for c in outages if c.target == target and c.day <= day
+                       and (c.until is None or day <= c.until)]
+            if running:
+                world.availability[target] = min(value for value, _ in running)
+                world.outages[target] = running
             elif world.availability.pop(target, None) is not None:
+                world.outages.pop(target, None)
                 world.ledger.event(day, "coordinator", "outage", f"{NAMES.get(target, target)} back in service")
         for when, client, ceiling in self.ceiling_changes:
             if when == day:
@@ -193,7 +195,7 @@ class _Loop:
 
 def simulate(
     scenario: str | Scenario = "normal",
-    policy: str = "Fixed recipe",
+    policy: str | Policy = "Fixed recipe",
     days: int = 90,
     seed: int = 0,
     overrides: dict | None = None,
@@ -201,7 +203,8 @@ def simulate(
     models: dict | None = None,
     on_day=None,
 ) -> Run:
-    """ceiling_changes: ((day, client, ceiling), ...); day 0 entries replace the starting ceiling."""
+    """policy: a name from POLICIES or a Policy object.
+    ceiling_changes: ((day, client, ceiling), ...); day 0 entries replace the starting ceiling."""
     sc = SCENARIOS[scenario] if isinstance(scenario, str) else scenario
     base = load().with_overrides(overrides or {})
     ceilings = {j: sc.ceiling for j in ACID}
@@ -210,7 +213,7 @@ def simulate(
             ceilings[client] = ceiling
     world = World(base.with_overrides(sc.world), seed, models, ceilings)
     loop = _Loop(sc, world, base.with_overrides(sc.planner), ceiling_changes)
-    chosen: Policy = POLICIES[policy]()
+    chosen: Policy = policy if isinstance(policy, Policy) else POLICIES[policy]()
     replan = round(loop.planner["coordinator.replan_days"])
     plans: list[Plan] = []
     states: list[dict] = []
@@ -238,7 +241,7 @@ def simulate(
                     "P2O5", "CaO", "MgO", "SO4", "ratio"]
     return Run(
         scenario=sc.key,
-        policy=policy,
+        policy=chosen.name,
         seed=seed,
         days=pd.DataFrame([{"day": s["day"], **s["totals"]} for s in states]),
         weeks=pd.DataFrame(loop.week_rows, columns=week_columns),

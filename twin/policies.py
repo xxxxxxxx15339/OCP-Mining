@@ -1,4 +1,4 @@
-"""Policies: who decides the day's orders. Two simple ones here; Task 6 adds two."""
+"""Policies: who decides the day's orders. Two simple ones, and the rolling coordinator."""
 
 from __future__ import annotations
 
@@ -13,6 +13,8 @@ from twin.agents.washing import ROUTING
 from twin.chemistry import acid_coefficients, ceiling_on_formula, max_ratio, predict_cs
 from twin.constants import CLIENTS, FAMILIES, MINES, PLANTS
 from twin.params import Params
+from twin.planner.checker import check_plan
+from twin.planner.rolling import RollingResult, solve_rolling
 from twin.planner.yearly import fixed_recipe_year
 from twin.world import ACID, DayOrders, World, cap_feed, fixed_recipe_orders
 
@@ -23,6 +25,7 @@ NEXT_ROUTE = {"bypass": "LS", "LS": "LF"}
 PREVIOUS_ROUTE = {"LS": "bypass", "LF": "LS"}
 EASY_DAYS = 7
 SHORT_PENALTY = 1e5  # $ per t not shipped, only when the stock cannot cover the need
+COUNTER_STEPS, COUNTER_HALVINGS = 10, 3  # search for the lowest ceiling that delivers every tonne
 
 
 @dataclass
@@ -338,7 +341,144 @@ def _outlook(params: Params, mix) -> tuple[dict, dict]:
     return predicted, {"rock": rock / p2o5, "acid": price * acid / p2o5, "total": (rock + price * acid) / p2o5}
 
 
+class Coordinator(Policy):
+    """The rolling plan: 28 days ahead, remade every week, total cost with acid included."""
+
+    name = "Coordinator"
+
+    def __init__(self, counter_offers: bool = True) -> None:
+        self.counter_offers = counter_offers
+        self._kept: tuple[int, dict, dict | None] | None = None  # (week, ceilings, counter) last computed
+
+    def margin(self, params: Params) -> float:
+        return params["coordinator.margin"]
+
+    def plan(self, world: World, params: Params, reason: str) -> Plan:
+        ceilings = dict(world.ceilings)
+        result = self._solve(world, params, ceilings)
+        counter = self._counter_for(world, params, ceilings, result, reason) if self.counter_offers else None
+        short = any(self._short(result, j) for j in CLIENTS)
+        money = result.raw
+        p2o5 = money["acid_p2o5_t"]
+        cost = {}
+        if p2o5 > 0:
+            cost = {
+                "rock": money["rock_usd"] / p2o5,
+                "acid": money["acid_usd"] / p2o5,
+                "total": (money["rock_usd"] + money["acid_usd"]) / p2o5,
+            }
+        first_week = world.day // 7
+        return Plan(
+            day=world.day,
+            reason=reason,
+            status="cannot deliver" if short else "meets ceiling",
+            orders=result.orders,
+            predicted={j: result.cs[(j, first_week)] for j in ACID if (j, first_week) in result.cs},
+            cost=cost,
+            limits=result.limits,
+            counter=counter,
+        )
+
+    def _solve(self, world: World, params: Params, ceilings: dict[str, float]) -> RollingResult:
+        result = solve_rolling(world, params, ceilings, buckets=None, margin=self.margin(params))
+        problems = check_plan(result, result.raw["network"], world, params, ceilings)
+        if problems:
+            raise RuntimeError(f"plan of day {world.day} breaks limits: " + "; ".join(problems))
+        return result
+
+    def _counter_for(self, world, params, ceilings, result, reason) -> dict | None:
+        """A counter-offer costs a second solve: computed for the first plan of each calendar week
+        and for any plan with a reason; other plans carry it forward while ceilings are unchanged."""
+        week = world.day // 7
+        if reason == "planning day" and self._kept and self._kept[0] == week and self._kept[1] == ceilings:
+            return self._kept[2]
+        counter = self._counter(world, params, ceilings, result)
+        self._kept = (week, dict(ceilings), counter)
+        return counter
+
+    def _counter(self, world: World, params: Params, ceilings, result: RollingResult) -> dict | None:
+        """Client A's ceiling raised by one step: kept if it saves enough or delivers more.
+        If one step still leaves tonnes missing, the lowest ceiling that delivers them (spec 6.4)."""
+        asked, step = ceilings["A"], params["coordinator.counter_step"]
+        proposed = round(asked + step, 6)
+        other = self._solve(world, params, {**ceilings, "A": proposed})
+        if self._short(other, "A") and step > 0:
+            proposed, other = self._lowest_delivering(world, params, ceilings, proposed, other)
+        before, after = _per_tonne(result), _per_tonne(other)
+        saving_t = before - after if np.isfinite(before) and np.isfinite(after) else 0.0
+        missing_before, missing_after = result.missing["A"], other.missing["A"]
+        delivers_more = missing_after < missing_before - 1.0
+        if saving_t < params["coordinator.min_saving"] and not delivers_more:
+            return None
+        p2o5_a = other.raw["acid_p2o5_t_by"]["A"]
+        cs_before = _mean_cs(result, "A", asked)
+        extra_acid = (_mean_cs(other, "A", proposed) - cs_before) * p2o5_a
+        saving = saving_t * other.raw["acid_p2o5_t"]
+        days = len(result.orders)
+        parts = []
+        if saving_t > 0:
+            parts.append(f"save ${saving:,.0f} over the next {days} days (${saving_t:.2f} per t of P2O5)")
+        elif saving_t < 0:
+            parts.append(f"cost ${-saving:,.0f} more over the next {days} days (${-saving_t:.2f} per t of P2O5)")
+        if delivers_more:
+            parts.append(f"deliver {missing_before - missing_after:,.0f} t more P2O5")
+        text = (
+            f"Raising Client A's Cs ceiling from {asked:.3f} to {proposed:.3f} would {' and '.join(parts)}, "
+            f"for {extra_acid:,.0f} t more sulfuric acid at Client A's plants."
+        )
+        return {
+            "client": "A", "ceiling": proposed, "saving_usd": saving, "extra_acid_t": extra_acid,
+            "missing_before": missing_before, "missing_after": missing_after, "text": text,
+        }
+
+    def _short(self, result: RollingResult, client: str) -> bool:
+        return result.missing[client] >= 1e-3 * result.raw["need"][client]
+
+    def _lowest_delivering(self, world, params, ceilings, low, at_low):
+        """Raise A's ceiling step by step until every tonne is delivered, then narrow it down."""
+        step = params["coordinator.counter_step"]
+        high, at_high = low, at_low
+        for _ in range(COUNTER_STEPS):
+            low, at_low = high, at_high
+            high = round(low + step, 6)
+            at_high = self._solve(world, params, {**ceilings, "A": high})
+            if not self._short(at_high, "A"):
+                break
+        else:
+            return high, at_high  # still short: the best found within the search
+        for _ in range(COUNTER_HALVINGS):
+            mid = round((low + high) / 2, 6)
+            at_mid = self._solve(world, params, {**ceilings, "A": mid})
+            if self._short(at_mid, "A"):
+                low = mid
+            else:
+                high, at_high = mid, at_mid
+        return high, at_high
+
+
+class CoordinatorWithMargin(Coordinator):
+    """The same plan, kept 0.015 below each ceiling to absorb week-to-week variation."""
+
+    name = "Coordinator with margin"
+
+    def margin(self, params: Params) -> float:
+        return 0.015
+
+
+def _per_tonne(result: RollingResult) -> float:
+    """Real cost of the plan, rock and acid, per t of P2O5 in acid."""
+    p2o5 = result.raw["acid_p2o5_t"]
+    return (result.raw["rock_usd"] + result.raw["acid_usd"]) / p2o5 if p2o5 > 0 else np.inf
+
+
+def _mean_cs(result: RollingResult, client: str, default: float) -> float:
+    p2o5 = result.raw["acid_p2o5_t_by"][client]
+    return result.raw["acid_t_by"][client] / p2o5 if p2o5 > 0 else default
+
+
 POLICIES: dict[str, type[Policy]] = {
     FixedRecipe.name: FixedRecipe,
     LocalRules.name: LocalRules,
+    Coordinator.name: Coordinator,
+    CoordinatorWithMargin.name: CoordinatorWithMargin,
 }

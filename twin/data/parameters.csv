@@ -73,7 +73,7 @@ client.export_capacity,client,export capacity,250,kt,5,1000,Published,press 2014
 client.export_start,client,export start,30,kt,5,1000,Assumed,placeholder,low,no,
 client.ceiling,client,ceiling,3.08,t/t,2.5,3.5,Provided,Objectif row of dataset_02.xlsx (July-November),high,yes,
 coordinator.acid_price,coordinator,acid price,112,$/t,60,400,Published,OCP import price 2024,medium,no,
-coordinator.replan_days,coordinator,replan days,7,days,1,14,Assumed,placeholder,low,no,
+coordinator.replan_days,coordinator,replan days,2,days,1,14,Assumed,placeholder,low,no,a weekly plan cannot correct the week it is in
 coordinator.counter_step,coordinator,counter step,0.05,t/t,0,0.1,Assumed,one reading of 'slightly',low,no,
 coordinator.min_saving,coordinator,min saving,0.5,$/t P₂O₅,0,20,Assumed,placeholder,low,no,
 coordinator.margin,coordinator,margin,0,t/t,0,0.05,Measured,0.015 covers 90% of week-to-week variation at phi = 0.42,medium,yes,
