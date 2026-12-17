@@ -77,13 +77,23 @@ class _Loop:
     def apply_changes(self, day: int) -> list[str]:
         """Apply what changes today; return the reasons the planner is told about."""
         world, reasons = self.world, []
+        outages = [c for c in self.scenario.changes if c.kind == "outage"]
+        touched = set()
         for change in self.scenario.changes:
             if change.day == day:
                 reasons += self._start(change)
+                touched.add(change.target)
             if change.kind == "outage" and change.until is not None and change.until + 1 == day:
-                world.availability.pop(change.target, None)
-                world.ledger.event(day, "coordinator", "outage", f"{NAMES.get(change.target, change.target)} back in service")
+                touched.add(change.target)
                 reasons.append("outage")
+        for target in touched & {c.target for c in outages}:
+            # Overlapping outages: the most severe one still running sets the availability.
+            active = [c.value for c in outages if c.target == target and c.day <= day
+                      and (c.until is None or day <= c.until)]
+            if active:
+                world.availability[target] = min(active)
+            elif world.availability.pop(target, None) is not None:
+                world.ledger.event(day, "coordinator", "outage", f"{NAMES.get(target, target)} back in service")
         for when, client, ceiling in self.ceiling_changes:
             if when == day:
                 world.ceilings[client] = ceiling

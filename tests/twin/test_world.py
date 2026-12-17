@@ -1,7 +1,13 @@
+from dataclasses import replace
+
 import numpy as np
 import pandas as pd
 import pytest
 
+from twin.agents.client import Client
+from twin.agents.screening import Screening
+from twin.agents.washing import Washing
+from twin.ledger import BalanceError
 from twin.run import simulate
 from twin.scenarios import SCENARIOS, Change, Scenario
 
@@ -112,6 +118,7 @@ def test_every_scenario_runs(key):
     run = simulate(key, days=21)
     assert len(run.days) == 21
     assert len(run.states) == 21
+    assert not run.days.isna().any().any()
 
 
 def test_local_rules_meet_the_ceiling_with_steady_ore():
@@ -121,3 +128,54 @@ def test_local_rules_meet_the_ceiling_with_steady_ore():
     )
     later = run.weeks[run.weeks.week > 1]
     assert not later.above.any(), later[later.above][["week", "client", "cs"]]
+
+
+def test_balance_catches_a_heavier_wash(monkeypatch):
+    real = Washing.step
+
+    def heavier(self, *args, **kwargs):
+        product = real(self, *args, **kwargs)  # check_transform passes on the true product
+        return None if product is None else replace(product, tonnes=product.tonnes * 1.01)
+
+    monkeypatch.setattr(Washing, "step", heavier)
+    with pytest.raises(BalanceError):
+        simulate("normal", days=3)
+
+
+def test_balance_catches_a_screening_loss_without_reject(monkeypatch):
+    real = Screening.step
+
+    def leaky(self, day, lots, ledger):
+        return [replace(lot, tonnes=lot.tonnes * 0.99) for lot in real(self, day, lots, ledger)]
+
+    monkeypatch.setattr(Screening, "step", leaky)
+    with pytest.raises(BalanceError):
+        simulate("normal", days=3)
+
+
+def test_balance_catches_an_unrecorded_withdrawal(monkeypatch):
+    real = Client.consume
+
+    def hidden(self, day, client):
+        result = real(self, day, client)
+        self.stock[client].withdraw(100.0, day, "mixed")  # taken, never recorded
+        return result
+
+    monkeypatch.setattr(Client, "consume", hidden)
+    with pytest.raises(BalanceError):
+        simulate("normal", days=3)
+
+
+def test_overlapping_outages_keep_the_longer_one():
+    overlap = Scenario(
+        "overlap",
+        "Two outages on one plant",
+        "The first end does not restore the plant",
+        changes=(
+            Change(2, "outage", "plant.MEA", 0.0, until=4),
+            Change(3, "outage", "plant.MEA", 0.5, until=8),
+        ),
+    )
+    run = simulate(overlap, days=11)
+    available = [s["plants"]["MEA"]["available"] for s in run.states]
+    assert available == [1.0, 1.0, 0.0, 0.0, 0.0, 0.5, 0.5, 0.5, 0.5, 1.0, 1.0]

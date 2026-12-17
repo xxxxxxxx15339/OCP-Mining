@@ -20,6 +20,7 @@ class BalanceError(ValueError):
 class Ledger:
     def __init__(self) -> None:
         self.lots: dict[str, Lot] = {}
+        self.recent: list[Lot] = []  # lots registered since the owner last cleared it
         self.events: list[dict] = []
         self._counts: Counter = Counter()
 
@@ -29,6 +30,7 @@ class Ledger:
 
     def register(self, lot: Lot) -> Lot:
         self.lots[lot.id] = lot
+        self.recent.append(lot)
         return lot
 
     def event(self, day: int, stage: str, kind: str, text: str, **data) -> None:

@@ -34,6 +34,7 @@ class Client(Agent):
         super().__init__(params, rng)
         self.stock: dict[str, Pile] = {c: Pile() for c in CLIENTS}
         self._noise: dict[str, float] = {}
+        self.withdrawn: list[tuple[Lot, float]] = []  # parts taken by consume(); the world clears it daily
 
     def need(self, client: str) -> float:
         if client == "EXPORT":
@@ -53,6 +54,7 @@ class Client(Agent):
         # Acid clients count P2O5; the mixed withdrawal has the pile's average chemistry.
         rock = need if client == "EXPORT" else need / (average[0] / 100)
         taken = pile.withdraw(rock, day, "mixed")
+        self.withdrawn.extend(taken)
         used = sum(t for _, t in taken)
         if client != "EXPORT":
             used = sum(lot.chem[0] * t for lot, t in taken) / 100

@@ -218,11 +218,24 @@ class World:
         dry, elements = self.total_mass()
         before = np.concatenate(([dry], elements))
         links = Links()
-        out = {"consumed": np.zeros(8), "rejects": np.zeros(8), "losses": np.zeros(8)}
-        missing = self._arrive_and_consume(d, out)
+        self.ledger.recent.clear()
+        a["client"].withdrawn.clear()
+        missing = self._arrive_and_consume(d)
         ship = self._ship(d, orders, links)
-        plants = self._feed(d, orders, links, out)
-        mines, mined = self._mine(d, orders, links, out)
+        plants = self._feed(d, orders, links)
+        mines = self._mine(d, orders, links)
+        # The balance terms come from the lots themselves, not from stock differences.
+        new = self.ledger.recent
+
+        def made(stage):
+            return mass((lot, lot.tonnes) for lot in new if lot.stage == stage)
+
+        mined = made("extraction")
+        out = {
+            "consumed": mass(a["client"].withdrawn),
+            "rejects": made("washing_reject"),
+            "losses": made("screening_reject"),
+        }
         dry, elements = self.total_mass()
         after = np.concatenate(([dry], elements))
         self._check_balance(d, mined, after - before, out)
@@ -247,17 +260,15 @@ class World:
         self.day += 1
         return state
 
-    def _arrive_and_consume(self, d: int, out: dict) -> dict[str, float]:
+    def _arrive_and_consume(self, d: int) -> dict[str, float]:
         client = self.agents["client"]
         pipeline_up = self.avail("transport.pipeline") > 0
         for j, lot in self.agents["transport"].arrivals(d, pipeline_up):
             client.receive(j, lot)
         missing = {}
         for j in CLIENTS:
-            held = pile_mass(client.stock[j])
             _, short = client.consume(d, j)
             missing[j] = short if short > 1e-6 else 0.0  # below a gram is rounding
-            out["consumed"] += held - pile_mass(client.stock[j])
         over = [j for j in CLIENTS if client.stock[j].tonnes() > self.jorf_capacity[j]]
         if over:
             self.ledger.event(d, "client", "overflow", f"Jorf stock above capacity for {', '.join(over)}")
@@ -314,7 +325,7 @@ class World:
             self._gap("blending", j, asked_client[j], done[j], "shipped")
         return result
 
-    def _feed(self, d: int, orders: DayOrders, links: Links, out: dict) -> dict:
+    def _feed(self, d: int, orders: DayOrders, links: Links) -> dict:
         a, p = self.agents, self.params
         wash = a["washing"]
         ordered = {pl: sum(t for k, t in orders.feed.items() if k[1] == pl and t > 0) for pl in PLANTS}
@@ -336,7 +347,6 @@ class World:
                 continue
             self.treated[(pl, f, r)].add(product)
             made = [(product, product.tonnes)]
-            out["rejects"] += mass(taken) - mass(made)
             fed = sum(t for _, t in taken)
             row = plants[pl]
             row["t"] += fed
@@ -349,7 +359,7 @@ class World:
             self._gap("washing", pl, ordered[pl], plants[pl]["t"], "fed")
         return plants
 
-    def _mine(self, d: int, orders: DayOrders, links: Links, out: dict):
+    def _mine(self, d: int, orders: DayOrders, links: Links) -> dict[str, float]:
         a = self.agents
         chem = a["deposit"].day_chem(d)  # every day, so every policy sees the same ore
         asked = {k: max(t, 0.0) for k, t in orders.mine.items()}
@@ -363,8 +373,6 @@ class World:
                     capped[k] *= max(room, 0.0) / total
         lots = a["extraction"].step(d, capped, chem, self.availability, self.ledger)
         screened = a["screening"].step(d, lots, self.ledger)
-        mined = mass((lot, lot.tonnes) for lot in lots)
-        out["losses"] += mined - mass((lot, lot.tonnes) for lot in screened)
         raw.add(screened)
         mines = {m: 0.0 for m in MINES}
         for lot in lots:
@@ -377,7 +385,7 @@ class World:
             if k[1] not in self.no_refill:
                 per = a["extraction"].capacity(k[0]) * self.params.mixes[k[0]][FAMILIES.index(k[1])]
                 self.reach[k] = min(self.reach[k] + per, start)
-        return mines, mined
+        return mines
 
     def _check_balance(self, d: int, mined: np.ndarray, change: np.ndarray, out: dict) -> None:
         gone = out["consumed"] + out["rejects"] + out["losses"]
