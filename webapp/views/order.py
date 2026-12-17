@@ -1,15 +1,14 @@
 """Client order page (spec 10.3): the plan that meets Client A's limit, and the counter-offer next to it."""
 
-import math
-
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
 from twin.chemistry import to_sulfur
+from twin.constants import CS_MARGIN
 from twin.planner.order import OrderAnswer, answer, other_response
 from twin.planner.yearly import YearPlan
-from webapp.common import current_params, overrides, page_header, run_order, subscripts
+from webapp.common import chosen_models, current_params, overrides, page_header, run_order, subscripts
 
 ACID_PRICES = (99, 112, 210, 360)
 RESPONSES = {0.42: "Measured", 1.0: "OCP's formula", 0.25: "Weak"}
@@ -20,9 +19,9 @@ TOLERANCE = 5e-4  # as the run: Cs this close to the ceiling keeps it
 
 
 @st.cache_resource(max_entries=32, show_spinner=False)
-def _answer(applied: tuple, acid_price: float, phi: float, ceiling: float, others: float) -> OrderAnswer:
+def _answer(applied: tuple, models: tuple, acid_price: float, phi: float, ceiling: float, others: float) -> OrderAnswer:
     params = current_params().with_overrides({"coordinator.acid_price": acid_price, "client.phi": phi})
-    return answer(params, ceiling, others)
+    return answer(params, ceiling, others, dict(models) or None)
 
 
 def cs_text(cs: float) -> str:
@@ -60,11 +59,6 @@ def responses(plan: YearPlan, params, phi: float, ceiling: float) -> None:
     st.caption("  \n".join(lines))
 
 
-def accepted_ceiling(a: OrderAnswer) -> float:
-    """The ceiling the client would accept: one step up, or the lowest Cs that delivers, rounded up."""
-    return math.ceil(round(a.counter_ceiling * 1000, 6)) / 1000
-
-
 def plan_card(a: OrderAnswer, params, phi: float, digits: int, ceiling_b: float, acid_price: float) -> None:
     with st.container(border=True):
         if a.plan is None:
@@ -96,11 +90,14 @@ def counter_card(a: OrderAnswer, params, phi: float, digits: int, ceiling_b: flo
                 st.markdown("Nothing delivers every tonne, even at the lowest Cs this network can reach. "
                             f"The other clients' limit of {ceiling_b:.3f} may be too tight as well.")
             return
-        cs, proposed = float(a.counter.cs["A"]), accepted_ceiling(a)
+        cs, proposed = float(a.counter.cs["A"]), a.proposed_ceiling
         st.markdown("#### Counter-offer :orange-badge[:material/arrow_upward: above your limit]")
         st.markdown(f"A proposal to Client A: accept **{proposed:.3f}** instead of {a.ceiling:.3f} "
                     f"(+{proposed - a.ceiling:.3f}).")
         st.markdown(f"Cs {cs_text(cs)}")
+        if proposed > a.counter_ceiling + 1e-9:
+            st.caption(f"{a.counter_ceiling:.3f} is the lowest Cs that delivers every tonne. The proposal adds "
+                       f"{CS_MARGIN:.3f}, the margin the coordinator keeps below a ceiling, rounded up to 0.01.")
         costs(a.counter, digits)
         st.markdown(washed_text(a.counter))
         if a.plan is not None:
@@ -170,7 +167,12 @@ st.caption("These choices stay on this page until a button below runs the plan. 
            "scenario Normal, both ceilings from day 0, this acid price and this plant response.")
 
 params = current_params().with_overrides({"coordinator.acid_price": acid_price, "client.phi": phi})
-a = _answer(tuple(sorted(overrides().items())), float(acid_price), float(phi), float(ceiling), float(others))
+try:
+    a = _answer(tuple(sorted(overrides().items())), tuple(sorted(chosen_models().items())), float(acid_price),
+                float(phi), float(ceiling), float(others))
+except (ValueError, RuntimeError, ArithmeticError) as error:
+    st.error(f"No answer for this order: {error}", icon=":material/error:")
+    st.stop()
 digits = money_digits(a)
 plan_col, counter_col = st.columns(2, gap="medium")
 with plan_col:

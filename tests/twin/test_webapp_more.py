@@ -1,11 +1,12 @@
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from types import SimpleNamespace
 
 from streamlit.testing.v1 import AppTest
 
 from twin.run import simulate
 from webapp.chain_map import chain_svg
-from webapp.common import BANNER, DEFAULTS
+from webapp.common import BANNER, DEFAULTS, recent_events
 
 APP = str(Path(__file__).resolve().parents[2] / "webapp" / "app.py")
 TIMEOUT = 180
@@ -100,3 +101,37 @@ def test_a_week_in_progress_is_never_broken_on_the_map():
     in_progress = " ".join(ET.fromstring(chain_svg(run.states[15])).itertext())
     assert "> ceiling" in end_of_week
     assert "> ceiling" not in in_progress and "so far, ceiling" in in_progress
+
+
+def test_a_routine_plan_above_the_ceiling_is_an_event():
+    events = [
+        {"day": 3, "kind": "plan", "text": "Coordinator: new plan (planning day), meets ceiling"},
+        {"day": 5, "kind": "plan", "text": "Coordinator: new plan (planning day), above ceiling this week"},
+    ]
+    run = SimpleNamespace(ledger=SimpleNamespace(events=events))
+    assert [e["day"] for e in recent_events(run, 6)] == [5]
+
+
+def test_order_buttons_run_the_coordinator_with_margin():
+    at = open_page("order", policy="Local rules")
+    click(at, "Run this plan")
+    assert not at.exception
+    assert at.session_state["policy"] == "Coordinator with margin"
+
+
+def test_a_chosen_model_reaches_the_order_page():
+    totals = []
+    for models in ({}, {"washing": "table with lower recovery"}):
+        at = open_page("order", models=models)
+        assert not at.exception
+        totals.append([line for line in page_text(at).splitlines() if line.startswith("Total:")][0])
+    assert totals[0] != totals[1], totals
+
+
+def test_the_lowest_offer_proposes_room_for_the_margin():
+    at = open_page("order")
+    at.number_input(key="order.ceiling").set_value(2.95).run()
+    assert not at.exception
+    assert "accept **3.030** instead of 2.950" in page_text(at)
+    click(at, "Client accepts: run it")
+    assert sorted(at.session_state["ceiling_changes"]) == [(0, "A", 3.03), (0, "B", 3.12)]

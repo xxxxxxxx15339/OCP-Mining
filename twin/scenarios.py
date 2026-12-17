@@ -21,10 +21,14 @@ class Scenario:
     key: str
     title: str
     shows: str
-    ceiling: float = 3.08
+    ceiling: float | None = None  # None: the parameter client.ceiling
     changes: tuple[Change, ...] = ()
     world: dict = field(default_factory=dict)  # parameters only the world gets
     planner: dict = field(default_factory=dict)  # parameters only the planner gets
+
+    def start_ceiling(self, params) -> float:
+        """The scenario's own ceiling, else the parameter client.ceiling."""
+        return self.ceiling if self.ceiling is not None else params["client.ceiling"]
 
 
 SCENARIOS: dict[str, Scenario] = {

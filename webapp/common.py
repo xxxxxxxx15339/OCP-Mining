@@ -12,7 +12,7 @@ import pandas as pd
 import streamlit as st
 
 from twin.params import Params, load
-from twin.policies import POLICIES, Plan
+from twin.policies import ABOVE_THIS_WEEK, POLICIES, Plan
 from twin.run import Run, simulate
 from twin.scenarios import SCENARIOS
 
@@ -20,6 +20,7 @@ BANNER = "Synthetic data. Costs are assumptions, not OCP figures."
 DEFAULTS = {"scenario": "mea_stop", "policy": "Coordinator with margin", "days": 30, "seed": 0, "day": 15}
 DAY_CHOICES = (30, 60, 90)
 KEEP_RUNS = 8
+ORDER_POLICY = "Coordinator with margin"  # the policy the order buttons run: it keeps the ceiling
 HIDDEN_EVENTS = {"washed"}
 SUBSCRIPTS = {"P2O5": "P₂O₅", "H2SO4": "H₂SO₄", "SO4": "SO₄", "SiO2": "SiO₂", "CO2": "CO₂"}  # H2SO4 before SO4
 
@@ -160,7 +161,7 @@ def get_run(scenario: str, policy: str, days: int, seed: int) -> Run:
     try:
         run = simulate(scenario, policy, days, seed, applied, tuple(ceiling_changes()),
                        chosen_models() or None, on_day)
-    except (ValueError, RuntimeError) as error:
+    except (ValueError, RuntimeError, ArithmeticError) as error:
         bar.empty()
         st.error(f"The run stopped: {error}", icon=":material/error:")
         st.stop()
@@ -178,11 +179,12 @@ def plan_in_force(run: Run, day: int) -> Plan:
 
 
 def recent_events(run: Run, day: int, span: int = 7) -> list[dict]:
-    """Events of the last `span` days up to this day, newest first, without routine ones."""
+    """Events of the last `span` days up to this day, newest first, without routine ones.
+    A routine plan that declares the week above the ceiling is not routine."""
     events = [
         e for e in run.ledger.events
         if day - span < e["day"] <= day and e["kind"] not in HIDDEN_EVENTS
-        and not (e["kind"] == "plan" and "(planning day)" in e["text"])
+        and not (e["kind"] == "plan" and "(planning day)" in e["text"] and ABOVE_THIS_WEEK not in e["text"])
     ]
     return sorted(events, key=lambda e: -e["day"])
 
@@ -195,9 +197,11 @@ def accept_counter(day: int, days: int, ceiling: float) -> None:
 
 
 def run_order(ceiling_a: float, ceiling_b: float, acid_price: float, phi: float) -> None:
-    """Run an order from the Client order page: scenario `normal`, both ceilings from day 0, the
-    order's acid price and plant response as overrides, then open the Chain page."""
+    """Run an order from the Client order page: scenario `normal`, policy `Coordinator with margin`,
+    both ceilings from day 0, the order's acid price and plant response as overrides, then open the
+    Chain page."""
     st.session_state["scenario"] = "normal"
+    st.session_state["policy"] = ORDER_POLICY
     st.session_state["ceiling_changes"] = [(0, "A", float(ceiling_a)), (0, "B", float(ceiling_b))]
     set_override("coordinator.acid_price", acid_price)
     set_override("client.phi", phi)

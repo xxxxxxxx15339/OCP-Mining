@@ -20,10 +20,13 @@ TARGETS = [("A", 0), ("A", 1), ("A", 2), ("B", 0), ("B", 1), ("B", 2), ("EXPORT"
 # The solver accepts a class variable 1e-6 away from 0, which lets about 1 t through in another class
 # and moves the week's MgO by more than 1e-6: 1e-4 keeps the plan clear of the jump.
 MGO_UPPER = (0.6 - 1e-4, 0.8 - 1e-4)
-# Soft stock rules: $ per t of rock below the level at the start of the plan, if held all along.
+# Soft stock rules: $ per t of rock below the level at the start of the run, if held all along.
 STOCK_SHORTFALL = 60.0
 EXPORT_MISSING = 600.0  # $ per t of export rock not delivered
 JORF_OVER = 1000.0  # $ per t above a client's Jorf capacity (soft limit)
+# $ per t of acid above the ceiling, in a week the tonnes already shipped have put out of reach:
+# far above what washing costs, below an overflow at Jorf, so the plan gets as close as it can.
+CS_OVER = 10_000.0
 N_TREATED = len(PLANTS) * len(FAMILIES) * len(ROUTES)
 KT = 1000.0  # the network is in t/day, the rows in kt
 ROOM = 0.001  # kt kept free at Jorf, so that rounding never reads as an overflow
@@ -38,6 +41,9 @@ class Horizon:
     raw0: np.ndarray  # (mine, family) kt
     treated0: np.ndarray  # (54,) kt
     jorf0: dict[str, float]  # kt of P2O5 (A, B) or of rock (EXPORT)
+    raw_target: np.ndarray  # (mine, family) kt at the start of the run
+    treated_target: float  # kt at the start of the run
+    jorf_target: dict[str, float]  # Jorf stock and travelling at the start of the run, in the unit of jorf0
     transit: dict[str, np.ndarray]  # arrivals of what already travels, per bucket
     transit_end: dict[str, float]  # still travelling at the end
     reach: np.ndarray  # (mine, family) kt in reach now
@@ -51,7 +57,7 @@ class Horizon:
     ceilings: dict[str, float]
     margin: float
     loss: float  # screening loss
-    with_shipped: bool = True
+    with_shipped: bool = True  # False: this week's shipped tonnes only in a soft ceiling row
     mine_minimum: bool = True
 
     @property
@@ -116,6 +122,7 @@ class Columns:
     jorf: np.ndarray  # (client, bucket)
     short: np.ndarray  # (client, bucket)
     over: np.ndarray  # (client, bucket)
+    cs_over: np.ndarray  # (acid client,) overshoot of this week's soft ceiling row
     y: dict  # (client, class, week) -> column
     below: dict  # stock rule -> shortfall column per bucket
 
@@ -172,6 +179,7 @@ def _columns(model: Model, net: Network, p: Params, hz: Horizon) -> Columns:
     missing = np.array([p["coordinator.missing_cost"]] * 2 + [EXPORT_MISSING])
     short = model.block((3, nb), np.broadcast_to(missing[:, None], (3, nb)))
     over = model.block((3, nb), JORF_OVER)
+    cs_over = model.block((len(ACID),), CS_OVER * p["client.phi"] / 100)  # row unit x phi / 100 = kt of acid
     y = {
         (j, g, w): int(model.block((1,), 0.0, 1.0, True)[0])
         for w in sorted(set(hz.weeks)) for j in ACID for g in range(3)
@@ -184,7 +192,7 @@ def _columns(model: Model, net: Network, p: Params, hz: Horizon) -> Columns:
     below |= {f"pile.{m}.{f}": model.block((nb,), weight) for m in MINES for f in FAMILIES}
     below["treated"] = model.block((nb,), weight)
     below |= {f"jorf.{j}": model.block((nb,), weight * per_rock[j]) for j in CLIENTS}
-    return Columns(x, u, s, raw, treated, jorf, short, over, y, below)
+    return Columns(x, u, s, raw, treated, jorf, short, over, cs_over, y, below)
 
 
 def _ship(cols: Columns, classes, corridors=(0, 1), targets=None, b=None) -> np.ndarray:
@@ -368,9 +376,9 @@ def _week_rows(model: Model, cols: Columns, net: Network, p: Params, hz: Horizon
     big = (net.pipeline_capacity / KT + net.dryer_capacity / KT) * max(days.values()) * 1.01
     for w in sorted(set(hz.weeks)):
         buckets = [b for b, ww in enumerate(hz.weeks) if ww == w]
-        first = w == hz.weeks[0] and hz.with_shipped
-        for j in CLIENTS:
-            tonnes, elements = hz.shipped[j] if first else (0.0, np.zeros(7))
+        first = w == hz.weeks[0]
+        for ji, j in enumerate(CLIENTS):
+            tonnes, elements = hz.shipped[j] if first and hz.with_shipped else (0.0, np.zeros(7))
             floor = net.floor[j]
             targets = [ti for ti, (jj, _) in enumerate(TARGETS) if jj == j]
             blk = cols.s[:, :, targets][..., buckets]
@@ -379,6 +387,10 @@ def _week_rows(model: Model, cols: Columns, net: Network, p: Params, hz: Horizon
             if j not in ACID:
                 continue
             limit = ceiling_on_formula(hz.ceilings[j], p, hz.margin)
+
+            def shipped_term(g, elements=elements):
+                return a * elements[1] - b_ * elements[3] + (h[g] - eta * limit) * elements[0]
+
             ceiling_cols, ceiling_vals = [], []
             for g in range(3):
                 ti = TARGETS.index((j, g))
@@ -388,9 +400,8 @@ def _week_rows(model: Model, cols: Columns, net: Network, p: Params, hz: Horizon
                 ceiling_cols += list(cg)
                 ceiling_vals += list(a * cao[kg] - b_ * so4[kg] + (h[g] - eta * limit) * P[kg])
                 yg = cols.y[(j, g, w)]
-                shipped = a * elements[1] - b_ * elements[3] + (h[g] - eta * limit) * elements[0]
                 ceiling_cols.append(yg)
-                ceiling_vals.append(shipped)
+                ceiling_vals.append(shipped_term(g))
                 model.row("sulfate class", [*cg, yg], [1.0] * len(cg) + [-big], hi=0.0)
                 if g < 2:
                     upper = MGO_UPPER[g]
@@ -400,26 +411,38 @@ def _week_rows(model: Model, cols: Columns, net: Network, p: Params, hz: Horizon
                     )
             model.row("ceiling", ceiling_cols, ceiling_vals, hi=0.0)
             model.row("sulfate class", [cols.y[(j, g, w)] for g in range(3)], 1.0, 1.0, 1.0)
+            if first and not hz.with_shipped:
+                # The whole week, shipped tonnes included: as close to the ceiling as possible.
+                whole = list(ceiling_vals)
+                for g in range(3):
+                    whole[ceiling_cols.index(cols.y[(j, g, w)])] = shipped_term(g, hz.shipped[j][1])
+                model.row("ceiling", [*ceiling_cols, cols.cs_over[ji]], [*whole, -1.0], hi=0.0)
 
 
 def _stock_rows(model: Model, cols: Columns, net: Network, hz: Horizon) -> None:
     """Spec 6.3 "End": raw stock per mine, treated stock, and Jorf stock + tonnes travelling no
-    lower than at the start, each raw pile at least half of its level. Soft, and applied at the
-    end of every bucket, not only the last: a plan remade every week would otherwise let stocks
-    fall in the week it carries out, refill them in weeks it never reaches, and start again lower."""
+    lower than at the start of the run, each raw pile at least half of its level then. Soft, and
+    applied at the end of every bucket, not only the last: a plan remade every 2 days would
+    otherwise let stocks fall in the days it carries out and refill them in days it never reaches.
+    The start of the run, not of the plan: a stock drained by a stop would become the new target.
+    A family whose ore is no longer opened cannot refill its piles: it is left out."""
     for b in range(hz.nb):
         for mi, m in enumerate(MINES):
-            model.row("stock rule", [*cols.raw[mi, :, b], cols.below[f"raw.{m}"][b]], 1.0, lo=hz.raw0[mi].sum())
-            for fi, f in enumerate(FAMILIES):
-                model.row("stock rule", [cols.raw[mi, fi, b], cols.below[f"pile.{m}.{f}"][b]], 1.0, lo=0.5 * hz.raw0[mi, fi])
-        model.row("stock rule", [*cols.treated[:, b], cols.below["treated"][b]], 1.0, lo=hz.treated0.sum())
+            opened = np.nonzero(hz.refill[mi] > 0)[0]
+            model.row(
+                "stock rule", [*cols.raw[mi, opened, b], cols.below[f"raw.{m}"][b]], 1.0,
+                lo=hz.raw_target[mi, opened].sum(),
+            )
+            for fi in opened:
+                pile = cols.below[f"pile.{m}.{FAMILIES[fi]}"][b]
+                model.row("stock rule", [cols.raw[mi, fi, b], pile], 1.0, lo=0.5 * hz.raw_target[mi, fi])
+        model.row("stock rule", [*cols.treated[:, b], cols.below["treated"][b]], 1.0, lo=hz.treated_target)
         for ji, j in enumerate(CLIENTS):
             cs, vs = _in_flight(cols, net, hz, j, b)
-            travelling_now = hz.transit[j].sum() + hz.transit_end[j]
             arriving_later = hz.transit[j][b + 1 :].sum() + hz.transit_end[j]
             model.row(
                 "stock rule", [cols.jorf[ji, b], cols.below[f"jorf.{j}"][b], *cs], [1.0, 1.0, *vs],
-                lo=hz.jorf0[j] + travelling_now - arriving_later,
+                lo=hz.jorf_target[j] - arriving_later,
             )
 
 

@@ -8,6 +8,7 @@ import streamlit as st
 import twin.agents  # noqa: F401  (registers every agent model)
 from twin.agents.base import MODELS, create
 from twin.constants import SITE_NAMES
+from twin.scenarios import SCENARIOS
 from webapp.common import (
     chosen_models,
     current_params,
@@ -26,6 +27,17 @@ CHAIN_ORDER = ("deposit", "extraction", "screening", "raw_stock", "washing", "dr
                "client", "investigator")
 WORDS = {"LS": "light wash", "LF": "full wash", "SC": "Sidi Chennane", "BA": "Beni Amir", "BeniAmir": "Beni Amir",
          "A": "Client A", "B": "other clients", "EXPORT": "export"}
+OWN_CEILING = ", ".join(sc.title for sc in SCENARIOS.values() if sc.ceiling is not None)
+EXTRA_HELP = {"client.ceiling": f" Scenarios with a ceiling of their own keep it ({OWN_CEILING}); "
+                                "an accepted ceiling wins over both."}
+# Agents whose run alone checks a balance, and what it checks; the others show no balance line.
+BALANCE_CHECKED = {
+    "screening": "Every tonne and every element in comes out.",
+    "washing": "Every tonne and every element in comes out.",
+    "blending": "Every tonne and every element in comes out.",
+    "raw_stock": "Every tonne taken leaves the pile.",
+    "transport": "Every tonne shipped arrives.",
+}
 CHOICE_NAMES = {"bypass": "Bypass", "LS": "Light wash (LS)", "LF": "Full wash (LF)", "pipeline": "Pipeline",
                 "rail": "Rail", **SITE_NAMES}
 
@@ -44,6 +56,11 @@ def pct(value) -> str:
     return "" if value is None else f"{value:.2f}"
 
 
+def share(used: float, capacity: float) -> str:
+    """Used share of a capacity; a capacity of 0 reads 0 %."""
+    return f"{used / capacity:.0%}" if capacity > 0 else "0%"
+
+
 def status(part) -> str:
     available = part.get("available", 1.0)
     return "Stopped" if available <= 0 else ("Running" if available >= 1 else f"At {available:.0%}")
@@ -57,11 +74,11 @@ def now_rows(key: str, state: dict) -> list[dict]:
                  "Ore mined, CaO/P₂O₅": pct(links[(f"mine.{m}", f"raw.{m}")]["ratio"])} for m in state["mines"]]
     if key in ("extraction", "screening"):
         return [{"Mine": site[m], "Status": status(v), "Into raw stock today": kt(v["t"]),
-                 "Capacity per day": kt(v["capacity"]), "Load": f"{v['t'] / v['capacity']:.0%}"}
+                 "Capacity per day": kt(v["capacity"]), "Load": share(v["t"], v["capacity"])}
                 for m, v in state["mines"].items()]
     if key == "raw_stock":
         return [{"Mine": site[m], "Stock": kt(v["t"]), "Capacity": kt(v["capacity"]),
-                 "Full": f"{v['t'] / v['capacity']:.0%}", "P₂O₅ %": pct(v["P2O5"]), "CaO/P₂O₅": pct(v["ratio"])}
+                 "Full": share(v["t"], v["capacity"]), "P₂O₅ %": pct(v["P2O5"]), "CaO/P₂O₅": pct(v["ratio"])}
                 for m, v in state["raw"].items()]
     if key == "washing":
         return [{"Plant": site[p], "Status": status(v), "Fed today": kt(v["t"]), "Capacity per day": kt(v["capacity"]),
@@ -72,7 +89,7 @@ def now_rows(key: str, state: dict) -> list[dict]:
     if key == "drying":
         d = state["dryers"]
         return [{"Status": status(d), "Dried today": kt(d["t"]), "Capacity per day": kt(d["capacity"]),
-                 "Load": f"{d['t'] / d['capacity']:.0%}"}]
+                 "Load": share(d["t"], d["capacity"])}]
     if key == "blending":
         return [{"Leaving the head tanks by": c.capitalize(), "Tonnes today": kt(links[("treated", c)]["t"]),
                  "P₂O₅ %": pct(links[("treated", c)]["P2O5"]), "CaO/P₂O₅": pct(links[("treated", c)]["ratio"]),
@@ -113,7 +130,7 @@ def parameters(agent, params) -> None:
         with cols[i % 2]:
             st.slider(label, low, high, float(row["value"]), step=step, format=fmt,
                       key=f"param.{id}", on_change=lambda id=id: set_override(id, st.session_state[f"param.{id}"]),
-                      help=f"Default {default_params()[id]:g}. Allowed from {low:g} to {high:g}.")
+                      help=f"Default {default_params()[id]:g}. Allowed from {low:g} to {high:g}." + EXTRA_HELP.get(id, ""))
             mark = "⚠ " if row["label"] == "Assumed" else ""
             changed = " **Changed.**" if id in overrides() else ""
             st.caption(f"{mark}**{row['label']}**: {row['source']}{changed}")
@@ -141,8 +158,11 @@ def try_alone(key: str, agent) -> None:
         return
     st.markdown(subscripts(result["summary"]).replace("\n", "  \n"))
     st.dataframe(pd.DataFrame(result["table"]), hide_index=True)
+    checked = BALANCE_CHECKED.get(key)
+    if checked is None:
+        return
     if result["balance_ok"]:
-        st.success("Balance closed ✓ Every tonne and every element in comes out.")
+        st.success(f"Balance closed ✓ {checked}")
     else:
         st.error("Balance not closed: the run was refused.")
 

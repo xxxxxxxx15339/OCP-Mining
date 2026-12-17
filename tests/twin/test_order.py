@@ -1,10 +1,14 @@
+import math
 import time
 
 import pytest
 
+from twin.constants import CS_MARGIN
 from twin.params import load
 from twin.planner.order import answer
 from twin.planner.yearly import solve_year
+from twin.policies import CoordinatorWithMargin
+from twin.run import simulate
 
 
 @pytest.fixture(scope="module")
@@ -75,3 +79,20 @@ def test_answer_is_fast(p):
     start = time.perf_counter()
     answer(p, 3.06)
     assert time.perf_counter() - start < 5
+
+
+def test_the_accepted_lowest_offer_delivers_every_tonne(p):
+    a = answer(p, 2.95)
+    assert a.proposed_ceiling == pytest.approx(math.ceil(round((a.counter_ceiling + CS_MARGIN) * 100, 6)) / 100)
+    run = simulate("normal", CoordinatorWithMargin(counter_offers=False), days=14,
+                   ceiling_changes=((0, "A", a.proposed_ceiling), (0, "B", 3.12)))
+    assert run.summary()["missing_t"] == 0
+
+
+def test_a_one_step_offer_is_proposed_as_it_is(a306):
+    assert a306.proposed_ceiling == a306.counter_ceiling
+
+
+def test_a_chosen_model_reaches_the_order(p, a306):
+    lower = answer(p, 3.06, models={"washing": "table with lower recovery"})
+    assert lower.plan.total > a306.plan.total + 1

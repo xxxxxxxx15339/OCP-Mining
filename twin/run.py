@@ -208,7 +208,7 @@ def simulate(
     ceiling_changes: ((day, client, ceiling), ...); day 0 entries replace the starting ceiling."""
     sc = SCENARIOS[scenario] if isinstance(scenario, str) else scenario
     base = load().with_overrides(overrides or {})
-    ceilings = {j: sc.ceiling for j in ACID}
+    ceilings = {j: sc.start_ceiling(base) for j in ACID}
     for day, client, ceiling in ceiling_changes:
         if day == 0:
             ceilings[client] = ceiling

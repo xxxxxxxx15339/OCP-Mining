@@ -1,4 +1,4 @@
-"""The rolling coordinator: a 28-day mixed-integer plan, remade every week (spec 6.3).
+"""The rolling coordinator: a 28-day mixed-integer plan, remade every 2 days (spec 6.3).
 
 The planner reads the world's real stocks, their chemistry, what travels, the reach, the
 ceilings and the outages. Yields, gains, costs, prices and demand come only from `params`.
@@ -66,22 +66,30 @@ def solve_rolling(
     lengths = tuple(buckets) if buckets is not None else calendar_buckets(world.day)
     net = _network(world, params)
     hz = _horizon(world, params, net, lengths, ceilings, margin)
-    notes = []
     for with_shipped, mine_minimum in ((True, True), (False, True), (False, False)):
         hz.with_shipped, hz.mine_minimum = with_shipped, mine_minimum
         model, cols = build(net, params, hz)
         found = _solve(model, world.day)
         if found.status != INFEASIBLE:
             break
-        notes.append("tonnes already shipped this week left out" if with_shipped else "mine minimum rates dropped")
     else:
         raise RuntimeError(f"rolling plan on day {world.day}: no feasible plan ({found.message})")
     x = np.where(found.x < 1e-9, 0.0, found.x)
     result = _read(world, params, net, hz, model, cols, x, lengths)
     result.objective = float(found.fun) * KT
+    # The week's Cs always counts the tonnes already shipped. When they put the ceiling out of
+    # reach, the planned tonnes alone keep it and the plan declares the week above it.
+    above, notes = {}, []
+    if not hz.with_shipped:
+        week = hz.weeks[0]
+        above = {j: cs for j in ACID if (cs := result.cs.get((j, week), -np.inf)) > ceilings[j]}
+        notes = [
+            f"{SITE_NAMES[j]} above the Cs ceiling this week, by the tonnes already shipped" for j in above
+        ] or ["this week's P2O5 floor and MgO kept on the planned tonnes only"]
+        notes += ["mine minimum rates dropped"] if not hz.mine_minimum else []
     timed_out = ["Solver time limit reached"] if found.status == TIME_LIMIT_REACHED else []
     result.limits = notes + timed_out + result.limits
-    result.raw |= {"status": int(found.status), "notes": notes}
+    result.raw |= {"status": int(found.status), "notes": notes, "above_ceiling": above}
     result.seconds = time.perf_counter() - started
     return result
 
@@ -182,6 +190,8 @@ def _horizon(world, params, net, lengths, ceilings, margin) -> Horizon:
         t = sum(tt for _, tt in parts)
         chem_t = sum((lot.chem * tt for lot, tt in parts), np.zeros(7))
         shipped[j] = (t / KT, chem_t / KT)
+    start = world.start  # the planner's own targets
+    jorf_target = {j: float(unit(j, chem[None, :])[0]) * t / KT for j, (t, chem) in start.jorf.items()}
     raw_piles = world.agents["raw_stock"].piles
     raw0 = np.array([[raw_piles[(m, f)].tonnes() / KT for f in FAMILIES] for m in MINES])
     treated0 = np.array([world.treated[k].tonnes() / KT for k in net.classes[:N_TREATED]])
@@ -191,6 +201,9 @@ def _horizon(world, params, net, lengths, ceilings, margin) -> Horizon:
         raw0=raw0,
         treated0=treated0,
         jorf0=jorf0,
+        raw_target=np.array([[start.raw[(m, f)] / KT for f in FAMILIES] for m in MINES]),
+        treated_target=start.treated / KT,
+        jorf_target=jorf_target,
         transit=transit,
         transit_end=transit_end,
         reach=np.array([[world.reach[(m, f)] / KT for f in FAMILIES] for m in MINES]),
@@ -263,7 +276,8 @@ def _copy(day: DayOrders) -> DayOrders:
 
 
 def _weekly_chemistry(net, hz, s_total) -> dict:
-    """(client, week) -> (chemistry, kt) of everything shipped that week, done and planned."""
+    """(client, week) -> (chemistry, kt) of everything shipped that week, done and planned,
+    whether or not the plan's rows could count the tonnes already shipped."""
     out = {}
     for w in sorted(set(hz.weeks)):
         buckets = [b for b, ww in enumerate(hz.weeks) if ww == w]
@@ -271,7 +285,7 @@ def _weekly_chemistry(net, hz, s_total) -> dict:
             targets = [ti for ti, (jj, _) in enumerate(TARGETS) if jj == j]
             per_class = s_total[:, :, targets][..., buckets].sum(axis=(1, 2, 3))
             t, chem_t = per_class.sum(), per_class @ net.chem
-            if w == hz.weeks[0] and hz.with_shipped:
+            if w == hz.weeks[0]:
                 t, chem_t = t + hz.shipped[j][0], chem_t + hz.shipped[j][1]
             out[(j, w)] = (chem_t / t if t > 0 else np.zeros(7), float(t))
     return out
@@ -365,5 +379,5 @@ def _limits(net, hz, cols, x, s_total, missing, cs, raw) -> list[str]:
         if missing[j] > 0:
             out.append(f"Missing tonnes for {SITE_NAMES[j]}")
     if raw["stock_shortfall_t"]:
-        out.append("Stocks below their level at the start of the plan")
+        out.append("Stocks below their level at the start of the run")
     return out

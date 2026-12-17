@@ -124,8 +124,8 @@ def test_weekly_cs_and_noise(p):
     c = create("client", p, rng())
     chem = p.base_chem("BT")
     assert c.weekly_cs("A", chem) == predict_cs(chem, p)
-    q = p.with_overrides({"client.noise": 0, "client.hidden": 0.03})
-    assert create("client", q, rng()).measure(1, "A", 3.1) == pytest.approx(3.13)
+    q = p.with_overrides({"client.noise": 0.001, "client.hidden": 0.03})  # the lowest noise allowed
+    assert create("client", q, rng()).measure(1, "A", 3.1) == pytest.approx(3.13, abs=0.004)
     values = [c.measure(w, "A", 3.1) - 3.1 for w in range(4000)]
     assert np.std(values) == pytest.approx(0.013, rel=0.10)
     assert np.corrcoef(values[:-1], values[1:])[0, 1] == pytest.approx(0.85, abs=0.05)

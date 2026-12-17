@@ -21,6 +21,11 @@ def check_plan(result, network: Network, world, params: Params, ceilings: dict[s
     return _Check(result, network, world, params, ceilings).run()
 
 
+def _mean(entry):
+    """Chemistry of [tonnes, chemistry x tonnes], None below 1 t."""
+    return entry[1] / entry[0] if entry and entry[0] > 1.0 else None
+
+
 def _over(used: float, limit: float) -> bool:
     return used > limit + 1.0 + 1e-6 * abs(limit)  # 1 t and solver rounding
 
@@ -30,7 +35,8 @@ class _Check:
         self.orders = result.orders
         self.missing = result.raw.get("missing_daily", result.missing)  # over the single days
         self.net, self.world, self.p, self.ceilings = network, world, params, ceilings
-        self.with_shipped = result.raw.get("with_shipped", True)
+        self.with_shipped = result.raw.get("with_shipped", True)  # False: floor and MgO on planned tonnes
+        self.declared = result.raw.get("above_ceiling", {})  # clients the plan says are above this week
         lengths = result.raw.get("buckets", (1,) * len(self.orders))
         self.daily = next((i for i, n in enumerate(lengths) if n != 1), len(lengths))  # days in single-day buckets
         self.start = world.day
@@ -186,33 +192,51 @@ class _Check:
                     reach[(m, f)] = min(reach[(m, f)] + per, self.world.reach_start[(m, f)])
 
     def check_weeks(self) -> None:
+        """Floor and ceiling per client and calendar week. The ceiling always counts the tonnes
+        already shipped this week: above it is a fault unless the plan declares it, and then the
+        planned tonnes alone must keep it."""
         index = {k: i for i, k in enumerate(self.net.classes)}
-        weeks: dict[tuple[str, int], list] = {}
-        if self.with_shipped and self.start % 7:  # the week already started
-            for j in CLIENTS:
-                for lot, t in self.world.shipped_week[j]:
-                    entry = weeks.setdefault((j, self.start // 7), [0.0, np.zeros(7)])
-                    entry[0] += t
-                    entry[1] = entry[1] + lot.chem * t
+        planned: dict[tuple[str, int], list] = {}
         for t, orders in enumerate(self.orders):
             week = (self.start + t) // 7
             for (cls, _, j), tonnes in orders.ship.items():
-                entry = weeks.setdefault((j, week), [0.0, np.zeros(7)])
+                entry = planned.setdefault((j, week), [0.0, np.zeros(7)])
                 entry[0] += tonnes
                 entry[1] = entry[1] + self.net.chem[index[cls]] * tonnes
-        for (j, week), (tonnes, chem_t) in sorted(weeks.items()):
+        whole = {k: list(v) for k, v in planned.items()}
+        if self.start % 7:  # the week already started
+            for j in CLIENTS:
+                for lot, t in self.world.shipped_week[j]:
+                    entry = whole.setdefault((j, self.start // 7), [0.0, np.zeros(7)])
+                    entry[0] += t
+                    entry[1] = entry[1] + lot.chem * t
+        for (j, week), (tonnes, chem_t) in sorted(whole.items()):
             if tonnes <= 1.0:
                 continue
             chem = chem_t / tonnes
-            if chem[0] < self.net.floor[j] - 1e-6:
-                self.flag("floor", j, week * 7, f"{SITE_NAMES[j]} P2O5 floor broken in week {week}: {chem[0]:.2f}%")
-            if j in ACID_CLIENTS:
-                cs = predict_cs(chem, self.p)
+            first = week == self.start // 7
+            floor_chem = chem if self.with_shipped or not first else _mean(planned.get((j, week)))
+            if floor_chem is not None and floor_chem[0] < self.net.floor[j] - 1e-6:
+                self.flag("floor", j, week * 7, f"{SITE_NAMES[j]} P2O5 floor broken in week {week}: {floor_chem[0]:.2f}%")
+            if j not in ACID_CLIENTS:
+                continue
+            cs = predict_cs(chem, self.p)
+            if cs <= self.ceilings[j] + CS_TOLERANCE:
+                continue
+            if first and j in self.declared:
+                alone = _mean(planned.get((j, week)))
+                cs = predict_cs(alone, self.p) if alone is not None else -np.inf
                 if cs > self.ceilings[j] + CS_TOLERANCE:
                     self.flag(
                         "ceiling", f"{j} {week}", week * 7,
-                        f"{SITE_NAMES[j]} Cs ceiling broken in week {week}: {cs:.4f} above {self.ceilings[j]:.3f}",
+                        f"{SITE_NAMES[j]} Cs ceiling broken by the planned tonnes in week {week}: "
+                        f"{cs:.4f} above {self.ceilings[j]:.3f}",
                     )
+            else:
+                self.flag(
+                    "ceiling", f"{j} {week}", week * 7,
+                    f"{SITE_NAMES[j]} Cs ceiling broken in week {week}: {cs:.4f} above {self.ceilings[j]:.3f}",
+                )
 
     def check_jorf(self) -> None:
         """Replay each Jorf stock day by day; over the single days, the ones carried out, it may

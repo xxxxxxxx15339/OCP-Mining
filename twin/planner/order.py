@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, replace
 
 from twin.chemistry import cs_formula, max_ratio
+from twin.constants import CS_MARGIN
 from twin.params import Params
-from twin.planner.network import Network, build_network
+from twin.planner.network import Network, build_network, make_agents
 from twin.planner.yearly import YearPlan, fixed_recipe_year, solve_net
 
 PHIS = (0.25, 0.42, 1.0)
@@ -28,7 +30,8 @@ class OrderAnswer:
     needs_ratio: float  # highest CaO/P2O5 that stays under the ceiling
     plan: YearPlan | None
     counter: YearPlan | None
-    counter_ceiling: float | None
+    counter_ceiling: float | None  # one step up, or the lowest Cs that delivers every tonne
+    proposed_ceiling: float | None  # the ceiling to propose: room for the coordinator's margin above the lowest
     saving_t: float  # $ per t of P2O5, counter-offer against plan; 0 when there is no plan
     saving_year: float  # $ per year
     extra_acid_t: float  # extra acid the client uses, t per year
@@ -80,12 +83,13 @@ def other_response(plan: YearPlan | None, p: Params) -> dict[float, float]:
     return {phi: p["client.level"] + phi * (formula - p["client.reference"]) for phi in PHIS}
 
 
-def answer(params: Params, ceiling: float, others: float = 3.12) -> OrderAnswer:
-    net = build_network(params)
+def answer(params: Params, ceiling: float, others: float = 3.12, models: dict[str, str] | None = None) -> OrderAnswer:
+    """models: agent models chosen on the Components page, as in simulate()."""
+    net = build_network(params, make_agents(params, models=models))
     ceilings = {"A": ceiling, "B": others}
     step, min_saving = params["coordinator.counter_step"], params["coordinator.min_saving"]
     plan = solve_net(net, params, ceilings)
-    counter = counter_ceiling = None
+    counter = counter_ceiling = proposed_ceiling = None
     saving_t = saving_year = extra_acid = 0.0
     blocking: list[str] = []
     relaxed = solve_net(net, params, {"A": ceiling + step, "B": others})
@@ -102,6 +106,9 @@ def answer(params: Params, ceiling: float, others: float = 3.12) -> OrderAnswer:
         else:
             counter = solve_net(net, params, {"B": others}, goal="cs_A")
             counter_ceiling = float(counter.cs["A"]) if counter else None
+            if counter_ceiling is not None:
+                # The lowest Cs leaves no room: the coordinator plans CS_MARGIN below the ceiling.
+                proposed_ceiling = math.ceil(round((counter_ceiling + CS_MARGIN) * 100, 6)) / 100
         blocking = _blocking(net, params, ceilings)
     shown = plan or counter
     return OrderAnswer(
@@ -111,6 +118,7 @@ def answer(params: Params, ceiling: float, others: float = 3.12) -> OrderAnswer:
         plan=plan,
         counter=counter,
         counter_ceiling=counter_ceiling,
+        proposed_ceiling=proposed_ceiling if proposed_ceiling is not None else counter_ceiling,
         saving_t=saving_t,
         saving_year=saving_year,
         extra_acid_t=extra_acid,

@@ -1,5 +1,11 @@
 # Mine-to-Chemistry twin: proof of concept
 
+**An internal document.** This file and the platform contain values that come from OCP files. Pages that
+show internal values: Parameters and Components (the parameters), and Chain, Client order and Test bench
+(the ceilings). The synthetic data export leaves internal values out of `parameters.csv` only. Before
+sharing the repository: `twin/data/families.csv` and `twin/data/washing.csv` also come from a provided
+workbook, and these values are in every commit of the history, so a cleaned last version is not enough.
+
 A simulated digital twin of a phosphate chain: three mines of Khouribga, crushing and screening, raw stocks,
 three washing plants, dryers, head tanks, the slurry pipeline and the rail line, and the clients at
 Jorf Lasfar. Every day it moves lots of rock through the chain, keeps their chemistry and their history,
@@ -7,7 +13,8 @@ and computes Cs, the sulfuric acid the clients' plants need per tonne of Pâ‚‚Oâ‚
 day's orders to minimise the total cost, sulfuric acid included, under each client's Cs ceiling.
 
 **The runs are synthetic. Costs are assumptions, not OCP figures.** The platform says so on every page.
-Some parameters are confidential OCP values: see the last section before showing the platform outside the project.
+Some parameters are confidential OCP values: see the first lines and the last section before showing the
+platform outside the project.
 
 ## Start the platform
 
@@ -108,7 +115,11 @@ without authorization. The Parameters page offers the same files as a zip for th
 2. Open Client order and click `Client accepts: run it`; wait for the Chain page (about 25 s).
 3. Click `Reset to defaults` in the sidebar: it puts back the scenario, policy, days, seed and day, and
    clears every parameter, model and ceiling change.
-4. Open Test bench and Lot trace once.
+4. Open Components and choose `Washing plants`: the page then opens on it during the demo (the Deposit
+   page shows internal values). The choice stays after `Reset to defaults`.
+5. Open Test bench and Lot trace once.
+
+Compare policies on 90 days, not on 30: a 30-day run still lives on the good ore of the opening stock.
 
 **The script**
 
@@ -130,10 +141,11 @@ If a run fails or takes too long, stay on Client order and Test bench: they comp
 ## What is assumed, and the limits
 
 - The runs are synthetic, but the model is not: 17 of the 79 parameters come from OCP files or were
-  measured on OCP data. They are marked `confidential` in `twin/data/parameters.csv`, and the Parameters
-  and Components pages show their values. Do not show these two pages outside the project without
-  authorization. The synthetic data export leaves those values out, and its README asks not to share
-  the files outside the project without authorization.
+  measured on OCP data. They are marked `confidential` in `twin/data/parameters.csv`; the Parameters
+  and Components pages show their values, and the Chain, Client order and Test bench pages show the
+  ceilings. Do not show these pages outside the project without authorization. The synthetic data
+  export leaves those values out of `parameters.csv` only, and its README asks not to share the files
+  outside the project without authorization.
 - Costs are assumptions: rock, washing, transport and holding costs are placeholders, and the acid price is
   a public import price. Read differences between plans, not the absolute dollars.
 - 30 of the 79 parameters are labelled `Assumed`; the Parameters page lists them.

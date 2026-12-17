@@ -110,3 +110,27 @@ def test_bad_slider_value_shows_a_message():
     at.selectbox(key="pick.agent").select("washing").run()  # the page goes on working without the value
     assert not at.exception
     assert len(at.slider) > 0
+
+
+@pytest.mark.parametrize("override, agents", [
+    ("extraction.capacity.BA", ("extraction", "screening", "raw_stock")),
+    ("drying.capacity", ("drying",)),
+])
+def test_component_page_with_a_capacity_at_zero(override, agents):
+    at = AppTest.from_file(APP, default_timeout=TIMEOUT)
+    at.session_state["overrides"] = {override: 0.0}
+    at.session_state["policy"] = "Fixed recipe"  # quick: the page, not the planner, is tested here
+    at.run()
+    for agent in agents:
+        open_component(at, agent)
+        assert not at.exception, (agent, at.exception)
+        assert not at.error, (agent, [e.value for e in at.error])
+        assert BANNER in page_text(at)
+        assert any("0%" in str(frame.value.values) for frame in at.dataframe), agent
+
+
+def test_no_balance_line_where_no_balance_is_checked():
+    at = open_component(AppTest.from_file(APP, default_timeout=TIMEOUT).run(), "deposit")
+    at.button(key="try.run").click().run()
+    assert not at.exception
+    assert "Balance closed" not in page_text(at)

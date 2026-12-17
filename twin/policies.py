@@ -11,7 +11,7 @@ from scipy.optimize import linprog
 from twin.agents.base import Target, create, per_day
 from twin.agents.washing import ROUTING
 from twin.chemistry import acid_coefficients, ceiling_on_formula, max_ratio, predict_cs
-from twin.constants import CLIENTS, FAMILIES, MINES, PLANTS
+from twin.constants import CLIENTS, CS_MARGIN, FAMILIES, MINES, PLANTS
 from twin.params import Params
 from twin.planner.checker import check_plan
 from twin.planner.rolling import RollingResult, solve_rolling
@@ -25,6 +25,7 @@ NEXT_ROUTE = {"bypass": "LS", "LS": "LF"}
 PREVIOUS_ROUTE = {"LS": "bypass", "LF": "LS"}
 EASY_DAYS = 7
 SHORT_PENALTY = 1e5  # $ per t not shipped, only when the stock cannot cover the need
+ABOVE_THIS_WEEK = "above ceiling this week"  # tonnes already shipped put this week's ceiling out of reach
 COUNTER_STEPS, COUNTER_HALVINGS = 10, 3  # search for the lowest ceiling that delivers every tonne
 
 
@@ -190,7 +191,7 @@ class LocalRules(Policy):
 
     # (5) plants refill the treated stock to its starting level
     def _plants(self, world: World, params: Params, wash, shipped: float) -> dict:
-        product = max(world.treated_start - (world.treated_tonnes() - shipped), 0.0)
+        product = max(world.start.treated - (world.treated_tonnes() - shipped), 0.0)
         # Daoui and Beni Amir share one washing table, so the yield of a tonne of ore does
         # not depend on how Sidi Chennane ore is split between them.
         unit = self._natural_feed(world, params, wash, 1.0)
@@ -242,7 +243,7 @@ class LocalRules(Policy):
         orders = {}
         for m in MINES:
             for i, f in enumerate(FAMILIES):
-                start = params["raw_stock.start"] * params[f"raw_stock.capacity.{m}"] * 1000 * params.mixes[m][i]
+                start = world.start.raw[(m, f)]
                 taken = sum(t for (mm, _, ff, _), t in feed.items() if (mm, ff) == (m, f))
                 orders[(m, f)] = max(start - (piles[(m, f)].tonnes() - taken), 0.0)
             # a mine knows its own capacity
@@ -342,7 +343,7 @@ def _outlook(params: Params, mix) -> tuple[dict, dict]:
 
 
 class Coordinator(Policy):
-    """The rolling plan: 28 days ahead, remade every week, total cost with acid included."""
+    """The rolling plan: 28 days ahead, remade every 2 days, total cost with acid included."""
 
     name = "Coordinator"
 
@@ -374,7 +375,7 @@ class Coordinator(Policy):
         return Plan(
             day=world.day,
             reason=reason,
-            status="cannot deliver" if short else "meets ceiling",
+            status=_status(short, result),
             orders=result.orders,
             predicted={j: result.cs[(j, first_week)] for j in ACID if (j, first_week) in result.cs},
             cost=cost,
@@ -413,22 +414,28 @@ class Coordinator(Policy):
         delivers_more = missing_after < missing_before - 1.0
         if saving_t < params["coordinator.min_saving"] and not delivers_more:
             return None
-        p2o5_a = other.raw["acid_p2o5_t_by"]["A"]
-        cs_before = _mean_cs(result, "A", asked)
-        extra_acid = (_mean_cs(other, "A", proposed) - cs_before) * p2o5_a
-        saving = saving_t * other.raw["acid_p2o5_t"]
         days = len(result.orders)
-        net = "net of the extra acid" if extra_acid >= 0 else "including the acid saved"
-        parts = []
-        if saving_t > 0:
-            parts.append(f"save ${saving:,.0f} over the next {days} days (${saving_t:.2f} per t of P2O5, {net})")
-        elif saving_t < 0:
-            parts.append(f"cost ${-saving:,.0f} more over the next {days} days (${-saving_t:.2f} per t of P2O5, {net})")
         if delivers_more:
-            parts.append(f"deliver {missing_before - missing_after:,.0f} t more P2O5")
+            # Per-tonne differences would bill the new tonnes at the old price: compare the totals.
+            saving = _total(result) - _total(other)
+            extra_acid = other.raw["acid_t_by"]["A"] - result.raw["acid_t_by"]["A"]
+            more = f"{missing_before - missing_after:,.0f} t more P2O5"
+            money = (
+                f"cost ${-saving:,.0f} more in total over the next {days} days because it delivers {more}"
+                if saving < 0 else f"save ${saving:,.0f} in total over the next {days} days and deliver {more}"
+            )
+        else:
+            p2o5_a = other.raw["acid_p2o5_t_by"]["A"]
+            extra_acid = (_mean_cs(other, "A", proposed) - _mean_cs(result, "A", asked)) * p2o5_a
+            saving = saving_t * other.raw["acid_p2o5_t"]
+            net = "net of the extra acid" if extra_acid >= 0 else "including the acid saved"
+            money = (
+                f"save ${saving:,.0f} over the next {days} days (${saving_t:.2f} per t of P2O5, {net})" if saving_t >= 0
+                else f"cost ${-saving:,.0f} more over the next {days} days (${-saving_t:.2f} per t of P2O5, {net})"
+            )
         acid = f"{extra_acid:,.0f} t more" if extra_acid >= 0 else f"{-extra_acid:,.0f} t less"
         text = (
-            f"Raising Client A's Cs ceiling from {asked:.3f} to {proposed:.3f} would {' and '.join(parts)}; "
+            f"Raising Client A's Cs ceiling from {asked:.3f} to {proposed:.3f} would {money}; "
             f"Client A's plants would use {acid} sulfuric acid."
         )
         return {
@@ -462,19 +469,29 @@ class Coordinator(Policy):
 
 
 class CoordinatorWithMargin(Coordinator):
-    """The same plan, kept 0.010 below each ceiling to absorb week-to-week variation. With a plan
-    every 2 days 0.010 is enough; 0.015 left tonnes missing at the tight ceiling of `tighter`."""
+    """The same plan, kept CS_MARGIN below each ceiling to absorb week-to-week variation."""
 
     name = "Coordinator with margin"
 
     def margin(self, params: Params) -> float:
-        return 0.010
+        return CS_MARGIN
+
+
+def _status(short: bool, result: RollingResult) -> str:
+    if short:
+        return "cannot deliver"
+    return ABOVE_THIS_WEEK if result.raw["above_ceiling"] else "meets ceiling"
+
+
+def _total(result: RollingResult) -> float:
+    """Real cost of the plan, rock and acid, over its horizon."""
+    return result.raw["rock_usd"] + result.raw["acid_usd"]
 
 
 def _per_tonne(result: RollingResult) -> float:
     """Real cost of the plan, rock and acid, per t of P2O5 in acid."""
     p2o5 = result.raw["acid_p2o5_t"]
-    return (result.raw["rock_usd"] + result.raw["acid_usd"]) / p2o5 if p2o5 > 0 else np.inf
+    return _total(result) / p2o5 if p2o5 > 0 else np.inf
 
 
 def _mean_cs(result: RollingResult, client: str, default: float) -> float:

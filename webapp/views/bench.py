@@ -7,7 +7,7 @@ import streamlit as st
 from twin.bench import RESULTS, summarise
 from twin.policies import POLICIES
 from twin.scenarios import SCENARIOS
-from webapp.common import page_header
+from webapp.common import default_params, page_header
 
 POINT = "#257de0"  # categorical slot 1: every policy is a position on the axis, not a colour
 SHORT = {"Fixed recipe": "Fixed<br>recipe", "Local rules": "Local<br>rules", "Coordinator": "Coordinator",
@@ -87,7 +87,8 @@ def chart(results: pd.DataFrame, column: str, title: str, hover: str, tick: str,
     st.plotly_chart(fig, theme="streamlit", width="stretch", key=f"chart.{column}")
 
 
-page_header("Test bench", "Every scenario under every policy, on the same random disturbances. "
+page_header("Test bench", "Every scenario under every policy, with the same ore variation and the same stops "
+            "for every policy; washing variation and train delays follow from each policy's own orders. "
             "The results were computed once and saved; nothing is simulated on this page.")
 if not RESULTS.exists():
     st.warning("No saved results yet. Run `python -m twin.bench --repeats 3 --days 90` from the project folder.",
@@ -102,7 +103,7 @@ st.markdown(f"**{repeats} repeats of {days} days for each cell**, saved {results
 st.info("How to read it: compare the policies along a row. A cheaper policy is not better if it breaks the "
         "ceiling (✕) or leaves tonnes missing (⚠): its saving is paid by the client's acid or by rock not "
         "delivered.", icon=":material/lightbulb:")
-st.caption("Missing tonnes: when no blend can meet the ceiling, the coordinators do not ship above it; they "
+st.caption("Missing tonnes: when no blend can meet the ceiling, the coordinators do not plan to ship above it; they "
            "leave tonnes missing and propose a counter-offer.")
 if (summary.repeats < repeats).any() or len(summary) < len(SCENARIOS) * len(POLICIES):
     st.caption("Some runs stopped with an error and are not in the file: their cells say how many runs were saved.")
@@ -116,6 +117,7 @@ scenario = st.selectbox("Scenario", keys, index=keys.index("normal") if "normal"
 picked = SCENARIOS[scenario]
 st.caption(f"{picked.shows}. Each dot is one repeat (seed), the grey bar is the mean of the {repeats} repeats.")
 steady = not any(change.kind == "ceiling" for change in picked.changes)
+ceiling = picked.start_ceiling(default_params())  # the bench runs with the default parameters
 rows = results[results.scenario == scenario]
 counts = rows.groupby("policy").seed.count()
 notes = [f"{policy}: no saved run in this scenario" for policy in POLICIES if policy not in counts.index]
@@ -125,4 +127,4 @@ if notes:
 columns = st.columns(3, gap="medium")
 for i, (column, title, hover, tick) in enumerate(CHARTS):
     with columns[i % 3]:
-        chart(rows, column, title, hover, tick, picked.ceiling if column == "cs_mean" and steady else None)
+        chart(rows, column, title, hover, tick, ceiling if column == "cs_mean" and steady else None)

@@ -67,7 +67,8 @@ def metrics(state: dict) -> None:
         status, tone = ("week in progress", "off") if above else ("kept so far", "normal")
     cols[1].metric("Ceiling, Client A", f"{ceiling:.3f}", status, delta_color=tone, delta_arrow="off",
                    help="The highest Cs the client accepts, judged on the whole week: it is kept or broken "
-                        "on the last day of each week. Plans above it are never executed.")
+                        "on the last day of each week. The two coordinators never plan to ship above it; "
+                        "the fixed recipe and local rules can.")
     cols[2].metric("Total cost, $/t P₂O₅", f"${totals['cost_usd'] / p2o5:,.0f}" if p2o5 > 0 else "none",
                    help="Rock, washing, transport, holding and sulfuric acid for the day, per t of P₂O₅ "
                         "delivered to the acid plants.")
@@ -146,12 +147,18 @@ st.divider()
 left, right = st.columns(2)
 with left:
     st.markdown("**Weekly Cs against the ceiling**")
+    st.caption("Filled dots: Cs computed from the rock delivered. Open circles: Cs the plants measured. "
+               "A gap that stays shows a change the twin does not know about.")
     fig = go.Figure()
     for (client, name), color in zip((("A", "Client A"), ("B", "Other clients")), SERIES):
         week = run.weeks[run.weeks.client == client]
         x = week.week * 7 + 6
         fig.add_scatter(x=x, y=week.cs, name=name, mode="lines+markers", line={"color": color, "width": 2},
                         marker={"size": 8}, hovertemplate="Day %{x}: Cs %{y:.3f}<extra>" + name + "</extra>")
+        # The plants' measurement: quieter, same colour. A gap that persists is a hidden change.
+        fig.add_scatter(x=x, y=week.measured, name=f"{name}, measured", mode="markers",
+                        marker={"color": color, "size": 8, "symbol": "circle-open", "line": {"width": 2}},
+                        opacity=0.7, hovertemplate="Day %{x}: measured Cs %{y:.3f}<extra>" + name + "</extra>")
         if client == "A":
             fig.add_scatter(x=x, y=week.ceiling, name="Ceiling, Client A", mode="lines", line_shape="hv",
                             line={"color": "gray", "width": 2, "dash": "dash"},

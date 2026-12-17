@@ -24,6 +24,15 @@ TO_TONNES = np.array([1e-2] * 6 + [1e-6])
 
 
 @dataclass
+class StartLevels:
+    """Stocks at the start of the run: the levels the planners refill to."""
+
+    raw: dict[tuple[str, str], float]  # (mine, family) -> t
+    treated: float  # t in the head tanks
+    jorf: dict[str, tuple[float, np.ndarray]]  # client -> t at Jorf and travelling, and their chemistry
+
+
+@dataclass
 class DayOrders:
     mine: dict[tuple[str, str], float] = field(default_factory=dict)
     feed: dict[tuple[str, str, str, str], float] = field(default_factory=dict)  # (mine, plant, family, route)
@@ -129,7 +138,6 @@ class World:
         self.no_refill: set[str] = set()  # families whose new ore is no longer opened
         self.shipped_week: dict[str, list[tuple[Lot, float]]] = {j: [] for j in CLIENTS}
         self.treated_capacity = params["washing.stock_capacity"] * 1000
-        self.treated_start = params["washing.stock_start"] * self.treated_capacity
         share_a = params["client.share_A"]
         self.jorf_capacity = {
             "A": params["client.stock_capacity"] * 1000 * share_a,
@@ -139,6 +147,7 @@ class World:
         for lot in self.agents["raw_stock"].initial_lots:
             self.ledger.register(lot)
         self._start(fixed_recipe_orders(params), share_a)
+        self.start = self._start_levels()
 
     # ----- start: the fixed recipe's normal state -----
     def _start(self, orders: DayOrders, share_a: float) -> None:
@@ -151,7 +160,7 @@ class World:
             made[(plant, f, r)] = made.get((plant, f, r), 0.0) + t * y
         total = sum(made.values())
         for k, t in made.items():
-            tonnes = self.treated_start * t / total
+            tonnes = p["washing.stock_start"] * self.treated_capacity * t / total
             self.treated[k].add(self._start_lot(f"START-TRT-{'-'.join(k)}", k, tonnes, product[k], unit_cost[k]))
         jorf_start = {
             "A": p["client.stock_start"] * 1000 * share_a,
@@ -173,6 +182,17 @@ class World:
                 if t > 0:
                     lot = self._start_lot(f"START-TRANSIT-{j}-{c}", ("tank", "mix", c), t, chem, cost_t)
                     transport._queue.append({"arrival": 0, "corridor": c, "client": j, "lot": lot})
+
+    def _start_levels(self) -> StartLevels:
+        jorf = {}
+        for j in CLIENTS:
+            pile = self.agents["client"].stock[j]
+            parts = [(pile.average(), pile.tonnes())] if pile.tonnes() > 0 else []
+            parts += [(lot.chem, lot.tonnes) for jj, _, _, lot in self.agents["transport"].travelling() if jj == j]
+            tonnes = sum(t for _, t in parts)
+            jorf[j] = (tonnes, sum(chem * t for chem, t in parts) / tonnes if tonnes > 0 else np.zeros(7))
+        raw = {k: pile.tonnes() for k, pile in self.agents["raw_stock"].piles.items()}
+        return StartLevels(raw, self.treated_tonnes(), jorf)
 
     def _start_lot(self, id, where, tonnes, chem, cost_t) -> Lot:
         site, family, route = where

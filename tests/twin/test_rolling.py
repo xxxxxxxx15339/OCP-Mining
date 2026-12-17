@@ -6,10 +6,10 @@ import pytest
 from twin.params import load
 from twin.planner.checker import check_plan
 from twin.planner.rolling import solve_rolling
-from twin.policies import Coordinator
+from twin.policies import Coordinator, CoordinatorWithMargin
 from twin.run import simulate
 from twin.scenarios import Change, Scenario
-from twin.world import World
+from twin.world import World, fixed_recipe_orders
 
 CONSTANT = {"deposit": "constant ore"}
 FAST = Coordinator(counter_offers=False)
@@ -285,3 +285,73 @@ def test_exhausted_families_do_not_stop_the_mines():
             assert mined >= network.min_rate * network.mine_capacity[mine] * (1 - 1e-6), (mine, mined)
     assert result.missing["A"] == pytest.approx(0, abs=1.0)
     assert result.missing["B"] == pytest.approx(0, abs=1.0)
+
+
+def test_client_stocks_recover_after_a_pipeline_stop():
+    run = simulate("pipe_2", CoordinatorWithMargin(counter_offers=False), days=31)
+    jorf = run.states[30]["jorf"]
+    assert jorf["A"]["days"] > 1 and jorf["B"]["days"] > 1, (jorf["A"]["days"], jorf["B"]["days"])
+
+
+@pytest.fixture(scope="module")
+def week_already_above():
+    """Five days of the fixed recipe (about 3.14) leave two days to bring the week under 3.08:
+    out of reach."""
+    params = load()
+    world = World(params)
+    for _ in range(5):
+        world.run_day(fixed_recipe_orders(params))
+    return world, params
+
+
+def test_a_week_already_above_the_ceiling_is_declared(week_already_above):
+    world, params = week_already_above
+    plan = Coordinator(counter_offers=False).plan(world, params, "planning day")
+    assert plan.status == "above ceiling this week"
+    assert plan.predicted["A"] > 3.08 and plan.predicted["B"] > 3.08
+    assert any("Client A above the Cs ceiling this week" in limit for limit in plan.limits), plan.limits
+
+
+def test_the_checker_refuses_an_undeclared_overshoot(week_already_above):
+    world, params = week_already_above
+    ceilings = dict(world.ceilings)
+    result = solve_rolling(world, params, ceilings, buckets=None)
+    network = result.raw["network"]
+    assert set(result.raw["above_ceiling"]) == {"A", "B"}
+    assert check_plan(result, network, world, params, ceilings) == []
+    hidden = copy.copy(result)
+    hidden.raw = {**result.raw, "above_ceiling": {}}
+    problems = check_plan(hidden, network, world, params, ceilings)
+    assert any("cs ceiling broken in week 0" in p.lower() for p in problems), problems
+
+
+def test_a_counter_offer_that_delivers_more_compares_totals():
+    params = load()
+    world = World(params, ceilings={"A": 2.95, "B": 2.95})
+    coordinator = Coordinator()
+    ceilings = dict(world.ceilings)
+    before = coordinator._solve(world, params, ceilings)
+    counter = coordinator._counter(world, params, ceilings, before)
+    after = coordinator._solve(world, params, {**ceilings, "A": counter["ceiling"]})
+
+    def total(result):
+        return result.raw["rock_usd"] + result.raw["acid_usd"]
+
+    more = counter["missing_before"] - counter["missing_after"]
+    assert more > 1000
+    assert counter["saving_usd"] == pytest.approx(total(before) - total(after), rel=1e-6)
+    assert counter["extra_acid_t"] == pytest.approx(after.raw["acid_t_by"]["A"] - before.raw["acid_t_by"]["A"], rel=1e-6)
+    assert counter["saving_usd"] < 0 and counter["extra_acid_t"] > 0
+    assert f"would cost ${-counter['saving_usd']:,.0f} more in total over the next 28 days" in counter["text"]
+    assert f"because it delivers {more:,.0f} t more P2O5" in counter["text"]
+    assert f"use {counter['extra_acid_t']:,.0f} t more sulfuric acid" in counter["text"]
+
+
+def test_the_ceiling_parameter_reaches_the_world():
+    overrides = {"client.ceiling": 3.10}
+    normal = simulate("normal", "Fixed recipe", days=7, overrides=overrides)
+    assert (normal.weeks.ceiling == 3.10).all()
+    tighter = simulate("tighter", "Fixed recipe", days=7, overrides=overrides)  # it has a ceiling of its own
+    assert (tighter.weeks.ceiling == 3.12).all()
+    accepted = simulate("normal", "Fixed recipe", days=7, overrides=overrides, ceiling_changes=both(3.05))
+    assert (accepted.weeks.ceiling == 3.05).all()
