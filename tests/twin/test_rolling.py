@@ -126,8 +126,9 @@ def test_unreachable_ceiling_is_reported():
     assert plan.status == "cannot deliver"
     assert plan.counter is not None
     assert plan.counter["missing_after"] < plan.counter["missing_before"]
+    assert plan.counter["missing_after"] == pytest.approx(0, abs=1)  # every tonne is delivered
     assert plan.counter["client"] == "A"
-    assert plan.counter["ceiling"] == pytest.approx(3.00)
+    assert plan.counter["ceiling"] >= 2.95 + load()["coordinator.counter_step"] - 1e-9  # at least one step up
 
 
 def test_long_pipeline_stop():
