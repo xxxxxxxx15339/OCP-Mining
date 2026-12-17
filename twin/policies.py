@@ -10,13 +10,15 @@ from scipy.optimize import linprog
 
 from twin.agents.base import Target, create, per_day
 from twin.agents.washing import ROUTING
-from twin.chemistry import max_ratio, predict_cs
+from twin.chemistry import acid_coefficients, ceiling_on_formula, max_ratio, predict_cs
 from twin.constants import CLIENTS, FAMILIES, MINES, PLANTS
 from twin.params import Params
 from twin.planner.yearly import fixed_recipe_year
 from twin.world import ACID, DayOrders, World, cap_feed, fixed_recipe_orders
 
-MAX_MGO = 0.6  # max_ratio holds in the lowest sulfate class only
+# The ceiling row uses the lowest sulfate class, which needs MgO strictly below 0.6:
+# at exactly 0.6 OCP's formula already uses the next class. An LP has no strict "<".
+MAX_MGO = 0.6 - 1e-6
 NEXT_ROUTE = {"bypass": "LS", "LS": "LF"}
 PREVIOUS_ROUTE = {"LS": "bypass", "LF": "LS"}
 EASY_DAYS = 7
@@ -79,13 +81,12 @@ class LocalRules(Policy):
         wash = create("washing", params)
         self._adjust_washing(wash, params)
         targets = self._targets(world, params)
-        mix, tier = self._blend(world, params, wash, targets)
-        ratios = {}
-        for j in ACID:
-            chem = _mix_chem(mix[j])
-            ratios[j] = chem[1] / chem[0] if chem is not None else 0.0
+        limit = {j: ceiling_on_formula(world.ceilings[j], params, params["coordinator.margin"]) for j in ACID}
+        mix, tier = self._blend(world, params, wash, targets, limit)
         self.failed = tier > 1
-        room = tier == 1 and all(ratios[j] < targets[j].max_ratio - 1e-4 for j in ACID)
+        room = tier == 1 and all(
+            (chem := _mix_chem(mix[j])) is None or _formula(chem, params) < limit[j] - 1e-4 for j in ACID
+        )
         self.easy_days = self.easy_days + 1 if room else 0
         orders = DayOrders()
         orders.ship = self._corridors(world, params, mix)
@@ -118,7 +119,7 @@ class LocalRules(Policy):
         return targets
 
     # (2) blending: the cheapest mix of classes in stock that meets the target
-    def _blend(self, world: World, params: Params, wash, targets) -> tuple[dict, int]:
+    def _blend(self, world: World, params: Params, wash, targets, limit) -> tuple[dict, int]:
         classes, stock, chem, cost = [], [], [], []
         for k, pile in world.treated.items():
             t = pile.tonnes(world.day)
@@ -128,8 +129,15 @@ class LocalRules(Policy):
                 chem.append(pile.average())
                 _, y = wash.transform(params.base_chem(k[1]), *k)
                 cost.append((params[f"extraction.cost.{k[1]}"] + wash.unit_cost(k[2])) / y)
+        chem_a = np.array(chem).reshape(-1, 7)
+        a, b, h = acid_coefficients(params)
+        eta = params["client.eta"]
+        # OCP's formula on today's tank chemistry, lowest sulfate class: formula <= limit
+        ceiling_rows = {
+            j: a * chem_a[:, 1] - b * chem_a[:, 3] + (h[0] - eta * limit[j]) * chem_a[:, 0] for j in ACID
+        }
         for tier in (1, 2, 3, 4):
-            x = _solve_blend(np.array(stock), np.array(chem), np.array(cost), targets, tier)
+            x = _solve_blend(np.array(stock), chem_a, np.array(cost), targets, ceiling_rows, tier)
             if x is not None:
                 break
         mix = {
@@ -244,14 +252,14 @@ class LocalRules(Policy):
 
 
 TIER_NOTES = {
-    2: "CaO/P2O5 and MgO targets dropped",
-    3: "CaO/P2O5, MgO and P2O5 floor dropped",
+    2: "Cs ceiling and MgO targets dropped",
+    3: "Cs ceiling, MgO and P2O5 floor dropped",
     4: "not enough rock in stock",
 }
 
 
-def _solve_blend(stock, chem, cost, targets: dict[str, Target], tier: int):
-    """x[class, client] in t. Tier 1: every target; 2: no ratio or MgO; 3: no floor either;
+def _solve_blend(stock, chem, cost, targets: dict[str, Target], ceiling_rows, tier: int):
+    """x[class, client] in t. Tier 1: every target; 2: no ceiling or MgO; 3: no floor either;
     4: ship what the stock allows. None when infeasible."""
     n, m = len(stock), len(CLIENTS)
     if n == 0:
@@ -280,7 +288,7 @@ def _solve_blend(stock, chem, cost, targets: dict[str, Target], tier: int):
         if tier <= 2:
             limits.append(target.min_p2o5 - chem[:, 0])
         if tier == 1 and client in ACID:
-            limits.append(chem[:, 1] - target.max_ratio * chem[:, 0])
+            limits.append(ceiling_rows[client])
             limits.append(chem[:, 2] - target.max_mgo)
         for coef in limits:
             row = np.zeros(nx)
@@ -295,6 +303,12 @@ def _solve_blend(stock, chem, cost, targets: dict[str, Target], tier: int):
     if result.status != 0:
         return None
     return result.x[: n * m].reshape(m, n).T
+
+
+def _formula(chem, params: Params) -> float:
+    """OCP's formula in the lowest sulfate class."""
+    a, b, h = acid_coefficients(params)
+    return (a * chem[1] - b * chem[3] + h[0] * chem[0]) / (params["client.eta"] * chem[0])
 
 
 def _mix_chem(parts):

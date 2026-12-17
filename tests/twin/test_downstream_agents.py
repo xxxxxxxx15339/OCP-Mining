@@ -192,3 +192,30 @@ def test_every_agent_can_be_tried_alone(p, key):
     assert result["summary"] and result["table"] and result["balance_ok"] is True
     assert "nan" not in str(result).lower()
     assert a.offer(0, {}) is not None
+
+
+def step_change(alert, before=6, after=8, shift=0.03):
+    """Clean step: no noise, the miss jumps from 0 to shift."""
+    fired = [alert.update(3.1, 3.1) for _ in range(before)]
+    fired += [alert.update(3.1 + shift, 3.1) for _ in range(after)]
+    return fired
+
+
+def test_correction_starts_at_the_change():
+    a = Alert()
+    fired = step_change(a, after=0)
+    while not any(fired):
+        fired.append(a.update(3.13, 3.1))
+    a.update(3.13, 3.1)  # the week after the alarm, when the correction is applied
+    assert a.correction() == pytest.approx(0.03)
+
+
+def test_rebase_moves_the_stored_misses():
+    a = Alert()
+    fired = step_change(a, after=3)
+    assert any(fired)
+    a.rebase(0.03)
+    later = [a.update(3.13, 3.1 + 0.03) for _ in range(6)]
+    assert not any(later)
+    assert a.up == 0 and a.down == 0
+    assert a.correction() == pytest.approx(0.0, abs=1e-12)

@@ -71,6 +71,7 @@ class _Loop:
             j: Alert(planner["client.noise"], planner["client.noise_persistence"]) for j in ACID
         }
         self.corrections: dict[int, list[str]] = {}  # day -> clients whose alarm is due
+        self.corrected = False  # a correction was made at the end of yesterday
         self.week_rows: list[dict] = []
 
     def apply_changes(self, day: int) -> list[str]:
@@ -87,8 +88,8 @@ class _Loop:
             if when == day:
                 world.ceilings[client] = ceiling
                 reasons.append("ceiling")
-        if day in self.corrections:
-            self._correct(day, self.corrections.pop(day))
+        if self.corrected:
+            self.corrected = False
             reasons.append("correction")
         return reasons
 
@@ -137,6 +138,9 @@ class _Loop:
         old = self.planner["client.level"]
         new = float(np.clip(old + delta, table.at["client.level", "min"], table.at["client.level", "max"]))
         self.planner = self.planner.with_overrides({"client.level": new})
+        for alert in self.alerts.values():  # their misses were measured against the old level
+            alert.rebase(new - old)
+        self.corrected = True
         self.world.ledger.event(
             day, "client", "correction",
             f"Planner's Cs level moved from {old:.3f} to {new:.3f} after the alert for {', '.join(clients)}",
@@ -172,6 +176,9 @@ class _Loop:
                 text = world.agents["investigator"].report(day, j, world.ledger, recent)
                 world.ledger.event(day, "client", "alert", text, client=j)
                 self.corrections.setdefault(day + WEEK, []).append(j)
+        # Due corrections come after this week's results, so they include the week after the alarm.
+        if day in self.corrections:
+            self._correct(day, self.corrections.pop(day))
 
 
 def simulate(

@@ -110,6 +110,8 @@ class Alert:
         self.direction: str | None = None  # side of the last alarm
         self._last: float | None = None
         self._misses: list[float] = []
+        self._left_zero = {"up": 0, "down": 0}  # week index where each running sum last left zero
+        self._change = 0  # week index where the change behind the last alarm began
 
     def update(self, measured: float, predicted: float) -> bool:
         if np.isnan(measured) or np.isnan(predicted):
@@ -121,14 +123,29 @@ class Alert:
             surprise = (miss - self.rho * self._last) / (self.sd * np.sqrt(1 - self.rho**2))
         self._last = miss
         self._misses.append(miss)
-        self.up = max(0.0, self.up + surprise - self.allowance)
-        self.down = max(0.0, self.down - surprise - self.allowance)
+        week = len(self._misses) - 1
+        for side, value in (("up", surprise), ("down", -surprise)):
+            before = getattr(self, side)
+            after = max(0.0, before + value - self.allowance)
+            if before == 0.0 and after > 0.0:
+                self._left_zero[side] = week
+            setattr(self, side, after)
         if self.up > self.threshold or self.down > self.threshold:
             self.direction = "up" if self.up > self.threshold else "down"
+            self._change = self._left_zero[self.direction]
             self.up = self.down = 0.0
             return True
         return False
 
     def correction(self) -> float:
-        recent = self._misses[-4:]
+        """Mean miss since the change behind the last alarm began (the week its running sum
+        left zero), up to now, at most the last 4 weeks."""
+        start = max(self._change, len(self._misses) - 4)
+        recent = self._misses[start:]
         return float(np.mean(recent)) if recent else 0.0
+
+    def rebase(self, delta: float) -> None:
+        """The prediction moved by delta: stored misses now refer to the new level."""
+        self._misses = [m - delta for m in self._misses]
+        if self._last is not None:
+            self._last -= delta

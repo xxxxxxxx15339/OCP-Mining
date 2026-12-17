@@ -112,3 +112,12 @@ def test_every_scenario_runs(key):
     run = simulate(key, days=21)
     assert len(run.days) == 21
     assert len(run.states) == 21
+
+
+def test_local_rules_meet_the_ceiling_with_steady_ore():
+    run = simulate(
+        "normal", policy="Local rules", days=90, models=CONSTANT,
+        overrides={"washing.variation": 0},
+    )
+    later = run.weeks[run.weeks.week > 1]
+    assert not later.above.any(), later[later.above][["week", "client", "cs"]]
