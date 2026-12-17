@@ -10,6 +10,7 @@ import pandas as pd
 from twin.agents.client import Alert
 from twin.chemistry import predict_cs
 from twin.constants import FAMILIES, MINES
+from twin.layout import Layout, default_layout
 from twin.ledger import Ledger
 from twin.lot import blend
 from twin.params import Params, load
@@ -45,7 +46,8 @@ class Run:
     states: list[dict] = field(repr=False)
     plans: list[Plan] = field(repr=False)
     ledger: Ledger = field(repr=False)
-    params: Params = field(repr=False)  # defaults plus the run's overrides
+    params: Params = field(repr=False)  # defaults, the layout and the run's overrides
+    layout: Layout = field(repr=False)
 
     def summary(self) -> dict:
         fed = sum(pl["t"] for s in self.states for pl in s["plants"].values())
@@ -207,11 +209,14 @@ def simulate(
     ceiling_changes=(),
     models: dict | None = None,
     on_day=None,
+    layout: Layout | None = None,
 ) -> Run:
     """policy: a name from POLICIES or a Policy object.
-    ceiling_changes: ((day, client, ceiling), ...); day 0 entries replace the starting ceiling."""
+    ceiling_changes: ((day, client, ceiling), ...); day 0 entries replace the starting ceiling.
+    layout: sources, lines, tanks and clients; None is the starting one, which changes no parameter."""
     sc = SCENARIOS[scenario] if isinstance(scenario, str) else scenario
-    base = load().with_overrides(overrides or {})
+    layout = layout or default_layout()
+    base = layout.apply(load()).with_overrides(overrides or {})
     ceilings = {j: sc.start_ceiling(base) for j in ACID}
     for day, client, ceiling in ceiling_changes:
         if day == 0:
@@ -255,4 +260,5 @@ def simulate(
         plans=plans,
         ledger=world.ledger,
         params=base,
+        layout=layout,
     )

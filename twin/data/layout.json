@@ -1,0 +1,37 @@
+{
+  "note": "Starting configuration, after OCP's screen 'Vue globale supply chain'. Names: OCP's screen. Weights, mixes, consumptions and Cs gaps: assumed; together they give the mixes, the demand and Client A's share of the other data files.",
+  "families": ["THT", "HTN-HTM", "MT", "BTR", "BT", "TBT"],
+  "sources": [
+    {"mine": "SC", "name": "SC1 T1", "weight": 30, "mix": [0.05, 0.16, 0.26, 0.24, 0.22, 0.07]},
+    {"mine": "SC", "name": "SC1 T2", "weight": 25, "mix": [0.04, 0.13, 0.24, 0.24, 0.26, 0.09]},
+    {"mine": "SC", "name": "SC2 T1", "weight": 25, "mix": [0.02, 0.08, 0.20, 0.24, 0.32, 0.14]},
+    {"mine": "SC", "name": "SC2 T2", "weight": 20, "mix": [0.0, 0.0475, 0.16, 0.24, 0.345, 0.2075]},
+    {"mine": "BA", "name": "TSM1", "weight": 60, "mix": [0.015, 0.09, 0.21, 0.25, 0.30, 0.135]},
+    {"mine": "BA", "name": "TSM2", "weight": 40, "mix": [0.0025, 0.04, 0.135, 0.225, 0.375, 0.2225]},
+    {"mine": "MEA", "name": "MLIKAT T1", "weight": 30, "mix": [0.08, 0.20, 0.29, 0.23, 0.16, 0.04]},
+    {"mine": "MEA", "name": "MLIKAT T2", "weight": 25, "mix": [0.06, 0.17, 0.27, 0.24, 0.20, 0.06]},
+    {"mine": "MEA", "name": "ZC TS", "weight": 25, "mix": [0.03, 0.12, 0.25, 0.25, 0.26, 0.09]},
+    {"mine": "MEA", "name": "ZC TN", "weight": 20, "mix": [0.0175, 0.0875, 0.215, 0.2425, 0.285, 0.1525]},
+    {"mine": "DA", "name": "T1", "weight": 100, "mix": [0.03, 0.11, 0.22, 0.24, 0.28, 0.12]}
+  ],
+  "lines": [
+    {"plant": "Daoui", "name": "", "families": ["THT", "HTN-HTM", "MT", "BTR", "BT", "TBT"], "head_tanks": 1, "terminal_tanks": 2},
+    {"plant": "BeniAmir", "name": "", "families": ["THT", "HTN-HTM", "MT", "BTR", "BT", "TBT"], "head_tanks": 1, "terminal_tanks": 2},
+    {"plant": "MEA", "name": "LG", "families": ["BTR", "BT", "TBT"], "head_tanks": 1, "terminal_tanks": 2},
+    {"plant": "MEA", "name": "HG", "families": ["THT", "HTN-HTM", "MT"], "head_tanks": 1, "terminal_tanks": 2}
+  ],
+  "clients": [
+    {"name": "AB", "demand_kt": 458.82, "cs_gap": 0.012, "negotiating": false},
+    {"name": "CD", "demand_kt": 458.82, "cs_gap": 0.008, "negotiating": false},
+    {"name": "XY", "demand_kt": 509.80, "cs_gap": 0.006, "negotiating": false},
+    {"name": "ZU", "demand_kt": 458.82, "cs_gap": -0.004, "negotiating": false},
+    {"name": "E", "demand_kt": 305.88, "cs_gap": 0.015, "negotiating": false},
+    {"name": "PMP", "demand_kt": 407.84, "cs_gap": -0.010, "negotiating": false},
+    {"name": "IMACID", "demand_kt": 458.82, "cs_gap": -0.012, "negotiating": false},
+    {"name": "JFC 1", "demand_kt": 407.84, "cs_gap": 0.005, "negotiating": true},
+    {"name": "JFC 2", "demand_kt": 407.84, "cs_gap": -0.003, "negotiating": true},
+    {"name": "JFC 3", "demand_kt": 407.84, "cs_gap": 0.0, "negotiating": true},
+    {"name": "JFC 4", "demand_kt": 407.84, "cs_gap": -0.004, "negotiating": true},
+    {"name": "JFC 5", "demand_kt": 407.84, "cs_gap": 0.002, "negotiating": true}
+  ]
+}

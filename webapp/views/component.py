@@ -8,6 +8,7 @@ import streamlit as st
 import twin.agents  # noqa: F401  (registers every agent model)
 from twin.agents.base import MODELS, create
 from twin.constants import SITE_NAMES
+from twin.layout import SET_BY_LAYOUT
 from twin.scenarios import SCENARIOS
 from webapp.common import (
     chosen_models,
@@ -115,7 +116,10 @@ def slider_format(low: float, high: float) -> tuple[float, str]:
 
 
 def parameters(agent, params) -> None:
-    ids = agent.parameter_ids()
+    ids = [id for id in agent.parameter_ids() if id not in SET_BY_LAYOUT]
+    if len(ids) < len(agent.parameter_ids()):
+        names = [plain(params.table.at[id, "name"]) for id in agent.parameter_ids() if id in SET_BY_LAYOUT]
+        st.caption(f"Set on the page Configure the chain: {', '.join(names).lower()}.")
     if not ids:
         st.caption("This agent has no parameters.")
         return

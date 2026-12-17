@@ -11,6 +11,7 @@ from collections import OrderedDict
 import pandas as pd
 import streamlit as st
 
+from twin.layout import Layout, default_layout, forget_layout, load_layout, save_layout
 from twin.params import Params, load
 from twin.policies import ABOVE_THIS_WEEK, POLICIES, Plan
 from twin.run import Run, simulate
@@ -49,9 +50,28 @@ def overrides() -> dict[str, float]:
     return st.session_state.setdefault("overrides", {})
 
 
+def current_layout() -> Layout:
+    """Sources, lines, tanks and clients in use: the saved configuration, or the starting one."""
+    if "layout" not in st.session_state:
+        st.session_state["layout"], problem = load_layout()
+        if problem:
+            st.warning(problem, icon=":material/settings_backup_restore:")
+    return st.session_state["layout"]
+
+
+def use_layout(layout: Layout) -> None:
+    """Use this configuration on every page, and keep it for the next start of the platform."""
+    if layout == default_layout():
+        forget_layout()
+    else:
+        save_layout(layout)
+    st.session_state["layout"] = layout
+
+
 def current_params() -> Params:
-    """Defaults plus the overrides. A value the engine refuses is shown, then dropped."""
-    params = default_params()
+    """Defaults, the configuration of the chain, then the overrides. A value the engine refuses is
+    shown, then dropped."""
+    params = current_layout().apply(default_params())
     for id, value in list(overrides().items()):
         try:
             params = params.with_overrides({id: value})
@@ -147,7 +167,8 @@ def get_run(scenario: str, policy: str, days: int, seed: int) -> Run:
     or simulated now with a progress bar."""
     params = current_params()
     applied = {id: params[id] for id in overrides()}
-    key = (scenario, policy, days, seed, tuple(sorted(applied.items())),
+    layout = current_layout()
+    key = (scenario, policy, days, seed, layout, tuple(sorted(applied.items())),
            tuple(sorted(ceiling_changes())), tuple(sorted(chosen_models().items())))
     store = _run_store()
     if key in store:
@@ -160,7 +181,7 @@ def get_run(scenario: str, policy: str, days: int, seed: int) -> Run:
 
     try:
         run = simulate(scenario, policy, days, seed, applied, tuple(ceiling_changes()),
-                       chosen_models() or None, on_day)
+                       chosen_models() or None, on_day, layout)
     except (ValueError, RuntimeError, ArithmeticError) as error:
         bar.empty()
         st.error(f"The run stopped: {error}", icon=":material/error:")

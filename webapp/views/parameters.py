@@ -8,6 +8,7 @@ from twin.export import export_zip
 from webapp.common import (
     ceiling_changes,
     chosen_models,
+    current_layout,
     current_params,
     default_params,
     get_run,
@@ -79,7 +80,7 @@ st.markdown("The days, weeks, flows, lots, events and parameters of the run chos
 st.caption(":material/lock: For internal use only: confidential values are left out of parameters.csv, but the "
            "weekly ceilings, predicted Cs and corrections still reveal some. Do not share outside the project "
            "without authorization.")
-settings = (scenario, policy, days, seed, tuple(sorted(overrides().items())), tuple(ceiling_changes()),
+settings = (scenario, policy, days, seed, current_layout(), tuple(sorted(overrides().items())), tuple(ceiling_changes()),
             tuple(sorted(chosen_models().items())))
 if st.button("Prepare the data", key="params.prepare", icon=":material/folder_zip:"):
     run = get_run(scenario, policy, days, seed)
