@@ -12,7 +12,7 @@ from dataclasses import dataclass, field, replace
 
 import numpy as np
 
-from twin.constants import ELEMENTS
+from twin.constants import CS_MARGIN, ELEMENTS
 from twin.params import Params
 from twin.planner.network import Network, build_network, make_agents
 from twin.planner.yearly import (
@@ -52,6 +52,8 @@ class Backward:
     lowest_cs: Profile | None = None
     closest: Profile | None = None  # nearest to today's rock
     ranges: dict[str, tuple[float, float]] = field(default_factory=dict)  # element -> lowest, highest
+    runnable: bool = False  # the demand still holds with the margin the daily run keeps under each limit
+    blocked_by: str | None = None  # nothing delivers: "others" (their limit) or "chain" (its capacities)
 
 
 def _profile(plan: YearPlan) -> Profile:
@@ -163,13 +165,15 @@ def backward(
     today = _profile(fixed_recipe_year(p))
     plan = solve_net(net, p, {"B": others}, goal="cs_A")
     if plan is None:
-        return Backward(demand, mode, False, None, [], today)
+        blocked_by = "chain" if solve_net(net, p, None, goal="cs_A") is None else "others"
+        return Backward(demand, mode, False, None, [], today, blocked_by=blocked_by)
     lowest = _profile(plan)
     low, high = (None, demand) if mode == "at most" else (demand - tolerance, demand + tolerance)
     ceilings = {"A": high, "B": others}
     programs = _programs(net, p, low, ceilings)
     found = [_evaluated(q, p, ceilings, x) for q, x in _points(programs, today.chem, n, seed)] if programs else []
-    profiles = _distinct([x for x in found if (low is None or x.cs >= low - SAME) and x.cs <= high + SAME])
+    profiles = _distinct([x for x in found if (low is None or x.cs >= low - SAME) and x.cs <= high + SAME
+                          and x.plan.cs["B"] <= others + SAME])
     if not profiles:
         return Backward(demand, mode, False, lowest.cs, [_nearest(net, p, others, lowest, high)], today)
     contents = np.array([x.chem for x in profiles])
@@ -180,4 +184,5 @@ def backward(
         lowest_cs=min(profiles, key=lambda x: x.cs),
         closest=profiles[int(np.argmin(away))],
         ranges={e: (float(contents[:, i].min()), float(contents[:, i].max())) for i, e in enumerate(ELEMENTS)},
+        runnable=solve_net(net, p, {"A": demand - CS_MARGIN, "B": others - CS_MARGIN}) is not None,
     )

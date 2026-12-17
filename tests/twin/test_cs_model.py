@@ -51,6 +51,14 @@ def test_only_four_elements_count(p):
     assert s["SO4"] < 0
 
 
+def test_nine_out_of_ten(p):
+    """The range holds 90 % of a normal law with the forecast's own spread."""
+    f = CsModel(p).forward(ROCK)
+    inside = np.abs(np.random.default_rng(0).normal(f.mean, f.sd, 200_000) - f.mean) <= f.high - f.mean
+    assert inside.mean() == pytest.approx(0.90, abs=0.005)
+    assert f.high - f.mean == pytest.approx(f.mean - f.low)
+
+
 def test_no_p2o5_is_refused(p):
     with pytest.raises(ValueError):
         CsModel(p).forward([0.0, *ROCK[1:]])
@@ -111,6 +119,37 @@ def test_every_profile_delivers_every_tonne(p, b306):
         assert x.plan.cs["B"] <= 3.12 + 1e-6
 
 
+@pytest.mark.parametrize("change, demand, others", [
+    ({}, 3.06, 3.06),
+    ({"extraction.cost.TBT": 10.0}, 3.12, 3.16),
+    ({"extraction.cost.BT": 10.0}, 3.04, 3.12),
+    ({"washing.gain_scale": 0.975, "client.share_A": 0.614}, 3.04, 3.12),
+])
+def test_a_rock_on_the_upper_mgo_step_keeps_its_class(p, change, demand, others):
+    """MgO of 0.8 exactly: rounding must not move a rock to the next sulfate class."""
+    q = p.with_overrides(change)
+    b = backward(q, demand, others=others)
+    assert b.reachable
+    assert max(x.plan.cs["B"] for x in b.profiles) <= others + 1e-6
+    assert b.best.total == pytest.approx(solve_year(q, {"A": demand, "B": others}).total, rel=1e-6)
+
+
+def test_the_extremes_and_the_closest_rock(p, b306):
+    wide = {"P2O5": (32.00, 34.60), "CaO": (49.75, 51.84), "MgO": (0.24, 0.94), "SO4": (1.69, 2.15),
+            "SiO2": (1.60, 4.05), "CO2": (4.76, 6.44), "Cd": (9.4, 21.9)}
+    for e, (low, high) in wide.items():
+        assert b306.ranges[e] == pytest.approx((low, high), abs=0.06 if e == "Cd" else 0.006)
+    away = lambda x: float(np.sum(np.abs(x.chem - b306.today.chem) / b306.today.chem))
+    assert away(b306.closest) == min(away(x) for x in b306.profiles) < away(b306.best)
+
+
+def test_room_for_the_margin_of_the_daily_run(p, b306):
+    assert b306.runnable
+    assert not backward(p, 3.015).runnable  # client A too close to the lowest Cs
+    tight = backward(p, 3.06, others=3.02)  # or the others
+    assert tight.reachable and not tight.runnable
+
+
 def test_backward_close_to(p):
     b = backward(p, 3.10, mode="close to")
     assert b.reachable and len(b.profiles) >= 100
@@ -134,6 +173,13 @@ def test_close_to_a_cs_higher_than_any_rock_gives_the_nearest(p):
 def test_nothing_delivers_when_the_other_clients_ask_too_much(p):
     b = backward(p, 3.06, others=2.95)
     assert not b.reachable and b.lowest is None and b.profiles == []
+    assert b.blocked_by == "others"
+
+
+@pytest.mark.parametrize("change", [{"drying.capacity": 0.0}, {"transport.pipeline_capacity": 2.0}])
+def test_nothing_delivers_when_the_chain_is_too_small(p, change):
+    b = backward(p.with_overrides(change), 3.06)
+    assert not b.reachable and b.profiles == [] and b.blocked_by == "chain"
 
 
 def test_a_loose_demand_gives_the_cheapest_plan(p):

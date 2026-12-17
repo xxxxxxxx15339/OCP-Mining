@@ -11,8 +11,18 @@ from twin.chemistry import to_sulfur
 from twin.constants import CS_MARGIN, ELEMENTS, FAMILIES, SITE_NAMES
 from twin.cs_model import CsModel
 from twin.planner.profiles import Backward, Profile, backward
-from twin.planner.yearly import fixed_recipe_year
-from webapp.common import ceiling_changes, chosen_models, current_params, overrides, page_header, run_order, subscripts
+from twin.planner.yearly import YearPlan, fixed_recipe_year
+from twin.scenarios import SCENARIOS
+from webapp.common import (
+    DEFAULTS,
+    ceiling_changes,
+    chosen_models,
+    current_params,
+    overrides,
+    page_header,
+    run_order,
+    subscripts,
+)
 
 BLUE, ORANGE, GRAY = "#257de0", "#f47230", "#8c8c8c"  # categorical slots 1 and 2, and no meaning
 COST_SCALE = ["#84b9f3", "#338ced", "#1757ac"]  # one hue, light to dark: cheap to expensive
@@ -22,6 +32,7 @@ TODAY = "Today's rock"
 MODES = {"at most": "At most", "close to": "Close to"}
 WASHING = {"bypass": "Not washed", "LS": "Light wash", "LF": "Full wash", "direct": "Not washed, dried"}
 ROCKS = 2000
+COUNTED = ("P2O5", "CaO", "MgO", "SO4")  # the elements of OCP's formula
 
 
 def unit(element: str) -> str:
@@ -91,8 +102,27 @@ def around_chart(values: np.ndarray, limit: float) -> None:
 
 
 def limit_in_force(params) -> float:
+    """Client A's limit in the current run, on the day chosen: an accepted limit, else the scenario's."""
     accepted = [cs for _, client, cs in ceiling_changes() if client == "A"]
-    return accepted[-1] if accepted else params["client.ceiling"]
+    if accepted:
+        return accepted[-1]
+    scenario = SCENARIOS[st.session_state.get("scenario", DEFAULTS["scenario"])]
+    day = st.session_state.get("day", DEFAULTS["day"])
+    changed = [c.value for c in scenario.changes if c.kind == "ceiling" and c.target in ("", "A") and c.day <= day]
+    return changed[-1] if changed else scenario.start_ceiling(params)
+
+
+def warn_unlikely(params, chem: np.ndarray) -> None:
+    """The formula answers for any numbers: say when they do not describe a rock of these mines."""
+    total = sum(v for e, v in zip(ELEMENTS, chem) if unit(e) == "%")
+    if total > 100:
+        st.warning(f"These contents add up to {total:.0f} %, more than 100 %: check them.", icon=":material/warning:")
+    known = np.array([params.base_chem(f) for f in FAMILIES])
+    far = [subscripts(e) for i, e in enumerate(ELEMENTS)
+           if e in COUNTED and not 0.5 * known[:, i].min() <= chem[i] <= 1.5 * known[:, i].max()]
+    if far:
+        st.warning(f"Far from the rocks of these mines: {', '.join(far)}. Read this Cs as an extrapolation.",
+                   icon=":material/warning:")
 
 
 def forward_tab(params) -> None:
@@ -114,6 +144,7 @@ def forward_tab(params) -> None:
             st.markdown(f":red[✕ **Above** Client A's limit of {limit:.3f}], by {f.mean - limit:.3f}.")
         else:
             st.markdown(f":green[✓ **Under** Client A's limit of {limit:.3f}], by {limit - f.mean:.3f}.")
+        warn_unlikely(params, chem)
         st.markdown(f"Nine times out of ten, the plant should measure between **{f.low:.3f}** and **{f.high:.3f}**.")
         st.caption(f"CaO/P₂O₅ is {chem[1] / chem[0]:.3f}. In sulfur, Cs is {to_sulfur(f.mean):.3f} t S per t of P₂O₅.")
         st.markdown("**What makes up this Cs**")
@@ -181,7 +212,7 @@ def profile_card(name: str, badge: str, x: Profile, cheapest: Profile) -> None:
         extra = x.total - cheapest.total
         more = "" if extra < 0.05 else f" (+${extra:,.1f})"
         st.markdown(f"Cs **{x.cs:.3f}**  \nTotal cost **${x.total:,.1f}** /t P₂O₅{more}  \n"
-                    f"CaO/P₂O₅ **{x.chem[1] / x.chem[0]:.3f}**  \nOre washed **{washed_share(x):.0%}**")
+                    f"CaO/P₂O₅ **{x.chem[1] / x.chem[0]:.3f}**  \nOre washed, whole chain **{washed_share(x):.0%}**")
 
 
 def composition_table(b: Backward, named: dict[str, Profile]) -> pd.DataFrame:
@@ -195,20 +226,32 @@ def composition_table(b: Backward, named: dict[str, Profile]) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def mines_of(plan: YearPlan, plant: str, family: str, route: str) -> str:
+    """The mines that feed a plant with this ore, with their shares when there are several."""
+    fed = {m: t for (m, k, f, r), t in plan.ore.items() if (k, f, r) == (plant, family, route)}
+    total = sum(fed.values())
+    shares = sorted(((t / total, m) for m, t in fed.items() if t / total >= 0.005), reverse=True)
+    return ", ".join(SITE_NAMES[m] + (f" {share:.0%}" if len(shares) > 1 else "") for share, m in shares)
+
+
 def recipe_table(x: Profile) -> pd.DataFrame:
-    """What client A's rock is made of: plant, ore quality and washing, as a share of its tonnes."""
+    """What client A's rock is made of: mine, plant, ore quality and washing, as a share of its tonnes."""
     tonnes: dict[tuple, float] = {}
     for ((place, second, third), corridor, client), t in x.plan.flows.items():
         if client != "A":
             continue
-        direct = place == "direct"
-        key = (f"{SITE_NAMES[second]} mine" if direct else f"{SITE_NAMES[place]} plant", third if direct else second,
-               WASHING["direct" if direct else third], corridor.capitalize())
+        if place == "direct":
+            key = (SITE_NAMES[second], "None: dryers", third, WASHING["direct"], corridor.capitalize())
+        else:
+            key = (mines_of(x.plan, place, second, third), SITE_NAMES[place], second, WASHING[third],
+                   corridor.capitalize())
         tonnes[key] = tonnes.get(key, 0.0) + t
     total = sum(tonnes.values())
-    rows = [{"From": a, "Ore quality": f, "Washing": w, "Sent by": c, "Share": f"{t / total:.1%}", "Mt a year": f"{t:.2f}"}
-            for (a, f, w, c), t in sorted(tonnes.items(), key=lambda kv: -kv[1]) if t / total >= 0.001]
-    return pd.DataFrame(rows)
+    return pd.DataFrame([
+        {"Mine": m, "Plant": k, "Ore quality": f, "Washing": w, "Sent by": c, "Share": f"{t / total:.1%}",
+         "Mt a year": f"{t:.2f}"}
+        for (m, k, f, w, c), t in sorted(tonnes.items(), key=lambda kv: -kv[1]) if t / total >= 0.001
+    ])
 
 
 def all_profiles_table(b: Backward) -> pd.DataFrame:
@@ -220,8 +263,9 @@ def all_profiles_table(b: Backward) -> pd.DataFrame:
 
 def out_of_reach(b: Backward, others: float) -> None:
     if not b.profiles:
-        st.error(f"Nothing delivers every tonne: the other clients' limit of {others:.3f} is too tight.",
-                 icon=":material/block:")
+        why = (f"the other clients' limit of {others:.3f} is too tight" if b.blocked_by == "others" else
+               "the mines, plants, pipeline or dryers are too small for the demand, whatever the Cs")
+        st.error(f"Nothing delivers every tonne: {why}.", icon=":material/block:")
         return
     nearest = b.profiles[0].cs
     below = nearest > b.demand
@@ -254,19 +298,24 @@ def backward_tab(params) -> None:
             profile_card(name, badge, x, b.best)
     if st.button("Run the cheapest profile in the chain", key="cs.run", type="primary", icon=":material/play_arrow:"):
         run_order(demand, others, params["coordinator.acid_price"], params["client.phi"])
-    if demand < b.lowest + CS_MARGIN:
-        st.caption(f"⚠ The lowest Cs the chain can reach is {b.lowest:.3f}. This close to it, the daily run may leave "
-                   "tonnes missing.")
+    st.caption(f"The daily run takes this Cs as a limit and stays {CS_MARGIN:.3f} under it, so its Cs is a little lower "
+               "and its cost a little higher than on the card.")
+    if not b.runnable:
+        st.caption(f"⚠ With that margin these limits are too tight to deliver every tonne (the lowest Cs the chain can give "
+                   f"Client A is {b.lowest:.3f}): the daily run may leave tonnes missing.")
     st.markdown("**The chemistry of each rock**")
     st.dataframe(composition_table(b, named), hide_index=True, width="stretch")
+    if any(0 < step - x.chem[2] < 0.005 for x in named.values() for step in (0.6, 0.8)):
+        st.caption("MgO shown as 0.60 or 0.80 is just under the step where Cs rises.")
     st.markdown("**All the possible rocks, and what they cost**")
     profiles_chart(b, CsModel(params))
     st.caption("Each dot is a rock delivered to Client A. The darker it is, the more the whole chain costs. The dashed line "
-               "shows the rocks at exactly this Cs, with the MgO and SO₄ of the cheapest one; below the line, Cs is lower.")
+               "shows the rocks at exactly this Cs, with the MgO and SO₄ of the cheapest one. The other rocks have their own MgO and SO₄: for them it is only a guide.")
     st.markdown("**What the rock is made of**")
     name = st.segmented_control("Rock", list(named), default="Cheapest", required=True, key="cs.recipe",
                                 label_visibility="collapsed")
-    st.dataframe(recipe_table(named[name]), hide_index=True, width="stretch")
+    st.dataframe(recipe_table(named[name]), hide_index=True, width="stretch",
+                 column_config={"Mine": st.column_config.TextColumn(width="medium")})
     with st.expander(f"The {len(b.profiles)} rocks, cheapest first", icon=":material/table_rows:"):
         st.dataframe(all_profiles_table(b), hide_index=True, width="stretch")
 
