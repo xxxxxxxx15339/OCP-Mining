@@ -16,6 +16,7 @@ from twin.lot import blend
 from twin.params import Params, load
 from twin.policies import POLICIES, Plan, Policy
 from twin.scenarios import SCENARIOS, Change, Scenario
+from twin.situation import Situation
 from twin.world import ACID, World
 
 WEEK = 7
@@ -51,6 +52,8 @@ class Run:
     opening: dict = field(repr=False)  # what the opening batches at Jorf and in transit are made of
     overrides: dict = field(repr=False)
     models: dict | None = field(repr=False)
+    situations: list[Situation] = field(repr=False)  # the chain at the end of each day, for the next day's planner
+    beliefs: list[Params] = field(repr=False)  # the planner's parameters at the end of each day
 
     def summary(self) -> dict:
         fed = sum(pl["t"] for s in self.states for pl in s["plants"].values())
@@ -234,6 +237,7 @@ def simulate(
     replan = round(loop.planner["coordinator.replan_days"])
     plans: list[Plan] = []
     states: list[dict] = []
+    situations, beliefs = [], []
     for day in range(days):
         reasons = loop.apply_changes(day)
         if day == 0 or reasons or chosen.daily or day - plans[-1].day >= replan:
@@ -247,6 +251,8 @@ def simulate(
         states.append(world.run_day(orders))
         if (day + 1) % WEEK == 0:
             loop.close_week(day)
+        situations.append(Situation.of(world, live=False))
+        beliefs.append(loop.planner)
         if on_day is not None:
             on_day(day, days)
     flows = [
@@ -271,4 +277,6 @@ def simulate(
         opening=world.opening,
         overrides=dict(overrides or {}),
         models=models,
+        situations=situations,
+        beliefs=beliefs,
     )

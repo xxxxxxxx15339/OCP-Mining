@@ -15,7 +15,8 @@ from twin.chemistry import predict_cs
 from twin.constants import ARCS, CLIENTS, CORRIDORS, FAMILIES, MINES, PLANTS, ROUTES, SITE_NAMES
 from twin.params import Params
 from twin.planner.network import Network, build_network
-from twin.planner.rolling_rows import ACID, KT, N_TREATED, TARGETS, Columns, Horizon, acid_per_rock, build, unit
+from twin.planner.rolling_rows import ACID, KT, N_TREATED, Columns, Horizon, acid_per_rock, build, unit
+from twin.situation import Situation
 from twin.world import DayOrders, World
 
 BUCKETS = (1, 1, 1, 1, 1, 1, 1, 7, 7, 7)
@@ -46,26 +47,15 @@ def calendar_buckets(day: int) -> tuple[int, ...]:
     return (1,) * WEEK + ((short,) if short else ()) + (WEEK,) * full
 
 
-def availability_on(world: World, day: int) -> dict[str, float]:
-    """Availability on a future day: the lowest value of the outages still running then."""
-    if day == world.day:
-        return dict(world.availability)
-    out = {}
-    for target, running in world.outages.items():
-        values = [v for v, last in running if last is None or day <= last]
-        if values:
-            out[target] = min(values)
-    return out
-
-
 def solve_rolling(
     world: World, params: Params, ceilings: dict[str, float], *, buckets=BUCKETS, margin: float = 0.0
 ) -> RollingResult:
     """buckets=None fits the buckets to the calendar week of world.day."""
     started = time.perf_counter()
     lengths = tuple(buckets) if buckets is not None else calendar_buckets(world.day)
-    net = _network(world, params)
-    hz = _horizon(world, params, net, lengths, ceilings, margin)
+    now = Situation.of(world)
+    net = network_of(now, params)
+    hz = horizon_of(now, params, net, lengths, ceilings, margin)
     for with_shipped, mine_minimum in ((True, True), (False, True), (False, False)):
         hz.with_shipped, hz.mine_minimum = with_shipped, mine_minimum
         model, cols = build(net, params, hz)
@@ -105,16 +95,15 @@ def _solve(model, day: int):
     return found
 
 
-# ----- what the planner reads from the world -----
-def _network(world: World, params: Params) -> Network:
+# ----- what the planner reads from the chain -----
+def network_of(now: Situation, params: Params) -> Network:
     """Agents of the world's models with the planner's parameters; chemistry from real stocks."""
-    agents = {k: type(world.agents[k])(params) for k in PLANNER_AGENTS}
+    agents = {k: now.models[k](params) for k in PLANNER_AGENTS}
     wash = agents["washing"]
-    piles = world.agents["raw_stock"].piles
     raw_chem, tonnes = {}, {}
-    for (m, f), pile in piles.items():
-        raw_chem[(m, f)] = pile.average() if pile.tonnes() > 0 else params.base_chem(f)
-        tonnes[(m, f)] = pile.tonnes()
+    for (m, f), (t, chem) in now.raw.items():
+        raw_chem[(m, f)] = chem if t > 0 else params.base_chem(f)
+        tonnes[(m, f)] = t
 
     def mixed(mines, f):
         total = sum(tonnes[(m, f)] for m in mines)
@@ -126,21 +115,21 @@ def _network(world: World, params: Params) -> Network:
     for f in FAMILIES:
         raw_chem[f] = mixed(MINES, f)
     treated_chem = {}
-    for k, pile in world.treated.items():
+    for k, (t, chem) in now.treated.items():
         plant, f, r = k
-        if pile.tonnes() > KT:
-            treated_chem[k] = pile.average()
+        if t > KT:
+            treated_chem[k] = chem
         else:
             treated_chem[k] = wash.transform(mixed(feeders[plant], f), plant, f, r)[0]
     return build_network(params, agents, raw_chem, treated_chem, {})
 
 
-def _horizon(world, params, net, lengths, ceilings, margin) -> Horizon:
-    d0, nb = world.day, len(lengths)
+def horizon_of(now: Situation, params, net, lengths, ceilings, margin, clients=CLIENTS) -> Horizon:
+    d0, nb = now.day, len(lengths)
     days = int(sum(lengths))
     bucket_of = np.repeat(np.arange(nb), lengths)
     offsets = [int(sum(lengths[:b])) for b in range(nb)]
-    daily = [availability_on(world, d0 + t) for t in range(days)]
+    daily = [now.available(d0 + t) for t in range(days)]
     avail = []
     for b, length in enumerate(lengths):
         span = daily[offsets[b] : offsets[b] + length]
@@ -165,36 +154,28 @@ def _horizon(world, params, net, lengths, ceilings, margin) -> Horizon:
             share[bucket_of[t], bucket_of[a] if a < days else nb] += 1 / lengths[bucket_of[t]]
         arrive[c] = share
 
-    client = world.agents["client"]
-    transit = {j: np.zeros(nb) for j in CLIENTS}
-    transit_end = dict.fromkeys(CLIENTS, 0.0)
-    for j, c, arrival, lot in world.agents["transport"].travelling():
+    transit = {j: np.zeros(nb) for j in clients}
+    transit_end = dict.fromkeys(clients, 0.0)
+    for j, c, arrival, tonnes, chem in now.transit:
         a = max(arrival, d0) - d0
         if c == "pipeline":
             a = pipeline_arrival(a)
-        amount = float(unit(j, lot.chem[None, :])[0]) * lot.tonnes / KT
+        amount = float(unit(j, chem[None, :])[0]) * tonnes / KT
         if a < days:
             transit[j][bucket_of[a]] += amount
         else:
             transit_end[j] += amount
     jorf0, jorf_capacity = {}, {}
-    for j in CLIENTS:
-        pile = client.stock[j]
-        t = pile.tonnes()
-        jorf0[j] = (t * pile.average()[0] / 100 if j in ACID else t) / KT if t > 0 else 0.0
+    for j in clients:
+        t, chem = now.jorf[j]
+        jorf0[j] = (t * chem[0] / 100 if j != "EXPORT" else t) / KT if t > 0 else 0.0
         # Rock capacity in P2O5 at the floor grade: richer rock only takes less room.
-        jorf_capacity[j] = world.jorf_capacity[j] / KT * (net.floor[j] / 100 if j in ACID else 1.0)
-    shipped = {}
-    for j in CLIENTS:
-        parts = world.shipped_week[j] if d0 % WEEK else []  # the world resets the week on its first day
-        t = sum(tt for _, tt in parts)
-        chem_t = sum((lot.chem * tt for lot, tt in parts), np.zeros(7))
-        shipped[j] = (t / KT, chem_t / KT)
-    start = world.start  # the planner's own targets
+        jorf_capacity[j] = now.jorf_capacity[j] / KT * (net.floor[j] / 100 if j != "EXPORT" else 1.0)
+    shipped = {j: (t / KT, chem_t / KT) for j, (t, chem_t) in now.shipped.items()}
+    start = now.start  # the planner's own targets
     jorf_target = {j: float(unit(j, chem[None, :])[0]) * t / KT for j, (t, chem) in start.jorf.items()}
-    raw_piles = world.agents["raw_stock"].piles
-    raw0 = np.array([[raw_piles[(m, f)].tonnes() / KT for f in FAMILIES] for m in MINES])
-    treated0 = np.array([world.treated[k].tonnes() / KT for k in net.classes[:N_TREATED]])
+    raw0 = np.array([[now.raw[(m, f)][0] / KT for f in FAMILIES] for m in MINES])
+    treated0 = np.array([now.treated[k][0] / KT for k in net.classes[:N_TREATED]])
     return Horizon(
         lengths=lengths,
         weeks=[(d0 + o) // WEEK for o in offsets],
@@ -206,13 +187,13 @@ def _horizon(world, params, net, lengths, ceilings, margin) -> Horizon:
         jorf_target=jorf_target,
         transit=transit,
         transit_end=transit_end,
-        reach=np.array([[world.reach[(m, f)] / KT for f in FAMILIES] for m in MINES]),
+        reach=np.array([[now.reach[(m, f)] / KT for f in FAMILIES] for m in MINES]),
         refill=np.array([
-            [0.0 if (m, f) in world.no_refill else net.mine_capacity[m] * params.mixes[m][i] / KT for i, f in enumerate(FAMILIES)]
+            [0.0 if (m, f) in now.no_refill else net.mine_capacity[m] * params.mixes[m][i] / KT for i, f in enumerate(FAMILIES)]
             for m in MINES
         ]),
         raw_capacity={m: params[f"raw_stock.capacity.{m}"] for m in MINES},
-        treated_capacity=world.treated_capacity / KT,
+        treated_capacity=now.treated_capacity / KT,
         jorf_capacity=jorf_capacity,
         avail=avail,
         arrive=arrive,
@@ -245,7 +226,7 @@ def _read(world, params, net, hz, model, cols: Columns, x, lengths) -> RollingRe
         for k, cls in enumerate(net.classes):
             for ci, c in enumerate(CORRIDORS):
                 for j in CLIENTS:
-                    t = sum(s_total[k, ci, ti, b] for ti, (jj, _) in enumerate(TARGETS) if jj == j) * per
+                    t = sum(s_total[k, ci, ti, b] for ti in hz.of(j)) * per
                     if t > 0:
                         day.ship[(cls, c, j)] = t
                         if cls[0] == "direct":
@@ -282,8 +263,7 @@ def _weekly_chemistry(net, hz, s_total) -> dict:
     for w in sorted(set(hz.weeks)):
         buckets = [b for b, ww in enumerate(hz.weeks) if ww == w]
         for j in CLIENTS:
-            targets = [ti for ti, (jj, _) in enumerate(TARGETS) if jj == j]
-            per_class = s_total[:, :, targets][..., buckets].sum(axis=(1, 2, 3))
+            per_class = s_total[:, :, hz.of(j)][..., buckets].sum(axis=(1, 2, 3))
             t, chem_t = per_class.sum(), per_class @ net.chem
             if w == hz.weeks[0]:
                 t, chem_t = t + hz.shipped[j][0], chem_t + hz.shipped[j][1]
@@ -297,20 +277,20 @@ def _money(net, params, model, cols, x, s_total, hz) -> dict:
     acid = acid_per_rock(net, params)
     acid_by = dict.fromkeys(ACID, 0.0)
     p2o5_by = dict.fromkeys(ACID, 0.0)
-    for ti, (j, g) in enumerate(TARGETS):
+    for ti, (j, g) in enumerate(hz.targets):
         if j in ACID:
             per_class = s_total[:, :, ti, :].sum(axis=(1, 2)) * KT
             acid_by[j] += float(per_class @ acid[:, g])
             p2o5_by[j] += float(per_class @ net.chem[:, 0]) / 100 * eta
     acid_t, acid_p2o5 = sum(acid_by.values()), sum(p2o5_by.values())
-    rock = float(_rock_cost(model.n, cols, net, params, hz) @ x) * KT
+    rock = float(rock_cost(model.n, cols, net, params, hz) @ x) * KT
     return {
         "rock_usd": rock, "acid_usd": price * acid_t, "acid_t": acid_t, "acid_p2o5_t": acid_p2o5,
         "acid_t_by": acid_by, "acid_p2o5_t_by": p2o5_by,
     }
 
 
-def _rock_cost(n, cols, net, params, hz) -> np.ndarray:
+def rock_cost(n, cols, net, params, hz) -> np.ndarray:
     """$ per t of each column on the rock side: mining, washing, corridors, holding."""
     cost = np.zeros(n)
     for fi, f in enumerate(FAMILIES):
@@ -318,7 +298,7 @@ def _rock_cost(n, cols, net, params, hz) -> np.ndarray:
     for ri, r in enumerate(ROUTES):
         cost[cols.u[:, :, ri, :].ravel()] = net.route_cost[r]
     for ci, c in enumerate(CORRIDORS):
-        for ti, (j, _) in enumerate(TARGETS):
+        for ti, (j, _) in enumerate(hz.targets):
             blk = cols.s[:, ci, ti, :]
             cost[blk[blk >= 0]] = net.corridor_cost[(c, j)]
     holding = params["raw_stock.holding"] * np.array(hz.lengths, float)
