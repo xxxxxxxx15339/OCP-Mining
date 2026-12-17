@@ -167,16 +167,57 @@ def _limits(net: Network, plan: YearPlan, ceilings: dict[str, float] | None) -> 
     return out
 
 
-def _solve_combo(
+@dataclass
+class Program:
+    """One year as a linear program, for a fixed sulfate class per acid client. Its variables are the
+    Mt/y shipped (class index, corridor, client), then the Mt/y of ore fed (mine, plant, family, route)."""
+
+    net: Network
+    shipped: list[tuple]
+    fed: list[tuple]
+    cost: np.ndarray  # rock side and sulfuric acid, M$/y
+    acid_a: np.ndarray  # acid of client A, proportional to its Cs: its P2O5 is fixed
+    A_ub: np.ndarray
+    b_ub: np.ndarray
+    A_eq: np.ndarray
+    b_eq: np.ndarray
+
+    def delivered(self, client: str, values: np.ndarray) -> np.ndarray:
+        """The row: sum over what this client receives of tonnes x the value of the class."""
+        row = np.zeros(len(self.shipped) + len(self.fed))
+        for col, (i, _, j) in enumerate(self.shipped):
+            row[col] = values[i] if j == client else 0.0
+        return row
+
+    def solve(self, objective: np.ndarray, rows=()) -> tuple[float, np.ndarray] | None:
+        """Lowest value of the objective and the tonnes that give it; `rows` are extra (row, upper limit)."""
+        result = linprog(
+            objective,
+            A_ub=np.vstack([self.A_ub, *(r for r, _ in rows)]), b_ub=np.append(self.b_ub, [u for _, u in rows]),
+            A_eq=self.A_eq, b_eq=self.b_eq,
+            bounds=(0, None),
+            method="highs",
+            options={"primal_feasibility_tolerance": 1e-9, "dual_feasibility_tolerance": 1e-9},
+        )
+        if result.status != 0:
+            return None
+        return result.fun, np.where(result.x < 1e-9, 0.0, result.x)
+
+    def read(self, x: np.ndarray) -> tuple[dict[tuple, float], dict[tuple, float]]:
+        """The tonnes as flows (class, corridor, client) and ore (mine, plant, family, route)."""
+        n = len(self.shipped)
+        flows = {(self.net.classes[i], c, j): float(t) for (i, c, j), t in zip(self.shipped, x[:n]) if t > 0}
+        return flows, {v: float(t) for v, t in zip(self.fed, x[n:]) if t > 0}
+
+
+def build_program(
     net: Network,
     p: Params,
     g: dict[str, int],
     ceilings: dict[str, float] | None,
-    goal: str,
     allow,
     price: float,
-):
-    """One linear program for a fixed sulfate class per acid client."""
+) -> Program:
     classes = net.classes
     allowed = [allow is None or bool(allow(k)) for k in classes]
     svars = []  # (class index, corridor, client)
@@ -294,28 +335,10 @@ def _solve_combo(
     )
     acid = {j: _coefs(net, p, g, j) for j in ACID_CLIENTS}
     acid_obj = s_where(lambda i, c, j: acid[j][i] if j in ACID_CLIENTS else 0.0)
-    if goal == "cs_A":
-        acid_a = s_where(lambda i, c, j: acid["A"][i] if j == "A" else 0.0)
-        objective = acid_a + 1e-7 * (cost + price * acid_obj)
-    else:
-        objective = cost + price * acid_obj
-    result = linprog(
-        objective,
-        A_ub=np.array(A_ub), b_ub=np.array(b_ub),
-        A_eq=np.array(A_eq), b_eq=np.array(b_eq),
-        bounds=(0, None),
-        method="highs",
-        options={"primal_feasibility_tolerance": 1e-9, "dual_feasibility_tolerance": 1e-9},
+    return Program(
+        net, svars, uvars, cost + price * acid_obj, s_where(lambda i, c, j: acid["A"][i] if j == "A" else 0.0),
+        np.array(A_ub), np.array(b_ub), np.array(A_eq), np.array(b_eq),
     )
-    if result.status != 0:
-        return None
-    x = np.where(result.x < 1e-9, 0.0, result.x)
-    flows: dict[tuple, float] = {}
-    for col, (i, c, j) in enumerate(svars):
-        if x[col] > 0:
-            flows[(classes[i], c, j)] = float(x[col])
-    ore = {v: float(x[col]) for v, col in col_u.items() if x[col] > 0}
-    return result.fun, flows, ore
 
 
 def _class_cost(net: Network, i: int) -> float:
@@ -340,13 +363,14 @@ def solve_net(
     best = None
     for combo in itertools.product(range(3), repeat=2):
         g = dict(zip(ACID_CLIENTS, combo))
-        found = _solve_combo(net, p, g, ceilings, goal, allow, price)
+        program = build_program(net, p, g, ceilings, allow, price)
+        found = program.solve(program.acid_a + 1e-7 * program.cost if goal == "cs_A" else program.cost)
         if found and (best is None or found[0] < best[0] - 1e-12):
-            best = (*found, g)
+            best = (*found, program, g)
     if best is None:
         return None
-    _, flows, ore, g = best
-    return _evaluate(net, p, flows, ore, g, ceilings, price if report_price is None else report_price)
+    _, x, program, g = best
+    return _evaluate(net, p, *program.read(x), g, ceilings, price if report_price is None else report_price)
 
 
 def solve_year(
