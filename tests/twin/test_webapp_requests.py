@@ -5,6 +5,7 @@ from streamlit.testing.v1 import AppTest
 
 from tests.twin.test_webapp_more import APP, page_text
 from twin import layout, store
+from webapp import common
 from webapp.common import BANNER
 
 RUN = {"scenario": "normal", "policy": "Fixed recipe", "days": 30, "day": 15}
@@ -157,14 +158,17 @@ def test_a_client_that_cannot_be_added_is_explained():
     assert len(layout.load_layout()[0].clients) == 12
 
 
-def test_a_new_name_needs_no_new_simulation():
-    at = open_page()
-    at.text_input(key="edit.name.AB").set_value("Alpha")
-    import webapp.common as common
-    before = common.simulate
-    common.simulate = lambda *a, **k: pytest.fail("the run was simulated again")
-    try:
-        click(at, "Save")
-    finally:
-        common.simulate = before
-    assert at.selectbox(key="pick.client").options[0] == "Alpha"
+def test_an_accepted_request_is_delivered_by_the_run():
+    """The run is made again with the delivery, and the question of the next client starts from it."""
+    at = ask(open_page(policy="Coordinator"), "JFC 1", 3.08)
+    offer = next(b.label for b in at.button if b.label.startswith("Accept"))
+    click(at, offer)
+    (kept,) = store.accepted()
+    run = next(reversed(common._run_store().values()))
+    assert [d.request.client for d in run.deliveries] == ["JFC 1"]
+    during = run.weeks[(run.weeks.client == "JFC 1") & run.weeks.week.isin([3])]
+    limit = kept.terms["request"]["cs"]
+    assert (during.ceiling == limit).all() and (during.cs <= limit).all()
+    assert "does not deliver" not in page_text(at)
+    at.selectbox(key="pick.policy").set_value("Fixed recipe").run()
+    assert "does not deliver the accepted requests" in page_text(at)

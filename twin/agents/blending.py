@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from twin.agents.base import Agent, Offer, register
+from twin.constants import EXPORT
 from twin.ledger import BalanceError, Ledger
 from twin.lot import Lot, blend
 
@@ -19,14 +20,14 @@ class Blending(Agent):
         "P2O5 floor: 30.2% for acid plants, 31.0% for export."
     )
     inputs = {
-        "client": {"type": "choice", "options": ["A", "B", "EXPORT"]},
+        "client": {"type": "choice", "options": ["Acid plant", "Export"]},
         "tonnes_high": {"type": "number", "default": 6000},
         "tonnes_low": {"type": "number", "default": 4000},
     }
 
     def floor(self, client: str) -> float:
         """Lowest P2O5 (% of dry mass) the batch may have."""
-        return self.p["blending.floor.export" if client == "EXPORT" else "blending.floor.acid"]
+        return self.p["blending.floor.export" if client == EXPORT else "blending.floor.acid"]
 
     def step(
         self,
@@ -42,7 +43,7 @@ class Blending(Agent):
         batch = Lot(
             ledger.new_id(f"BLD-{client}-{corridor}", day),
             "blending",
-            "tank",
+            client,
             "mix",
             corridor,
             day,
@@ -61,7 +62,7 @@ class Blending(Agent):
         return []
 
     def try_once(
-        self, client: str = "A", tonnes_high: float = 6000, tonnes_low: float = 4000
+        self, client: str = "Acid plant", tonnes_high: float = 6000, tonnes_low: float = 4000
     ) -> dict:
         ledger = Ledger()
         high = self.p.base_chem("THT")
@@ -86,9 +87,10 @@ class Blending(Agent):
             {"item": "low-grade lot", "tonnes": round(lots[1].tonnes, 1), "P2O5 %": round(float(low[0]), 2)},
             {"item": "batch", "tonnes": round(batch.tonnes, 1), "P2O5 %": round(float(batch.chem[0]), 2)},
         ]
-        verdict = "meets" if batch.chem[0] >= self.floor(client) else "is below"
+        floor = self.floor(EXPORT if client == "Export" else client)
+        verdict = "meets" if batch.chem[0] >= floor else "is below"
         summary = (
             f"Batch of {batch.tonnes:,.0f} t at {batch.chem[0]:.2f}% P2O5 {verdict} "
-            f"the {self.floor(client):.1f}% floor for {client}."
+            f"the {floor:.1f}% floor for {'export' if client == 'Export' else 'acid plants'}."
         )
         return {"summary": summary, "table": table, "balance_ok": True}

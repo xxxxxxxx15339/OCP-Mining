@@ -22,7 +22,7 @@ class Investigator(Agent):
     inputs = {"miss": {"type": "number", "default": 0.03}}
 
     def report(self, day: int, client: str, ledger: Ledger, recent_weeks: list[dict]) -> str:
-        lines = [f"Alert for client {client} on day {day}."]
+        lines = [f"Alert for {client} on day {day}."]
         misses = [w["measured"] - w["predicted"] for w in recent_weeks]
         if misses:
             lines.append("Misses by week (measured - predicted, t/t):")
@@ -56,7 +56,7 @@ class Investigator(Agent):
             {"week": i + 1, "predicted": 3.1, "measured": 3.1 + miss * (i >= 2)}
             for i in range(4)
         ]
-        text = self.report(28, "A", ledger, weeks)
+        text = self.report(28, "JFC 1", ledger, weeks)
         return {
             "summary": text.splitlines()[0],
             "table": [{"line": line} for line in text.splitlines()],

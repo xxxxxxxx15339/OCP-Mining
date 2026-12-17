@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 
 from twin.agents.base import Agent, Offer, per_day, register
-from twin.constants import CLIENTS, CORRIDORS
+from twin.constants import CORRIDORS, EXPORT
 from twin.lot import Lot
 
 CO2_PER_KWH = 0.82  # kg, Published (Lee et al. 2020)
@@ -43,7 +43,7 @@ class Transport(Agent):
 
     def unit_cost(self, corridor: str, client: str) -> float:
         cost = self.p[f"transport.cost.{corridor}"]
-        if corridor == "rail" or client == "EXPORT":
+        if corridor == "rail" or client == EXPORT:
             cost += self.p["drying.cost"]
         return cost
 
@@ -103,7 +103,7 @@ class Transport(Agent):
                 f"transport.{c}",
                 c,
                 self.capacity(c) * availability.get(f"transport.{c}", 1.0),
-                self.unit_cost(c, "A"),
+                self.unit_cost(c, ""),
                 None,
                 1,
             )
@@ -114,7 +114,7 @@ class Transport(Agent):
         alone = Transport(self.p, self.rng)
         tonnes = max(float(tonnes), 0.0)
         shipped = Lot("TEST-SHIP", "blending", "tank", "mix", corridor, 0, 0, tonnes, self.p.base_chem("BT"), 0.0)
-        alone.ship(0, shipped, corridor, "A")
+        alone.ship(0, shipped, corridor, "")
         arrived, day = 0.0, 0
         while alone.in_transit() > 0 and day < 10:
             day += 1
@@ -125,7 +125,7 @@ class Transport(Agent):
                 "shipped t": round(tonnes, 1),
                 "arrived t": round(arrived, 1),
                 "days": day,
-                "cost $": round(tonnes * self.unit_cost(corridor, "A"), 1),
+                "cost $": round(tonnes * self.unit_cost(corridor, ""), 1),
                 "water m3": round(foot["water_m3"], 1),
                 "CO2 kg": round(foot["co2_kg"], 1),
             }

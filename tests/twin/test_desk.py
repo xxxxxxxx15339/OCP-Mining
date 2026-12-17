@@ -9,7 +9,8 @@ import pytest
 from twin import desk
 from twin.chemistry import predict_cs
 from twin.constants import ARCS, CORRIDORS, ELEMENTS, FAMILIES, MINES, PLANTS, ROUTES
-from twin.history import History, past_run
+from twin.history import past_misses, past_run
+from twin.request import Request, delivery
 from twin.run import simulate
 
 TODAY = 15
@@ -17,14 +18,18 @@ FLOOR = {"P2O5": [30.2, None]}
 
 
 @pytest.fixture(scope="module")
-def run():
-    return simulate("normal", "Fixed recipe", 30)
+def past():
+    return past_misses(past_run())
+
+
+@pytest.fixture(scope="module")
+def run(past):
+    return simulate("normal", "Fixed recipe", 30, past=past)
 
 
 @pytest.fixture(scope="module")
 def gaps(run):
-    history = History(run, past_run(run))
-    return {c.id: history.gap(c.name, TODAY).value for c in run.layout.clients}
+    return run.beliefs[TODAY].gaps
 
 
 def usual_t(run, client, weeks):
@@ -32,10 +37,10 @@ def usual_t(run, client, weeks):
 
 
 @pytest.fixture(scope="module")
-def ask(run, gaps):
+def ask(run):
     def ask(client, cs, limits=FLOOR, times=1.0, first=3, weeks=4, accepted=(), today=TODAY, received=None, run=run):
-        request = desk.Request(client, usual_t(run, client, weeks) * times, first, weeks, cs, limits)
-        return desk.answer(run, today, request, gaps, accepted, received)
+        request = Request(client, usual_t(run, client, weeks) * times, first, weeks, cs, limits)
+        return desk.answer(run, today, request, accepted, received)
 
     return ask
 
@@ -167,11 +172,11 @@ def test_a_minimum_of_an_element_is_kept(ask, run, gaps):
     ({"weeks": 9}, "1 to 8 weeks"), ({"first_week": 2}, "must start"), ({"first_week": 12, "weeks": 6}, "within 12 weeks"),
     ({"client": "nobody"}, "not in the chain"),
 ])
-def test_a_wrong_request_is_explained_and_not_answered(run, gaps, changes, text):
-    good = desk.Request("AB", 30_000, 3, 4, 3.08, FLOOR)
+def test_a_wrong_request_is_explained_and_not_answered(run, changes, text):
+    good = Request("AB", 30_000, 3, 4, 3.08, FLOOR)
     assert desk.problems(good, run.layout, TODAY, []) == []
     with pytest.raises(ValueError, match=text):
-        desk.answer(run, TODAY, replace(good, **changes), gaps)
+        desk.answer(run, TODAY, replace(good, **changes))
 
 
 def test_the_answer_goes_through_the_history_unchanged(yes, counter, refused):
@@ -180,9 +185,14 @@ def test_the_answer_goes_through_the_history_unchanged(yes, counter, refused):
 
 
 # ----- the usual gap of a plant -----
-def test_the_usual_gap_changes_the_rock(run, gaps):
-    request = desk.Request("ZU", usual_t(run, "ZU", 4), 3, 4, 3.04, FLOOR)
-    same, higher = (desk.answer(run, TODAY, request, {**gaps, "ZU": g}) for g in (0.0, 0.02))
+def test_the_usual_gap_changes_the_rock(run):
+    request = Request("ZU", usual_t(run, "ZU", 4), 3, 4, 3.04, FLOOR)
+    def with_gap(g):
+        belief = run.beliefs[TODAY]
+        beliefs = [*run.beliefs[:TODAY], replace(belief, gaps={**belief.gaps, "ZU": g}), *run.beliefs[TODAY + 1:]]
+        return desk.answer(replace(run, beliefs=beliefs), TODAY, request)
+
+    same, higher = with_gap(0.0), with_gap(0.02)
     assert max(higher.plan.weekly_cs) <= 3.03 + 1e-4
     formula = lambda a: predict_cs(np.array([a.plan.chem[e] for e in ELEMENTS]), run.params)
     assert formula(higher) == pytest.approx(formula(same) - 0.02, abs=3e-3)
@@ -264,7 +274,7 @@ def replay(chain, x, terms, accepted=()):
             limit = asked.cs if asked else chain.layout.client(j).cs_limit
             if asked is chain.request and terms.cs is None:
                 limit = 9.9
-            if predict_cs(chem, p) + chain.gap.get(j, 0.0) > limit - 0.010 + 1e-4:
+            if predict_cs(chem, p) + p.gap(j) > limit - 0.010 + 1e-4:
                 out.append(f"Cs of {j} in week {week}")
             lows = asked.limits if asked else FLOOR
             for e, (low, high) in lows.items():
@@ -285,24 +295,24 @@ def replay(chain, x, terms, accepted=()):
     return out
 
 
-def best_plan(run, gaps, request, accepted=()):
-    chain, _ = desk._prepare(run, TODAY, request, gaps, accepted)
+def best_plan(run, request, accepted=()):
+    chain = desk._prepare(run, TODAY, request, accepted)
     plan = desk._Question(chain).best(request.terms(), request.p2o5_t / 1000)
     return chain, plan[1]
 
 
 @pytest.mark.parametrize("client, cs, times", [("JFC 1", 3.04, 1), ("AB", 3.09, 8), ("IMACID", 3.06, 3)])
-def test_every_tonne_of_a_plan_is_possible(run, gaps, client, cs, times):
-    request = desk.Request(client, usual_t(run, client, 4) * times, 3, 4, cs, FLOOR)
-    chain, x = best_plan(run, gaps, request)
+def test_every_tonne_of_a_plan_is_possible(run, client, cs, times):
+    request = Request(client, usual_t(run, client, 4) * times, 3, 4, cs, FLOOR)
+    chain, x = best_plan(run, request)
     assert replay(chain, x, request.terms()) == []
     assert x[chain.cols.short].sum() <= chain.usual[chain.cols.short].sum() + 1e-3  # the others are served as before
 
 
-def test_the_replay_sees_a_wrong_plan(run, gaps):
+def test_the_replay_sees_a_wrong_plan(run):
     """The checker itself: more tonnes than the pipeline takes, and a client with poor rock."""
-    request = desk.Request("JFC 1", usual_t(run, "JFC 1", 4), 3, 4, 3.04, FLOOR)
-    chain, x = best_plan(run, gaps, request)
+    request = Request("JFC 1", usual_t(run, "JFC 1", 4), 3, 4, 3.04, FLOOR)
+    chain, x = best_plan(run, request)
     broken = x.copy()
     poor = int(np.argmin(chain.net.chem[:54, 0]))
     broken[chain.cols.s[poor, 0, chain.hz.of("AB")[0], 1]] += 900
@@ -312,15 +322,15 @@ def test_the_replay_sees_a_wrong_plan(run, gaps):
 
 # ----- what was accepted is reserved -----
 def accept(answer, offer):
-    return desk.delivery(json.loads(json.dumps(desk.agreement(answer.request, offer))))
+    return delivery(json.loads(json.dumps(desk.agreement(answer.request, offer))))
 
 
-def test_an_accepted_request_keeps_its_recipe_when_the_next_one_asks(counter, ask, run, gaps):
+def test_an_accepted_request_keeps_its_recipe_when_the_next_one_asks(counter, ask, run):
     first = accept(counter, counter.plan)
-    request = desk.Request("JFC 2", usual_t(run, "JFC 2", 4), 3, 4, 3.02, FLOOR)
-    chain, x = best_plan(run, gaps, request, [first])
+    request = Request("JFC 2", usual_t(run, "JFC 2", 4), 3, 4, 3.02, FLOOR)
+    chain, x = best_plan(run, request, [first])
     reserved = {(tuple(cls), c, w): kt for cls, c, w, kt in counter.plan.flows}
-    ship = chain.ship(x, "JFC 1", chain.hz.delivery_buckets("JFC 1"))
+    ship = chain.ship(x, "JFC 1", chain.hz.delivery_buckets(("JFC 1", 3)))
     found = {(chain.net.classes[k], CORRIDORS[c], 3 + b): t for (k, c, b), t in np.ndenumerate(ship) if t > 1e-6}
     assert found == pytest.approx(reserved, abs=1e-5)
     assert replay(chain, x, request.terms(), [first]) == []
@@ -330,13 +340,13 @@ def test_an_accepted_request_keeps_its_recipe_when_the_next_one_asks(counter, as
     assert after.moved == []
 
 
-def test_reserved_capacity_is_gone(ask, run, gaps):
+def test_reserved_capacity_is_gone(ask, run):
     big = ask("AB", 3.10, times=12)
     assert big.plan is not None
-    request = desk.Request("CD", usual_t(run, "CD", 4), 3, 4, 3.10, FLOOR)
+    request = Request("CD", usual_t(run, "CD", 4), 3, 4, 3.10, FLOOR)
 
     def most(accepted):
-        chain, _ = desk._prepare(run, TODAY, request, gaps, accepted)
+        chain = desk._prepare(run, TODAY, request, accepted)
         return desk._Question(chain).most(request.terms())[0] * 1000
 
     assert most([accept(big, big.plan)]) < most([]) - 0.5 * big.request.p2o5_t
@@ -344,18 +354,34 @@ def test_reserved_capacity_is_gone(ask, run, gaps):
 
 def test_the_same_client_cannot_have_two_deliveries_at_once(yes, run):
     kept = accept(yes, yes.plan)
-    again = desk.Request("JFC 1", 30_000, 6, 2, 3.08, FLOOR)
+    again = Request("JFC 1", 30_000, 6, 2, 3.08, FLOOR)
     assert any("already has an accepted delivery" in t for t in desk.problems(again, run.layout, TODAY, [kept]))
     assert desk.problems(replace(again, first_week=7), run.layout, TODAY, [kept]) == []
 
 
 # ----- stops -----
-def test_a_known_stop_is_counted(gaps, ask):
+def test_two_deliveries_of_one_client_after_each_other_are_both_kept(run):
+    """Each has its own quantity, its own weeks and its own Cs limit."""
+    kept = []
+    for first, cs in ((3, 3.08), (5, 3.11)):
+        a = desk.answer(run, TODAY, Request("AB", usual_t(run, "AB", 2), first, 2, cs, FLOOR), kept)
+        kept.append(accept(a, a.plan))
+    chain, x = best_plan(run, Request("ZU", usual_t(run, "ZU", 2), 4, 2, 3.11, FLOOR), kept)
+    assert chain.moved() == []
+    for d in kept:
+        buckets = chain.hz.delivery_buckets(("AB", d.request.first_week))
+        ship = chain.ship(x, "AB", buckets)
+        grade = chain.net.chem[:, 0][:, None, None] / 100
+        assert (ship * grade).sum() * 1000 == pytest.approx(d.request.p2o5_t, rel=1e-4)
+        assert max(chain.cs(x, "AB", [b]) for b in buckets) <= d.request.cs + 1e-6
+
+
+def test_a_known_stop_is_counted(past):
     """The MEA plant is down: a large request that was possible is refused, or takes another way."""
-    stopped = simulate("mea_stop", "Fixed recipe", 30)
+    stopped = simulate("mea_stop", "Fixed recipe", 30, past=past)
     day = next(d for d in range(30) if "plant.MEA" in stopped.situations[d].outages)
-    request = desk.Request("AB", usual_t(stopped, "AB", 2), (day + 2) // 7 + 1, 2, 3.09, FLOOR)
-    chain, _ = desk._prepare(stopped, day, request, gaps)
+    request = Request("AB", usual_t(stopped, "AB", 2), (day + 2) // 7 + 1, 2, 3.09, FLOOR)
+    chain = desk._prepare(stopped, day, request)
     plan = desk._Question(chain).best(request.terms(), request.p2o5_t / 1000)
     down = [b for b in range(chain.hz.nb) if chain.hz.avail[b].get("plant.MEA", 7) == 0]
     fed = [chain.cols.u[ai, :, :, b].ravel() for ai, (_, pl) in enumerate(ARCS) if pl == "MEA" for b in down]

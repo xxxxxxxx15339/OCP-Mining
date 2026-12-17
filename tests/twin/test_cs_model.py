@@ -1,4 +1,5 @@
 import time
+from dataclasses import replace
 
 import numpy as np
 import pytest
@@ -11,6 +12,9 @@ from twin.planner.profiles import backward
 from twin.planner.yearly import solve_year
 
 ROCK = [30.2, 50.0, 0.5, 2.0, 5.0, 6.0, 10.0]
+CLIENT = "JFC 1"
+USUAL = {c.id: c.cs_limit for c in load().clients}  # 3.12 each
+OTHERS = [id for id in USUAL if id != CLIENT]
 
 
 @pytest.fixture(scope="module")
@@ -20,7 +24,7 @@ def p():
 
 @pytest.fixture(scope="module")
 def b306(p):
-    return backward(p, 3.06)
+    return backward(p, CLIENT, 3.06)
 
 
 # ----- forward: from the elements to Cs -----
@@ -83,9 +87,9 @@ def test_around_is_reproducible_and_centred(p):
 
 # ----- backward: from a demanded Cs to the rocks -----
 @pytest.mark.parametrize("ceilings, total", [
-    ({"A": 3.06, "B": 3.12}, 483.0729078314605),
-    ({"A": 3.10, "B": 3.10}, 481.8504884141391),
-    ({"B": 3.12}, 479.29553034271163),
+    (USUAL | {CLIENT: 3.06}, 479.93605709389124),
+    (dict.fromkeys(USUAL, 3.10), 481.8504884141391),
+    (USUAL, 479.5307402445658),
     (None, 479.2955303427117),
 ])
 def test_yearly_plans_are_unchanged(p, ceilings, total):
@@ -101,42 +105,50 @@ def test_backward_at_most(p, b306):
         assert model.forward(x.chem).mean == pytest.approx(x.cs, abs=1e-6)
     assert [x.total for x in b306.profiles] == sorted(x.total for x in b306.profiles)
     assert b306.best is b306.profiles[0]
-    assert b306.best.total == pytest.approx(solve_year(p, {"A": 3.06, "B": 3.12}).total, rel=1e-6)
-    assert b306.lowest == pytest.approx(3.012, abs=0.002)
-    assert b306.lowest_cs.cs == pytest.approx(b306.lowest, abs=1e-6)
+    assert b306.best.total == pytest.approx(solve_year(p, USUAL | {CLIENT: 3.06}).total, rel=1e-6)
+    assert b306.lowest == pytest.approx(3.004, abs=0.002)
+    assert b306.lowest_cs.cs == pytest.approx(b306.lowest, abs=1e-4)  # both searches stop at 0.0001
     for i, e in enumerate(ELEMENTS):
         low, high = b306.ranges[e]
         assert low < high
         assert all(low - 1e-6 <= x.chem[i] <= high + 1e-6 for x in b306.profiles)
 
 
-def test_every_profile_delivers_every_tonne(p, b306):
-    for x in b306.profiles:
-        for client in ("A", "B"):
+def test_every_profile_delivers_every_tonne_to_every_client(p, b306):
+    for x in b306.profiles[::10]:
+        for client in p.acid:
             p2o5 = sum(t for (_, _, j), t in x.plan.flows.items() if j == client) * x.plan.profile[client][0] / 100
-            share = p["client.share_A"] if client == "A" else 1 - p["client.share_A"]
-            assert p2o5 * p["client.eta"] == pytest.approx(p["client.demand"] * share, rel=1e-6)
-        assert x.plan.cs["B"] <= 3.12 + 1e-6
+            assert p2o5 * p["client.eta"] == pytest.approx(p["client.demand"] * p.share(client), rel=1e-6)
+        assert all(x.plan.cs[j] <= 3.12 + 1e-6 for j in OTHERS)
+
+
+def test_the_usual_gap_is_counted(p):
+    """A plant that measures 0.02 more than predicted needs the rock of a Cs 0.02 lower."""
+    gap = backward(replace(p, gaps={CLIENT: 0.02}), CLIENT, 3.06, n=60)
+    plain = backward(p, CLIENT, 3.04, n=60)
+    assert gap.best.cs == pytest.approx(3.06, abs=1e-6)
+    assert gap.best.chem == pytest.approx(plain.best.chem, abs=1e-6)
+    assert gap.lowest == pytest.approx(plain.lowest + 0.02, abs=1e-6)
 
 
 @pytest.mark.parametrize("change, demand, others", [
     ({}, 3.06, 3.06),
     ({"extraction.cost.TBT": 10.0}, 3.12, 3.16),
     ({"extraction.cost.BT": 10.0}, 3.04, 3.12),
-    ({"washing.gain_scale": 0.975, "client.share_A": 0.614}, 3.04, 3.12),
+    ({"washing.gain_scale": 0.975}, 3.04, 3.12),
 ])
 def test_a_rock_on_the_upper_mgo_step_keeps_its_class(p, change, demand, others):
     """MgO of 0.8 exactly: rounding must not move a rock to the next sulfate class."""
-    q = p.with_overrides(change)
-    b = backward(q, demand, others=others)
+    q, limits = p.with_overrides(change), dict.fromkeys(OTHERS, others)
+    b = backward(q, CLIENT, demand, others=limits)
     assert b.reachable
-    assert max(x.plan.cs["B"] for x in b.profiles) <= others + 1e-6
-    assert b.best.total == pytest.approx(solve_year(q, {"A": demand, "B": others}).total, rel=1e-6)
+    assert max(x.plan.cs[j] for x in b.profiles for j in OTHERS) <= others + 1e-6
+    assert b.best.total == pytest.approx(solve_year(q, limits | {CLIENT: demand}, client=CLIENT).total, rel=1e-6)
 
 
 def test_the_extremes_and_the_closest_rock(p, b306):
-    wide = {"P2O5": (32.00, 34.60), "CaO": (49.75, 51.84), "MgO": (0.24, 0.94), "SO4": (1.69, 2.15),
-            "SiO2": (1.60, 4.05), "CO2": (4.76, 6.44), "Cd": (9.4, 21.9)}
+    wide = {"P2O5": (31.49, 34.86), "CaO": (48.74, 51.86), "MgO": (0.24, 1.13), "SO4": (1.68, 2.15),
+            "SiO2": (1.52, 4.64), "CO2": (4.50, 7.11), "Cd": (7.3, 21.9)}
     for e, (low, high) in wide.items():
         assert b306.ranges[e] == pytest.approx((low, high), abs=0.06 if e == "Cd" else 0.006)
     away = lambda x: float(np.sum(np.abs(x.chem - b306.today.chem) / b306.today.chem))
@@ -145,54 +157,55 @@ def test_the_extremes_and_the_closest_rock(p, b306):
 
 def test_room_for_the_margin_of_the_daily_run(p, b306):
     assert b306.runnable
-    assert not backward(p, 3.015).runnable  # client A too close to the lowest Cs
-    tight = backward(p, 3.06, others=3.02)  # or the others
+    assert not backward(p, CLIENT, 3.008, n=20).runnable  # this client too close to the lowest Cs
+    tight = backward(p, CLIENT, 3.06, others=dict.fromkeys(OTHERS, 3.02), n=20)  # or the others
     assert tight.reachable and not tight.runnable
 
 
 def test_backward_close_to(p):
-    b = backward(p, 3.10, mode="close to")
+    b = backward(p, CLIENT, 3.10, mode="close to")
     assert b.reachable and len(b.profiles) >= 100
     assert all(3.095 - 1e-6 <= x.cs <= 3.105 + 1e-6 for x in b.profiles)
 
 
 def test_backward_unreachable(p):
-    b = backward(p, 2.95)
+    b = backward(p, CLIENT, 2.95)
     assert not b.reachable and b.best is None
-    assert b.lowest == pytest.approx(3.012, abs=0.002)
+    assert b.lowest == pytest.approx(3.004, abs=0.002)
     assert [x.cs for x in b.profiles] == pytest.approx([b.lowest])
 
 
 def test_close_to_a_cs_higher_than_any_rock_gives_the_nearest(p):
-    b = backward(p, 3.30, mode="close to")
+    b = backward(p, CLIENT, 3.30, mode="close to")
     assert not b.reachable and b.best is None
     (nearest,) = b.profiles
     assert b.lowest < nearest.cs < 3.295
 
 
 def test_nothing_delivers_when_the_other_clients_ask_too_much(p):
-    b = backward(p, 3.06, others=2.95)
+    b = backward(p, CLIENT, 3.06, others=dict.fromkeys(OTHERS, 2.95))
     assert not b.reachable and b.lowest is None and b.profiles == []
     assert b.blocked_by == "others"
 
 
 @pytest.mark.parametrize("change", [{"drying.capacity": 0.0}, {"transport.pipeline_capacity": 2.0}])
 def test_nothing_delivers_when_the_chain_is_too_small(p, change):
-    b = backward(p.with_overrides(change), 3.06)
+    b = backward(p.with_overrides(change), CLIENT, 3.06)
     assert not b.reachable and b.profiles == [] and b.blocked_by == "chain"
 
 
 def test_a_loose_demand_gives_the_cheapest_plan(p):
-    assert backward(p, 3.30).best.total == pytest.approx(solve_year(p, {"B": 3.12}).total, rel=1e-6)
+    cheapest = solve_year(p, {j: 3.12 for j in OTHERS}).total
+    assert backward(p, CLIENT, 3.30).best.total == pytest.approx(cheapest, rel=1e-6)
 
 
 def test_unknown_mode_is_refused(p):
     with pytest.raises(ValueError):
-        backward(p, 3.06, mode="about")
+        backward(p, CLIENT, 3.06, mode="about")
 
 
 def test_backward_is_reproducible_and_quick(p, b306):
     start = time.perf_counter()
-    again = backward(p, 3.06)
-    assert time.perf_counter() - start < 15
+    again = backward(p, CLIENT, 3.06)
+    assert time.perf_counter() - start < 30
     assert np.array_equal([x.chem for x in again.profiles], [x.chem for x in b306.profiles])

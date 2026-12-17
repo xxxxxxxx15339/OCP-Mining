@@ -7,16 +7,16 @@ from dataclasses import dataclass, field
 import numpy as np
 
 from twin.agents.base import Agent, create, per_day
-from twin.chemistry import predict_cs
-from twin.constants import CLIENTS, CORRIDORS, FAMILIES, MINES, PLANTS, ROUTES
+from twin.chemistry import client_cs
+from twin.constants import CORRIDORS, EXPORT, FAMILIES, MINES, PLANTS, ROUTES
 from twin.ledger import BalanceError, Ledger
 from twin.lot import Lot, Pile
 from twin.params import Params
 from twin.planner.network import make_agents, plant_split
 from twin.planner.yearly import YearPlan, fixed_recipe_year
+from twin.request import Delivery
 from twin.world_state import Links, day_state
 
-ACID = ("A", "B")
 GAP_SHARE = 0.99  # a step that does less than this share of its order logs a gap
 TOLERANCE = 1e-6
 # t of each element per t of rock and per unit of chemistry (% of dry mass; Cd in ppm)
@@ -118,8 +118,8 @@ class World:
         self.availability: dict[str, float] = {}
         # target -> (value, announced last day or None) of the outages running now
         self.outages: dict[str, list[tuple[float, int | None]]] = {}
-        ceiling = params["client.ceiling"]
-        self.ceilings = dict(ceilings) if ceilings else {j: ceiling for j in ACID}
+        # Highest Cs each client accepts when no delivery is running.
+        self.ceilings = {c.id: c.cs_limit for c in params.clients} | dict(ceilings or {})
         self.treated: dict[tuple, Pile] = {
             (pl, f, r): Pile() for pl in PLANTS for f in FAMILIES for r in ROUTES
         }
@@ -131,24 +131,21 @@ class World:
         }
         self.reach: dict[tuple[str, str], float] = dict(self.reach_start)
         self.no_refill: set[tuple[str, str]] = set()  # (mine, family) whose new ore is no longer opened
-        self.shipped_week: dict[str, list[tuple[Lot, float]]] = {j: [] for j in CLIENTS}
-        self.consumed: dict[str, np.ndarray] = {j: np.zeros(8) for j in CLIENTS}  # today's rock, as mass() gives it
+        self.shipped_week: dict[str, list[tuple[Lot, float]]] = {j: [] for j in params.everyone}
+        self.delivered: dict[tuple[str, int], float] = {}  # (client, first week) -> t of P2O5 shipped for a delivery
+        self.consumed: dict[str, np.ndarray] = {j: np.zeros(8) for j in params.everyone}  # today's rock, as mass() gives it
         # What each opening batch at Jorf or in transit is made of: (class, share of its tonnes, chemistry).
         self.opening: dict[str, list[tuple[tuple, float, np.ndarray]]] = {}
         self.treated_capacity = params["washing.stock_capacity"] * 1000
-        share_a = params["client.share_A"]
-        self.jorf_capacity = {
-            "A": params["client.stock_capacity"] * 1000 * share_a,
-            "B": params["client.stock_capacity"] * 1000 * (1 - share_a),
-            "EXPORT": params["client.export_capacity"] * 1000,
-        }
+        self.jorf_capacity = {j: params["client.stock_capacity"] * 1000 * params.share(j) for j in params.acid}
+        self.jorf_capacity[EXPORT] = params["client.export_capacity"] * 1000
         for lot in self.agents["raw_stock"].initial_lots:
             self.ledger.register(lot)
-        self._start(fixed_recipe_orders(params), share_a)
+        self._start(fixed_recipe_orders(params))
         self.start = self._start_levels()
 
     # ----- start: the fixed recipe's normal state -----
-    def _start(self, orders: DayOrders, share_a: float) -> None:
+    def _start(self, orders: DayOrders) -> None:
         p, wash = self.params, self.agents["washing"]
         product, unit_cost, made = {}, {}, {}
         for (m, plant, f, r), t in orders.feed.items():
@@ -160,20 +157,17 @@ class World:
         for k, t in made.items():
             tonnes = p["washing.stock_start"] * self.treated_capacity * t / total
             self.treated[k].add(self._start_lot(f"START-TRT-{'-'.join(k)}", k, tonnes, product[k], unit_cost[k]))
-        jorf_start = {
-            "A": p["client.stock_start"] * 1000 * share_a,
-            "B": p["client.stock_start"] * 1000 * (1 - share_a),
-            "EXPORT": p["client.export_start"] * 1000,
-        }
+        jorf_start = {j: p["client.stock_start"] * 1000 * p.share(j) for j in p.acid}
+        jorf_start[EXPORT] = p["client.export_start"] * 1000
         transport, client = self.agents["transport"], self.agents["client"]
-        for j in CLIENTS:
+        for j in self.params.everyone:
             parts = [
                 (k, t) for (k, c, jj), t in orders.ship.items() if jj == j and t > 0
             ]
             tonnes = sum(t for _, t in parts)
             chem = sum(product[k] * t for k, t in parts) / tonnes
             cost_t = sum(unit_cost[k] * t for k, t in parts) / tonnes
-            mix = ("tank", "mix", "start")
+            mix = (j, "mix", "start")
             made_of = [(k, t / tonnes, product[k]) for k, t in parts]
             self.opening[f"START-JORF-{j}"] = made_of
             client.receive(j, self._start_lot(f"START-JORF-{j}", mix, jorf_start[j], chem, cost_t))
@@ -181,12 +175,12 @@ class World:
                 t = sum(t for (k, cc, jj), t in orders.ship.items() if (cc, jj) == (c, j))
                 if t > 0:
                     self.opening[f"START-TRANSIT-{j}-{c}"] = made_of
-                    lot = self._start_lot(f"START-TRANSIT-{j}-{c}", ("tank", "mix", c), t, chem, cost_t)
+                    lot = self._start_lot(f"START-TRANSIT-{j}-{c}", (j, "mix", c), t, chem, cost_t)
                     transport._queue.append({"arrival": 0, "corridor": c, "client": j, "lot": lot})
 
     def _start_levels(self) -> StartLevels:
         jorf = {}
-        for j in CLIENTS:
+        for j in self.params.everyone:
             pile = self.agents["client"].stock[j]
             parts = [(pile.average(), pile.tonnes())] if pile.tonnes() > 0 else []
             parts += [(lot.chem, lot.tonnes) for jj, _, _, lot in self.agents["transport"].travelling() if jj == j]
@@ -206,6 +200,15 @@ class World:
         self.params = params
         for agent in self.agents.values():
             agent.p = params
+
+    def delivery(self, client: str, day: int) -> Delivery | None:
+        """The accepted request being delivered to this client on this day."""
+        return self.agents["client"].delivery(client, day)
+
+    def limit(self, client: str, day: int) -> float:
+        """Highest Cs this client accepts on a day: that of its accepted delivery, or its usual one."""
+        running = self.delivery(client, day)
+        return self.ceilings[client] if running is None else running.request.cs
 
     def avail(self, key: str) -> float:
         return self.availability.get(key, 1.0)
@@ -237,10 +240,10 @@ class World:
     def run_day(self, orders: DayOrders) -> dict:
         d, a = self.day, self.agents
         if d % 7 == 0:
-            self.shipped_week = {j: [] for j in CLIENTS}
+            self.shipped_week = {j: [] for j in self.params.everyone}
         dry, elements = self.total_mass()
         before = np.concatenate(([dry], elements))
-        links = Links()
+        links = Links(self.params.everyone)
         self.ledger.recent.clear()
         a["client"].withdrawn.clear()
         missing = self._arrive_and_consume(d)
@@ -267,8 +270,8 @@ class World:
             "ore_t": float(mined[0]),
             "shipped_t": ship["tonnes"],
             "missing_p2o5_t": float(
-                missing["A"] + missing["B"]
-                + missing["EXPORT"] * self.params["blending.floor.export"] / 100
+                sum(missing[j] for j in self.params.acid)
+                + missing[EXPORT] * self.params["blending.floor.export"] / 100
             ),
             "cost_usd": ship["rock_usd"] + ship["corridor_usd"] + holding
             + self.params["coordinator.acid_price"] * ship["acid_t"],
@@ -289,14 +292,14 @@ class World:
         for j, lot in self.agents["transport"].arrivals(d, pipeline_up):
             client.receive(j, lot)
         missing = {}
-        for j in CLIENTS:
+        for j in self.params.everyone:
             before = len(client.withdrawn)
             _, short = client.consume(d, j)
             self.consumed[j] = mass(client.withdrawn[before:])
             missing[j] = short if short > 1e-6 else 0.0  # below a gram is rounding
-        over = [j for j in CLIENTS if client.stock[j].tonnes() > self.jorf_capacity[j]]
+        over = [j for j in self.params.everyone if client.stock[j].tonnes() > self.jorf_capacity[j]]
         if over:
-            self.ledger.event(d, "client", "overflow", f"Jorf stock above capacity for {', '.join(over)}")
+            self.ledger.event(d, "client", "overflow", f"Jorf stock above capacity for {', '.join(map(self.params.name, over))}")
         return missing
 
     def _ship(self, d: int, orders: DayOrders, links: Links) -> dict:
@@ -307,7 +310,7 @@ class World:
             "rail": a["drying"].capacity() * min(self.avail("drying"), self.avail("transport.rail")),
         }
         asked = {c: 0.0 for c in CORRIDORS}
-        asked_client = {j: 0.0 for j in CLIENTS}
+        asked_client = {j: 0.0 for j in self.params.everyone}
         for (_, c, j), t in orders.ship.items():
             asked[c] += max(t, 0.0)
             asked_client[j] += max(t, 0.0)
@@ -327,7 +330,7 @@ class World:
             "corridor_t": {c: 0.0 for c in CORRIDORS},
             "footprint": {"water_m3": 0.0, "power_kwh": 0.0, "fuel_l": 0.0, "co2_kg": 0.0},
         }
-        done = {j: 0.0 for j in CLIENTS}
+        done = {j: 0.0 for j in self.params.everyone}
         for (j, c), taken in parts.items():
             batch = a["blending"].step(d, j, c, taken, self.ledger)
             if batch is None:
@@ -342,12 +345,16 @@ class World:
             result["corridor_usd"] += batch.tonnes * transport.unit_cost(c, j)
             for key, value in transport.footprint(c, batch.tonnes).items():
                 result["footprint"][key] += value
-            if j in ACID:
+            if j != EXPORT:
                 p2o5 = batch.tonnes * batch.chem[0] / 100
+                running = self.delivery(j, d)
+                if running is not None:
+                    key = (j, running.request.first_week)
+                    self.delivered[key] = self.delivered.get(key, 0.0) + p2o5
                 result["acid_p2o5_t"] += p["client.eta"] * p2o5
-                result["acid_t"] += predict_cs(batch.chem, p) * p["client.eta"] * p2o5
-        for j in CLIENTS:
-            self._gap("blending", j, asked_client[j], done[j], "shipped")
+                result["acid_t"] += client_cs(batch.chem, p, j) * p["client.eta"] * p2o5
+        for j in self.params.everyone:
+            self._gap("blending", p.name(j), asked_client[j], done[j], "shipped")
         return result
 
     def _feed(self, d: int, orders: DayOrders, links: Links) -> dict:

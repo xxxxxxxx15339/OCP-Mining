@@ -2,24 +2,24 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 
 import numpy as np
 import pandas as pd
 
-from twin.agents.client import Alert
-from twin.chemistry import predict_cs
-from twin.constants import FAMILIES, MINES
+from twin.agents.client import GAP_WEEKS, Alert, usual_gap
+from twin.chemistry import client_cs, predict_cs
+from twin.constants import ELEMENTS, FAMILIES, MINES
 from twin.layout import Layout, default_layout
 from twin.ledger import Ledger
 from twin.lot import blend
 from twin.params import Params, load
 from twin.policies import POLICIES, Plan, Policy
+from twin.request import WEEK, Delivery
 from twin.scenarios import SCENARIOS, Change, Scenario
 from twin.situation import Situation
-from twin.world import ACID, World
+from twin.world import World
 
-WEEK = 7
 ABOVE_TOLERANCE = 0.0005
 RECENT_WEEKS = 4
 NAMES = {
@@ -53,7 +53,9 @@ class Run:
     overrides: dict = field(repr=False)
     models: dict | None = field(repr=False)
     situations: list[Situation] = field(repr=False)  # the chain at the end of each day, for the next day's planner
-    beliefs: list[Params] = field(repr=False)  # the planner's parameters at the end of each day
+    beliefs: list[Params] = field(repr=False)  # the planner's parameters on each day, usual Cs gaps included
+    deliveries: tuple[Delivery, ...] = ()  # the accepted requests it had to serve
+    keeps_promises: bool = True  # its policy plans accepted requests
 
     def summary(self) -> dict:
         fed = sum(pl["t"] for s in self.states for pl in s["plants"].values())
@@ -74,15 +76,25 @@ class Run:
 class _Loop:
     """State of one run that is not the world: the planner's parameters, alerts, pending work."""
 
-    def __init__(self, scenario: Scenario, world: World, planner: Params, ceiling_changes):
-        self.scenario, self.world, self.planner = scenario, world, planner
-        self.ceiling_changes = [c for c in ceiling_changes if c[0] > 0]
-        self.alerts = {
-            j: Alert(planner["client.noise"], planner["client.noise_persistence"]) for j in ACID
-        }
+    def __init__(self, scenario: Scenario, world: World, planner: Params, deliveries, past):
+        self.scenario, self.world, self.planner, self.deliveries = scenario, world, planner, deliveries
+        self.alerts = {j: Alert(planner["client.noise"], planner["client.noise_persistence"]) for j in planner.acid}
+        # Measured minus predicted Cs of each client, week by week. Without a past: 26 weeks of exact predictions.
+        before = {c.id: np.zeros(GAP_WEEKS if c.since is None else 0) for c in planner.clients} | dict(past or {})
+        self.misses: dict[str, list[float]] = {j: list(before[j]) for j in planner.acid}
         self.corrections: dict[int, list[str]] = {}  # day -> clients whose alarm is due
         self.corrected = False  # a correction was made at the end of yesterday
+        self.late: dict[tuple[str, int], float] = {}  # delivery -> t of P2O5 last said to be late
         self.week_rows: list[dict] = []
+        self._learn()
+
+    def _learn(self) -> None:
+        """The usual gap of each client, from its history. What is expected of its plant moves with it."""
+        gaps = {j: usual_gap(misses).value for j, misses in self.misses.items()}
+        for j, alert in self.alerts.items():
+            alert.rebase(gaps[j] - self.planner.gap(j))
+        self.planner = replace(self.planner, gaps=gaps)
+        self.world.set_params(replace(self.world.params, gaps=gaps))
 
     def apply_changes(self, day: int) -> list[str]:
         """Apply what changes today; return the reasons the planner is told about."""
@@ -106,10 +118,15 @@ class _Loop:
             elif world.availability.pop(target, None) is not None:
                 world.outages.pop(target, None)
                 world.ledger.event(day, "coordinator", "outage", f"{NAMES.get(target, target)} back in service")
-        for when, client, ceiling in self.ceiling_changes:
-            if when == day:
-                world.ceilings[client] = ceiling
-                reasons.append("ceiling")
+        for d in self.deliveries:
+            if d.agreed + 1 == day and d.request.client in world.params.acid:
+                world.agents["client"].deliveries.append(d)
+                first, last = d.request.days
+                world.ledger.event(
+                    day, "client", "request", f"{world.params.name(d.request.client)}: accepted delivery of "
+                    f"{d.request.p2o5_t:,.0f} t of P2O5 from day {first} to day {last}, Cs up to {d.request.cs:.3f}",
+                    client=d.request.client)
+                reasons.append("request")
         if self.corrected:
             self.corrected = False
             reasons.append("correction")
@@ -134,7 +151,7 @@ class _Loop:
                 self.planner = self.planner.with_overrides({key: self.planner[key] * change.value})
             return ["demand"]
         if change.kind == "ceiling":
-            for j in ACID if change.target == "" else (change.target,):
+            for j in world.params.acid if change.target == "" else (change.target,):
                 world.ceilings[j] = change.value
             return ["ceiling"]
         if change.kind == "hidden":  # the world only: the planner is never told
@@ -156,54 +173,65 @@ class _Loop:
         self.world.set_params(self.world.params.with_overrides(values))
         self.planner = self.planner.with_overrides(values)
 
-    def _correct(self, day: int, clients: list[str]) -> None:
-        # One level is shared by A and B: alarms due the same day move it once, by their mean.
-        delta = float(np.mean([self.alerts[j].correction() for j in clients]))
-        table = self.planner.table
-        old = self.planner["client.level"]
-        new = float(np.clip(old + delta, table.at["client.level", "min"], table.at["client.level", "max"]))
-        self.planner = self.planner.with_overrides({"client.level": new})
-        for alert in self.alerts.values():  # their misses were measured against the old level
-            alert.rebase(new - old)
+    def _correct(self, day: int, client: str) -> None:
+        """After an alarm: the weeks before the change are read as if they had been at the new level."""
+        alert, old = self.alerts[client], self.planner.gap(client)
+        misses, since = self.misses[client], alert.since_change
+        for week in range(len(misses) - since):
+            misses[week] += alert.correction()
+        self._learn()
         self.corrected = True
         self.world.ledger.event(
             day, "client", "correction",
-            f"Planner's Cs level moved from {old:.3f} to {new:.3f} after the alert for {', '.join(clients)}",
+            f"Usual Cs gap of {self.planner.name(client)} moved from {old:+.3f} to {self.planner.gap(client):+.3f} "
+            f"after the alert", client=client,
         )
 
+    def tell_late(self, plan: Plan) -> None:
+        """A delivery that can no longer leave in time is said once, then again when it gets much worse."""
+        for (client, week), t in plan.late.items():
+            if t > 1.2 * self.late.get((client, week), 0.0) + 1.0:
+                self.late[(client, week)] = t
+                self.world.ledger.event(
+                    plan.day, "coordinator", "late", f"{self.planner.name(client)}: {t:,.0f} t of P2O5 of its "
+                    "delivery cannot leave in time within its limits. Ask the client for a later end or a higher Cs",
+                    client=client)
+
     def close_week(self, day: int) -> None:
+        """The results of the week, which the planner knows the next morning."""
         world, week = self.world, day // WEEK
-        for j in ACID:
+        for j in world.params.acid:
             chem, tonnes, _ = blend(world.shipped_week[j])
-            row = {"week": week, "client": j}
+            row = {"week": week, "client": j, "gap": self.planner.gap(j)}
             if tonnes > 0:
-                cs = predict_cs(chem, world.params)
-                predicted = predict_cs(chem, self.planner)
-                measured = world.agents["client"].measure(week, j, cs)
-                ratio = chem[1] / chem[0]
+                cs = client_cs(chem, world.params, j)
+                predicted = client_cs(chem, self.planner, j)
+                measured = world.agents["client"].measure(week, j, predict_cs(chem, world.params))
+                if day >= (world.params.client(j).since or 0) + WEEK - 1:  # a new client has no results before
+                    self.misses[j].append(measured - predicted + self.planner.gap(j))
             else:
-                cs = predicted = measured = ratio = float("nan")
+                cs = predicted = measured = float("nan")
                 chem = np.full(7, np.nan)
-            ceiling = world.ceilings[j]
+            ceiling = world.limit(j, day)
             alarm = self.alerts[j].update(measured, predicted)
             row |= {
                 "cs": float(cs), "ceiling": float(ceiling),
                 "above": bool(tonnes > 0 and cs > ceiling + ABOVE_TOLERANCE),
                 "predicted": float(predicted), "measured": float(measured), "alarm": bool(alarm),
-                "P2O5": float(chem[0]), "CaO": float(chem[1]), "MgO": float(chem[2]), "SO4": float(chem[3]),
-                "ratio": float(ratio),
+                **dict(zip(ELEMENTS, map(float, chem))), "ratio": float(chem[1] / chem[0]),
             }
             self.week_rows.append(row)
             if alarm:
                 recent = [
                     r for r in self.week_rows if r["client"] == j and not np.isnan(r["measured"])
                 ][-RECENT_WEEKS:]
-                text = world.agents["investigator"].report(day, j, world.ledger, recent)
+                text = world.agents["investigator"].report(day, world.params.name(j), world.ledger, recent)
                 world.ledger.event(day, "client", "alert", text, client=j)
                 self.corrections.setdefault(day + WEEK, []).append(j)
+        self._learn()
         # Due corrections come after this week's results, so they include the week after the alarm.
-        if day in self.corrections:
-            self._correct(day, self.corrections.pop(day))
+        for client in self.corrections.pop(day, []):
+            self._correct(day, client)
 
 
 def simulate(
@@ -212,28 +240,28 @@ def simulate(
     days: int = 90,
     seed: int = 0,
     overrides: dict | None = None,
-    ceiling_changes=(),
     models: dict | None = None,
     on_day=None,
     layout: Layout | None = None,
     drift=None,
+    past: dict[str, np.ndarray] | None = None,
+    deliveries: tuple[Delivery, ...] = (),
 ) -> Run:
     """policy: a name from POLICIES or a Policy object.
-    ceiling_changes: ((day, client, ceiling), ...); day 0 entries replace the starting ceiling.
     layout: sources, lines, tanks and clients; None is the starting one, which changes no parameter.
-    drift: the ore's slow drift day by day, instead of a random one (twin/history.py)."""
+    drift: the ore's slow drift day by day, instead of a random one (twin/history.py).
+    past: client -> measured minus predicted Cs of the weeks before the run (twin/history.py).
+    deliveries: accepted requests. The chain knows each one from the day after it was accepted."""
     sc = SCENARIOS[scenario] if isinstance(scenario, str) else scenario
     layout = layout or default_layout()
     base = layout.apply(load()).with_overrides(overrides or {})
-    ceilings = {j: sc.start_ceiling(base) for j in ACID}
-    for day, client, ceiling in ceiling_changes:
-        if day == 0:
-            ceilings[client] = ceiling
-    world = World(base.with_overrides(sc.world), seed, models, ceilings)
+    chosen: Policy = policy if isinstance(policy, Policy) else POLICIES[policy]()
+    if deliveries and not chosen.keeps_promises:
+        raise ValueError(f"{chosen.name} does not plan accepted requests: choose a coordinator.")
+    world = World(base.with_overrides(sc.world), seed, models)
     if drift is not None:
         world.agents["deposit"].path = drift
-    loop = _Loop(sc, world, base.with_overrides(sc.planner), ceiling_changes)
-    chosen: Policy = policy if isinstance(policy, Policy) else POLICIES[policy]()
+    loop = _Loop(sc, world, base.with_overrides(sc.planner), deliveries, past)
     replan = round(loop.planner["coordinator.replan_days"])
     plans: list[Plan] = []
     states: list[dict] = []
@@ -243,16 +271,17 @@ def simulate(
         if day == 0 or reasons or chosen.daily or day - plans[-1].day >= replan:
             reason = reasons[0] if reasons else "planning day"
             plans.append(chosen.plan(world, loop.planner, reason))
+            loop.tell_late(plans[-1])
             if not (chosen.daily and reason == "planning day"):
                 world.ledger.event(day, "coordinator", "plan", f"{chosen.name}: new plan ({reason}), {plans[-1].status}")
             replan = round(loop.planner["coordinator.replan_days"])
         plan = plans[-1]
         orders = plan.orders[min(day - plan.day, len(plan.orders) - 1)]
         states.append(world.run_day(orders))
+        beliefs.append(loop.planner)
         if (day + 1) % WEEK == 0:
             loop.close_week(day)
         situations.append(Situation.of(world, live=False))
-        beliefs.append(loop.planner)
         if on_day is not None:
             on_day(day, days)
     flows = [
@@ -260,8 +289,8 @@ def simulate(
         for s in states
         for (src, dst), v in s["links"].items()
     ]
-    week_columns = ["week", "client", "cs", "ceiling", "above", "predicted", "measured", "alarm",
-                    "P2O5", "CaO", "MgO", "SO4", "ratio"]
+    week_columns = ["week", "client", "cs", "ceiling", "above", "predicted", "measured", "gap", "alarm",
+                    *ELEMENTS, "ratio"]
     return Run(
         scenario=sc.key,
         policy=chosen.name,
@@ -279,4 +308,6 @@ def simulate(
         models=models,
         situations=situations,
         beliefs=beliefs,
+        deliveries=tuple(deliveries),
+        keeps_promises=chosen.keeps_promises,
     )

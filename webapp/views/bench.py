@@ -15,7 +15,7 @@ SHORT = {"Fixed recipe": "Fixed<br>recipe", "Local rules": "Local<br>rules", "Co
 CHARTS = (
     ("total_cost_t", "Total cost, $/t P₂O₅", "$%{y:,.1f}", ",.0f"),
     ("cs_mean", "Mean weekly Cs", "%{y:.3f}", ".3f"),
-    ("weeks_above", "Weekly checks above the ceiling", "%{y:.0f}", ",.0f"),
+    ("weeks_above", "Weekly checks above the Cs limit", "%{y:.0f}", ",.0f"),
     ("missing_t", "Missing P₂O₅, t", "%{y:,.0f} t", ",.0f"),
     ("washed_share", "Share of ore washed", "%{y:.0%}", ".0%"),
 )
@@ -78,7 +78,7 @@ def chart(results: pd.DataFrame, column: str, title: str, hover: str, tick: str,
                     hovertemplate="Mean: " + hover + "<extra></extra>")
     if ceiling is not None:
         fig.add_hline(y=ceiling, line={"color": "gray", "width": 1.5, "dash": "dash"},
-                      annotation_text=f"ceiling {ceiling:.2f}", annotation_position="top left")
+                      annotation_text=f"limit {ceiling:.2f}", annotation_position="top left")
     yaxis = {"tickformat": tick}
     if column in COUNTS:  # tonnes and weeks start at zero; all zero gets one tick, not a made-up scale
         yaxis |= {"rangemode": "tozero"} if results[column].max() > 0 else {"range": [-0.5, 1], "tickvals": [0]}
@@ -100,11 +100,11 @@ repeats, days, checks = int(summary.repeats.max()), int(results.days.iloc[0]), i
 st.markdown(f"**{repeats} repeats of {days} days for each cell**, saved {results.saved.iloc[0]}. "
             f"Cost is the mean, with the 5 % to 95 % range in brackets; with {repeats} repeats that range is close "
             f"to the lowest and highest run. A weekly check is one client's Cs for one week: {checks} per run.")
-st.info("How to read it: compare the policies along a row. A cheaper policy is not better if it breaks the "
-        "ceiling (✕) or leaves tonnes missing (⚠): its saving is paid by the client's acid or by rock not "
+st.info("How to read it: compare the policies along a row. A cheaper policy is not better if it breaks a "
+        "client's Cs limit (✕) or leaves tonnes missing (⚠): its saving is paid by the client's acid or by rock not "
         "delivered.", icon=":material/lightbulb:")
-st.caption("Missing tonnes: when no blend can meet the ceiling, the coordinators do not plan to ship above it; they "
-           "leave tonnes missing and propose a counter-offer.")
+st.caption("Missing tonnes: when no blend can keep a client's limit, the coordinators do not plan to ship above it: "
+           "they leave tonnes missing.")
 if (summary.repeats < repeats).any() or len(summary) < len(SCENARIOS) * len(POLICIES):
     st.caption("Some runs stopped with an error and are not in the file: their cells say how many runs were saved.")
 st.markdown(table(summary, checks, repeats), unsafe_allow_html=True)
@@ -117,8 +117,8 @@ scenario = st.selectbox("Scenario", keys, index=keys.index("normal") if "normal"
 picked = SCENARIOS[scenario]
 st.caption(f"{subscripts(picked.shows)}. Each dot is one repeat (seed), the grey bar is the mean of the "
            f"{repeats} repeats.")
-steady = not any(change.kind == "ceiling" for change in picked.changes)
-ceiling = picked.start_ceiling(default_params())  # the bench runs with the default parameters
+limits = {c.cs_limit for c in default_params().clients}  # the bench runs with the starting configuration
+steady = len(limits) == 1 and not any(change.kind == "ceiling" for change in picked.changes)
 rows = results[results.scenario == scenario]
 counts = rows.groupby("policy").seed.count()
 notes = [f"{policy}: no saved run in this scenario" for policy in POLICIES if policy not in counts.index]
@@ -128,4 +128,4 @@ if notes:
 columns = st.columns(3, gap="medium")
 for i, (column, title, hover, tick) in enumerate(CHARTS):
     with columns[i % 3]:
-        chart(rows, column, title, hover, tick, ceiling if column == "cs_mean" and steady else None)
+        chart(rows, column, title, hover, tick, min(limits) if column == "cs_mean" and steady else None)

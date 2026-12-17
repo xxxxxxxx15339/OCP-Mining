@@ -7,9 +7,8 @@ from dataclasses import dataclass, replace
 
 import numpy as np
 
-from twin.layout import Layout
+from twin.request import WEEK, Delivery
 
-WEEK = 7
 Held = tuple[float, np.ndarray | None]  # t, chemistry
 
 
@@ -29,7 +28,9 @@ class Situation:
     start: object  # StartLevels: the stocks the planners refill to
     treated_capacity: float
     jorf_capacity: dict[str, float]
-    ceilings: dict[str, float]
+    ceilings: dict[str, float]  # highest Cs of each client outside its deliveries
+    deliveries: tuple[Delivery, ...]  # accepted requests known by now
+    delivered: dict[tuple[str, int], float]  # (client, first week) -> t of P2O5 shipped for it so far
     models: dict[str, type]  # agent key -> its class
 
     @classmethod
@@ -55,35 +56,14 @@ class Situation:
             shipped=shipped, reach=dict(world.reach), no_refill=frozenset(world.no_refill),
             availability=dict(world.availability), outages=dict(world.outages), start=world.start,
             treated_capacity=world.treated_capacity, jorf_capacity=dict(world.jorf_capacity),
-            ceilings=dict(world.ceilings), models={k: type(a) for k, a in world.agents.items()},
+            ceilings=dict(world.ceilings), deliveries=tuple(world.agents["client"].deliveries),
+            delivered=dict(world.delivered), models={k: type(a) for k, a in world.agents.items()},
         )
         return new if live else replace(new, availability=_going_on(new.outages, new.day))
 
     def available(self, day: int) -> dict[str, float]:
         """Availability on a future day: the lowest value of the stops still running then."""
         return dict(self.availability) if day == self.day else _going_on(self.outages, day)
-
-    def by_client(self, layout: Layout) -> Situation:
-        """The two groups of the daily run, shared out between their clients by consumption."""
-        share = {c.id: (layout.group(c.name), layout.share(c.name)) for c in layout.clients}
-
-        def split(amounts: dict, part):
-            return {**{id: part(amounts[j], s) for id, (j, s) in share.items()}, "EXPORT": amounts["EXPORT"]}
-
-        def scaled(x, s):
-            return x[0] * s, x[1]
-
-        return replace(
-            self,
-            jorf=split(self.jorf, scaled),
-            transit=[(id, c, a, t * s, chem) for j, c, a, t, chem in self.transit if j != "EXPORT"
-                     for id, (group, s) in share.items() if group == j]
-            + [x for x in self.transit if x[0] == "EXPORT"],
-            shipped=split(self.shipped, lambda x, s: (x[0] * s, x[1] * s)),
-            start=replace(self.start, jorf=split(self.start.jorf, scaled)),
-            jorf_capacity=split(self.jorf_capacity, lambda x, s: x * s),
-            ceilings={c.id: c.cs_limit for c in layout.clients},
-        )
 
 
 def _going_on(outages: dict, day: int) -> dict[str, float]:

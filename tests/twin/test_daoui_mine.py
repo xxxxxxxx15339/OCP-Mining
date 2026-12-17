@@ -1,10 +1,13 @@
+import re
+import xml.etree.ElementTree as ET
+
 import pytest
 
 from twin.constants import ARCS, MINES
 from twin.params import load
+from twin.physical import view
 from twin.planner.network import build_network, plant_split
 from twin.planner.yearly import solve_year
-from twin.policies import Coordinator
 from twin.run import simulate
 from twin.scenarios import SCENARIOS, Change, Scenario
 from webapp.chain_map import chain_svg
@@ -17,7 +20,7 @@ def p():
 
 def test_khouribga_total_and_costs_do_not_move(p):
     assert sum(p[f"extraction.capacity.{m}"] for m in MINES) == pytest.approx(34.5)
-    plan = solve_year(p, {"A": 3.06, "B": 3.06})
+    plan = solve_year(p, dict.fromkeys(p.acid, 3.06))
     assert plan.total == pytest.approx(494.5, rel=0.005)
     assert plan.mines["DA"] > 0
 
@@ -46,7 +49,7 @@ def test_simple_policies_use_the_new_mine(policy):
 
 def test_mine_runs_out_without_missing_tonnes(p):
     ends = Scenario("ends", "Ends", "", changes=(Change(0, "reach", "mine.DA", 8.0),))  # 8 days of ore at full capacity
-    run = simulate(ends, Coordinator(counter_offers=False), days=35)
+    run = simulate(ends, "Coordinator", days=35)
     mined = [s["mines"]["DA"]["t"] for s in run.states]
     assert sum(mined) <= 8 * p["extraction.capacity.DA"] * 1e6 / 365 + 1
     assert mined[-1] < 1
@@ -61,5 +64,6 @@ def test_scenario_daoui_ends_is_registered():
 
 def test_map_names_the_mine_and_the_plant():
     run = simulate("normal", "Fixed recipe", days=2)
-    svg = chain_svg(run.states[1])
-    assert svg.count(">Daoui</text>") == 2  # the mine and the plant
+    parts = {g.get("data-node"): " ".join(g.itertext()) for g in ET.fromstring(chain_svg(view(run), 1)).iter() if g.get("data-node")}
+    assert "Daoui mine" in parts["mine.DA"] and "Daoui washing plant" in parts["plant.Daoui"]
+    assert not any(re.search(r"\bDA\b", text) for text in parts.values())

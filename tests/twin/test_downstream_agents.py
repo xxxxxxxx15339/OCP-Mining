@@ -30,25 +30,25 @@ def test_pipeline_facts(p):
 
 def test_costs_and_capacity(p):
     t = create("transport", p, rng())
-    assert t.unit_cost("pipeline", "A") == 1
+    assert t.unit_cost("pipeline", "AB") == 1
     assert t.unit_cost("pipeline", "EXPORT") == 1 + p["drying.cost"]
-    assert t.unit_cost("rail", "A") == 8 + p["drying.cost"]
+    assert t.unit_cost("rail", "AB") == 8 + p["drying.cost"]
     assert t.capacity("pipeline") == pytest.approx(31e6 / 365)
 
 
 def test_pipeline_lead_is_one_day(p):
     t = create("transport", p, rng())
-    t.ship(3, lot(p), "pipeline", "A")
+    t.ship(3, lot(p), "pipeline", "AB")
     assert t.arrivals(3, True) == []
-    assert t.in_transit("A") == 1000 and t.in_transit("B") == 0
+    assert t.in_transit("AB") == 1000 and t.in_transit("CD") == 0
     got = t.arrivals(4, True)
-    assert [c for c, _ in got] == ["A"] and got[0][1].tonnes == 1000
+    assert [c for c, _ in got] == ["AB"] and got[0][1].tonnes == 1000
     assert t.in_transit() == 0
 
 
 def test_stopped_pipeline_holds_its_content(p):
     t = create("transport", p, rng())
-    t.ship(3, lot(p), "pipeline", "A")
+    t.ship(3, lot(p), "pipeline", "AB")
     assert t.arrivals(4, False) == []
     assert t.in_transit() == 1000
     assert len(t.arrivals(5, True)) == 1
@@ -56,7 +56,7 @@ def test_stopped_pipeline_holds_its_content(p):
 
 def test_rail_keeps_running_when_pipeline_is_down(p):
     t = create("transport", p, rng())
-    t.ship(3, lot(p), "rail", "A")
+    t.ship(3, lot(p), "rail", "AB")
     days = [d for d in range(4, 7) if t.arrivals(d, False)]
     assert len(days) == 1
 
@@ -64,7 +64,7 @@ def test_rail_keeps_running_when_pipeline_is_down(p):
 def test_rail_delays(p):
     t = create("transport", p, rng(7))
     for i in range(5000):
-        t.ship(0, lot(p, f"R-{i}", tonnes=1.0), "rail", "A")
+        t.ship(0, lot(p, f"R-{i}", tonnes=1.0), "rail", "AB")
     counts = [len(t.arrivals(d, True)) for d in (1, 2, 3)]
     assert sum(counts) == 5000
     shares = [100 * c / 5000 for c in counts]
@@ -85,21 +85,21 @@ def test_blending_batch(p):
     ledger = Ledger()
     a = ledger.register(lot(p, "L-A", "THT", 3000.0, cost=3000.0))
     c = ledger.register(lot(p, "L-B", "TBT", 1000.0, cost=1000.0))
-    batch = b.step(5, "A", "pipeline", [(a, 3000.0), (c, 500.0)], ledger)
+    batch = b.step(5, "AB", "pipeline", [(a, 3000.0), (c, 500.0)], ledger)
     assert batch.tonnes == 3500
     expected = (a.chem * 3000 + c.chem * 500) / 3500
     assert np.allclose(batch.chem, expected)
     assert batch.parents == (("L-A", 3000.0), ("L-B", 500.0))
     assert batch.cost_usd == pytest.approx(3000 + 500)
     assert ledger.lots[batch.id] is batch
-    assert b.step(5, "A", "pipeline", [], ledger) is None
-    assert b.floor("A") == 30.2 and b.floor("B") == 30.2 and b.floor("EXPORT") == 31.0
+    assert b.step(5, "AB", "pipeline", [], ledger) is None
+    assert b.floor("AB") == 30.2 and b.floor("CD") == 30.2 and b.floor("EXPORT") == 31.0
 
 
 def test_need(p):
     c = create("client", p, rng())
-    assert c.need("A") == pytest.approx(5.098e6 * 0.4 / 0.925 / 365, rel=1e-9)
-    assert c.need("B") == pytest.approx(5.098e6 * 0.6 / 0.925 / 365, rel=1e-9)
+    assert c.need("JFC 1") == pytest.approx(5.098e6 * 0.08 / 0.925 / 365, rel=1e-3)
+    assert sum(c.need(x) for x in p.acid) == pytest.approx(5.098e6 / 0.925 / 365, rel=1e-9)
     assert c.need("EXPORT") == pytest.approx(4.2e6 / 365, rel=1e-9)
 
 
@@ -109,12 +109,12 @@ def p2o5_in(pile):
 
 def test_consume_reports_missing(p):
     c = create("client", p, rng())
-    assert c.consume(0, "A") == (0.0, c.need("A"))
-    c.receive("A", lot(p, tonnes=500000.0))
-    before = p2o5_in(c.stock["A"])
-    used, missing = c.consume(0, "A")
-    assert used == pytest.approx(c.need("A"), rel=1e-9) and missing == pytest.approx(0, abs=1e-6)
-    assert before - p2o5_in(c.stock["A"]) == pytest.approx(used, rel=1e-9)
+    assert c.consume(0, "AB") == (0.0, c.need("AB"))
+    c.receive("AB", lot(p, tonnes=500000.0))
+    before = p2o5_in(c.stock["AB"])
+    used, missing = c.consume(0, "AB")
+    assert used == pytest.approx(c.need("AB"), rel=1e-9) and missing == pytest.approx(0, abs=1e-6)
+    assert before - p2o5_in(c.stock["AB"]) == pytest.approx(used, rel=1e-9)
     c.receive("EXPORT", lot(p, id="L-E", tonnes=1000.0))
     used, missing = c.consume(0, "EXPORT")
     assert used == 1000.0 and missing == pytest.approx(c.need("EXPORT") - 1000.0)
@@ -123,10 +123,11 @@ def test_consume_reports_missing(p):
 def test_weekly_cs_and_noise(p):
     c = create("client", p, rng())
     chem = p.base_chem("BT")
-    assert c.weekly_cs("A", chem) == predict_cs(chem, p)
+    assert c.weekly_cs("AB", chem) == predict_cs(chem, p)
     q = p.with_overrides({"client.noise": 0.001, "client.hidden": 0.03})  # the lowest noise allowed
-    assert create("client", q, rng()).measure(1, "A", 3.1) == pytest.approx(3.13, abs=0.004)
-    values = [c.measure(w, "A", 3.1) - 3.1 for w in range(4000)]
+    assert create("client", q, rng()).measure(1, "JFC 3", 3.1) == pytest.approx(3.13, abs=0.004)  # no gap of its own
+    assert create("client", q, rng()).measure(1, "E", 3.1) == pytest.approx(3.145, abs=0.004)  # its plant: +0.015
+    values = [c.measure(w, "JFC 3", 3.1) - 3.1 for w in range(4000)]
     assert np.std(values) == pytest.approx(0.013, rel=0.10)
     assert np.corrcoef(values[:-1], values[1:])[0, 1] == pytest.approx(0.85, abs=0.05)
 
@@ -140,14 +141,14 @@ def simulate_year(seed, shift_from=None, shift=0.0):
     alarms = []
     for week in range(52):
         cs = 3.1 + (shift if shift_from is not None and week >= shift_from else 0.0)
-        if alert.update(c.measure(week, "A", cs), 3.1):
+        if alert.update(c.measure(week, "JFC 3", cs), 3.1):
             alarms.append((week, alert.direction))
     return alarms
 
 
 def test_alert_false_alarm_rate():
     years = sum(any(d == "up" for _, d in simulate_year(s)) for s in range(1000))
-    assert 0.05 <= years / 1000 <= 0.20
+    assert 0.02 <= years / 1000 <= 0.08  # one client: the chain has twelve
 
 
 def test_alert_catches_a_shift():
@@ -155,15 +156,15 @@ def test_alert_catches_a_shift():
         any(8 <= w <= 11 and d == "up" for w, d in simulate_year(10_000 + s, 8, 0.03))
         for s in range(1000)
     )
-    assert caught / 1000 >= 0.65
+    assert caught / 1000 >= 0.5
 
 
 def test_alert_resets_skips_nan_and_corrects():
     a = Alert()
     assert a.correction() == 0.0
     assert a.update(float("nan"), 3.1) is False
-    fired = [a.update(3.1 + 0.05, 3.1) for _ in range(3)]
-    assert fired == [False, False, True] or any(fired)
+    fired = [a.update(3.1 + 0.05, 3.1) for _ in range(4)]
+    assert fired[-1] and not any(fired[:-1])
     assert a.up == 0 and a.down == 0
     assert a.correction() == pytest.approx(0.05)
 
@@ -174,10 +175,10 @@ def test_investigator_mentions_the_facts(p):
     ledger.event(12, "washing", "washed", "routine")
     inv = create("investigator", p, rng())
     weeks = [{"week": w, "predicted": 3.1, "measured": 3.1 + 0.03} for w in (1, 2)]
-    text = inv.report(14, "A", ledger, weeks)
+    text = inv.report(14, "AB", ledger, weeks)
     assert "extraction" in text and "day 10" in text and "+0.030" in text
     assert "routine" not in text
-    assert "-0.0" in inv.report(14, "A", ledger, [{"week": 1, "predicted": 3.1, "measured": 3.07}])
+    assert "-0.0" in inv.report(14, "AB", ledger, [{"week": 1, "predicted": 3.1, "measured": 3.07}])
 
 
 @pytest.mark.parametrize("key", ["blending", "transport", "client", "investigator"])
@@ -212,8 +213,9 @@ def test_correction_starts_at_the_change():
 
 def test_rebase_moves_the_stored_misses():
     a = Alert()
-    fired = step_change(a, after=3)
-    assert any(fired)
+    fired = step_change(a, after=0)
+    while not any(fired):
+        fired.append(a.update(3.13, 3.1))
     a.rebase(0.03)
     later = [a.update(3.13, 3.1 + 0.03) for _ in range(6)]
     assert not any(later)

@@ -20,7 +20,7 @@ def test_small_bench():
     assert len(results) == 4
     seeds = results.groupby("policy").seed.apply(sorted)
     assert seeds["Fixed recipe"] == seeds["Local rules"] == [0, 1]
-    assert (results.days == 14).all() and (results.weekly_checks == 4).all()
+    assert (results.days == 14).all() and (results.weekly_checks == 24).all()
     summary = summarise(results)
     assert len(summary) == 2
     assert {"total_cost_t_mean", "total_cost_t_p05", "total_cost_t_p95", "repeats"} <= set(summary.columns)

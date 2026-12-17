@@ -1,5 +1,5 @@
 {
-  "note": "Starting configuration, after OCP's screen 'Vue globale supply chain'. Names: OCP's screen. Weights, mixes, consumptions and Cs gaps: assumed; together they give the mixes, the demand and Client A's share of the other data files.",
+  "note": "Starting configuration, after OCP's screen 'Vue globale supply chain'. Names: OCP's screen. Weights, mixes, consumptions and Cs gaps: assumed; together they give the mixes and the demand of the other data files.",
   "families": ["THT", "HTN-HTM", "MT", "BTR", "BT", "TBT"],
   "sources": [
     {"mine": "SC", "name": "SC1 T1", "weight": 30, "mix": [0.05, 0.16, 0.26, 0.24, 0.22, 0.07]},
@@ -21,17 +21,17 @@
     {"plant": "MEA", "name": "HG", "families": ["THT", "HTN-HTM", "MT"], "head_tanks": 1, "terminal_tanks": 2}
   ],
   "clients": [
-    {"name": "AB", "demand_kt": 458.82, "cs_gap": 0.012, "negotiating": false},
-    {"name": "CD", "demand_kt": 458.82, "cs_gap": 0.008, "negotiating": false},
-    {"name": "XY", "demand_kt": 509.80, "cs_gap": 0.006, "negotiating": false},
-    {"name": "ZU", "demand_kt": 458.82, "cs_gap": -0.004, "negotiating": false},
-    {"name": "E", "demand_kt": 305.88, "cs_gap": 0.015, "negotiating": false},
-    {"name": "PMP", "demand_kt": 407.84, "cs_gap": -0.010, "negotiating": false},
-    {"name": "IMACID", "demand_kt": 458.82, "cs_gap": -0.012, "negotiating": false},
-    {"name": "JFC 1", "demand_kt": 407.84, "cs_gap": 0.005, "negotiating": true},
-    {"name": "JFC 2", "demand_kt": 407.84, "cs_gap": -0.003, "negotiating": true},
-    {"name": "JFC 3", "demand_kt": 407.84, "cs_gap": 0.0, "negotiating": true},
-    {"name": "JFC 4", "demand_kt": 407.84, "cs_gap": -0.004, "negotiating": true},
-    {"name": "JFC 5", "demand_kt": 407.84, "cs_gap": 0.002, "negotiating": true}
+    {"name": "AB", "demand_kt": 458.82, "cs_gap": 0.012},
+    {"name": "CD", "demand_kt": 458.82, "cs_gap": 0.008},
+    {"name": "XY", "demand_kt": 509.80, "cs_gap": 0.006},
+    {"name": "ZU", "demand_kt": 458.82, "cs_gap": -0.004},
+    {"name": "E", "demand_kt": 305.88, "cs_gap": 0.015},
+    {"name": "PMP", "demand_kt": 407.84, "cs_gap": -0.010},
+    {"name": "IMACID", "demand_kt": 458.82, "cs_gap": -0.012},
+    {"name": "JFC 1", "demand_kt": 407.84, "cs_gap": 0.005},
+    {"name": "JFC 2", "demand_kt": 407.84, "cs_gap": -0.003},
+    {"name": "JFC 3", "demand_kt": 407.84, "cs_gap": 0.0},
+    {"name": "JFC 4", "demand_kt": 407.84, "cs_gap": -0.004},
+    {"name": "JFC 5", "demand_kt": 407.84, "cs_gap": 0.002}
   ]
 }

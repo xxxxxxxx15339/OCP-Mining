@@ -4,14 +4,12 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from twin.chemistry import predict_cs
-from twin.constants import FAMILIES, SITE_NAMES
+from twin.chemistry import client_cs
+from twin.constants import EXPORT, FAMILIES, SITE_NAMES
 from twin.lot import Lot
 from twin.trace import contributions
 from webapp.common import get_run, page_header, run_controls
 
-CLIENTS = ("A", "B", "EXPORT")
-ACID_CLIENTS = ("A", "B")
 STAGES = {"extraction": "Mined", "screening": "Screened", "raw_stock": "Opening stock at the mine",
           "washing": "Washing plant", "blending": "Head tanks", "washing_reject": "Washing rejects"}
 ROUTES = {"bypass": "not washed", "LS": "light wash", "LF": "full wash", "ore": ""}
@@ -24,14 +22,10 @@ def opening(lot: Lot) -> bool:
     return lot.id.startswith(("RAW0-", "START-"))
 
 
-def client_of(lot_id: str) -> str:
-    return lot_id.split("-")[2 if lot_id.startswith("START-") else 1]
-
-
 def shipped(run, client: str) -> list[Lot]:
     """Batches made for this client, opening stock at Jorf (without history) left out."""
     return [lot for lot in run.ledger.lots.values()
-            if lot.stage == "blending" and not lot.id.startswith("START-JORF-") and client_of(lot.id) == client]
+            if lot.stage == "blending" and not lot.id.startswith("START-JORF-") and lot.site == client]
 
 
 def corridor(lot: Lot) -> str:
@@ -70,7 +64,7 @@ def sankey(run, batch: Lot, links: pd.DataFrame) -> go.Figure:
             add(p, c, t)
         if not lots[parent].parents and lots[parent].family in FAMILIES:  # where ore enters the chain
             add((0, lots[parent].family), p, t)
-    add(node(batch, batch), (4, SITE_NAMES[client_of(batch.id)]), batch.tonnes)
+    add(node(batch, batch), (4, run.params.name(batch.site)), batch.tonnes)
     names = sorted({n for pair in flows for n in pair})
     index = {n: i for i, n in enumerate(names)}
     fig = go.Figure(go.Sankey(
@@ -97,7 +91,8 @@ def ancestors(run, batch: Lot, links: pd.DataFrame) -> pd.DataFrame:
     for id, t in belongs.items():
         lot = lots[id]
         stage = OPENING if opening(lot) else STAGES.get(lot.stage, lot.stage)
-        rows.append({"Stage": stage, "Lot": id, "Where": SITE_NAMES.get(lot.site, lot.site), "Family": lot.family,
+        where = run.params.name(lot.site) if lot.stage == "blending" else SITE_NAMES[lot.site]
+        rows.append({"Stage": stage, "Lot": id, "Where": where, "Family": lot.family,
                      "Route": ROUTES.get(lot.route, lot.route), "Day": lot.day_made,
                      "Tonnes in this batch": t, "Tonnes of the lot": float(lot.tonnes),
                      "P₂O₅ %": float(lot.chem[0]), "CaO/P₂O₅": float(lot.chem[1] / lot.chem[0])})
@@ -112,8 +107,11 @@ page_header("Lot trace", "Pick a batch shipped to a client in the current run, a
 run = get_run(scenario, policy, days, seed)
 
 left, right = st.columns([1, 2])
-client = left.selectbox("Client", CLIENTS, format_func=SITE_NAMES.get, key="trace.client")
+client = left.selectbox("Client", run.params.everyone, format_func=run.params.name, key="trace.client")
 batches = sorted(shipped(run, client), key=lambda lot: (lot.day_made, lot.id))
+if not batches:
+    st.info("No batch was sent to this client in this run.", icon=":material/info:")
+    st.stop()
 near = min(range(len(batches)), key=lambda i: abs(batches[i].day_made - st.session_state["day"]))
 picked = right.selectbox("Batch", range(len(batches)), index=near, format_func=lambda i: batch_label(batches[i]),
                          key=f"trace.batch.{client}", help="Batches are made in the head tanks each day, one per "
@@ -121,16 +119,16 @@ picked = right.selectbox("Batch", range(len(batches)), index=near, format_func=l
 batch = batches[picked]
 links = contributions(run.ledger, batch.id)
 
-cols = st.columns(6 if client in ACID_CLIENTS else 5)
+cols = st.columns(5 if client == EXPORT else 6)
 cols[0].metric("Tonnes", f"{batch.tonnes:,.0f}")
 cols[1].metric("Day made", "Before day 0" if batch.day_made < 0 else str(batch.day_made))
 cols[2].metric("Corridor", corridor(batch).split(",")[0])
 cols[3].metric("P₂O₅", f"{batch.chem[0]:.2f} %")
 cols[4].metric("CaO/P₂O₅", f"{batch.chem[1] / batch.chem[0]:.3f}")
-if client in ACID_CLIENTS:
-    cs = predict_cs(batch.chem, run.params)
-    cols[5].metric("Cs predicted", f"{cs:.3f}", help="t of sulfuric acid per t of P₂O₅, predicted from the "
-                   "batch's chemistry with the run's plant response.")
+if client != EXPORT:
+    cs = client_cs(batch.chem, run.beliefs[st.session_state["day"]], client)
+    cols[5].metric("Cs expected", f"{cs:.3f}", help="t of sulfuric acid per t of P₂O₅ at its plant: predicted from "
+                   "the batch's chemistry, plus this client's usual gap.")
 st.caption(f"Lot {batch.id}")
 
 if links.empty:

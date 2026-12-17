@@ -4,18 +4,18 @@ from __future__ import annotations
 
 import numpy as np
 
-from twin.chemistry import predict_cs
-from twin.constants import ARCS, CLIENTS, CORRIDORS, FAMILIES, MINES, PLANTS, ROUTES
+from twin.chemistry import client_cs
+from twin.constants import ARCS, CORRIDORS, EXPORT, FAMILIES, MINES, PLANTS, ROUTES
 from twin.lot import blend
 
-# Links always on the map, even on a day nothing moves along them.
-MAP_LINKS = (
-    [(f"mine.{m}", f"raw.{m}") for m in MINES]
-    + [(f"raw.{m}", f"plant.{p}") for m, p in ARCS]
-    + [(f"plant.{p}", "treated") for p in PLANTS]
-    + [("treated", c) for c in CORRIDORS]
-    + [(c, f"jorf.{j}") for c in CORRIDORS for j in CLIENTS]
-)
+
+def map_links(clients) -> list[tuple[str, str]]:
+    """Links always on the map, even on a day nothing moves along them."""
+    return [
+        *((f"mine.{m}", f"raw.{m}") for m in MINES), *((f"raw.{m}", f"plant.{p}") for m, p in ARCS),
+        *((f"plant.{p}", "treated") for p in PLANTS), *(("treated", c) for c in CORRIDORS),
+        *((c, f"jorf.{j}") for c in CORRIDORS for j in clients),
+    ]
 
 
 def chem_view(chem) -> tuple[float | None, float | None]:
@@ -28,8 +28,8 @@ def chem_view(chem) -> tuple[float | None, float | None]:
 class Links:
     """Tonnes and chemistry moved along each link during one day."""
 
-    def __init__(self) -> None:
-        self._sum = {k: [0.0, np.zeros(7)] for k in MAP_LINKS}
+    def __init__(self, clients) -> None:
+        self._sum = {k: [0.0, np.zeros(7)] for k in map_links(clients)}
 
     def add(self, src: str, dst: str, parts) -> None:
         total = self._sum.setdefault((src, dst), [0.0, np.zeros(7)])
@@ -89,17 +89,17 @@ def day_state(world, mines, plants, ship, missing, links: Links, totals) -> dict
     }
     state["rail"] = {"t": ship["corridor_t"]["rail"]}
     state["jorf"] = {}
-    for j in CLIENTS:
+    for j in p.everyone:
         pile = client.stock[j]
-        tonnes, need = pile.tonnes(), client.need(j)
-        held = tonnes if j == "EXPORT" or tonnes <= 0 else tonnes * pile.average()[0] / 100
-        week = _average(world.shipped_week[j]) if j != "EXPORT" else None
+        tonnes, need = pile.tonnes(), client.need(j, world.day)
+        held = tonnes if j == EXPORT or tonnes <= 0 else tonnes * pile.average()[0] / 100
+        week = _average(world.shipped_week[j]) if j != EXPORT else None
         state["jorf"][j] = {
             "t": tonnes,
             "days": float(held / need) if need > 0 else None,
             "missing_t": float(missing[j]),
-            "cs_week": float(predict_cs(week, p)) if week is not None else None,
-            "ceiling": world.ceilings.get(j),
+            "cs_week": client_cs(week, p, j) if week is not None else None,
+            "ceiling": None if j == EXPORT else world.limit(j, world.day),
             "used_t": float(world.consumed[j][0]),
         }
     state["links"] = links.as_dict()
@@ -116,6 +116,6 @@ def _detail(world) -> dict:
     return {
         "raw": held(world.agents["raw_stock"].piles),
         "treated": held(world.treated),
-        "jorf": {j: [(lot.id, float(t)) for lot, t in world.agents["client"].stock[j].parts()] for j in CLIENTS},
-        "used": {j: world.consumed[j] for j in CLIENTS},
+        "jorf": {j: [(lot.id, float(t)) for lot, t in world.agents["client"].stock[j].parts()] for j in world.params.everyone},
+        "used": {j: world.consumed[j] for j in world.params.everyone},
     }

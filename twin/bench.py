@@ -11,10 +11,12 @@ import sys
 import time
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from datetime import datetime
+from functools import lru_cache
 from pathlib import Path
 
 import pandas as pd
 
+from twin.history import past_misses, past_run
 from twin.policies import POLICIES, Coordinator
 from twin.run import simulate
 from twin.scenarios import SCENARIOS
@@ -30,16 +32,15 @@ class BenchError(RuntimeError):
         self.results = results
 
 
-def _policy(name: str):
-    """Coordinators run without counter-offers: they are never accepted in the bench, so the
-    orders are the same, and a run is about 20% faster."""
-    kind = POLICIES[name]
-    return kind(counter_offers=False) if issubclass(kind, Coordinator) else kind()
+@lru_cache(maxsize=None)
+def _past(seed: int) -> dict:
+    """What each client's plant measured before the run: the planners start with its usual gap."""
+    return past_misses(past_run(seed=seed))
 
 
 def _one(job: tuple[str, str, int, int]) -> dict:
     scenario, policy, seed, days = job
-    run = simulate(scenario, _policy(policy), days, seed)
+    run = simulate(scenario, policy, days, seed, past=_past(seed))
     summary = run.summary()
     return {"scenario": scenario, "policy": policy, "seed": seed, **{k: summary[k] for k in INDICATORS},
             "days": days, "weekly_checks": len(run.weeks)}

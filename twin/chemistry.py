@@ -36,6 +36,11 @@ def predict_cs(chem: Sequence[float], p: Params) -> float:
     )
 
 
+def client_cs(chem: Sequence[float], p: Params, client: str) -> float:
+    """Cs expected at one client's plant: the prediction, and its usual gap."""
+    return float(predict_cs(chem, p)) + p.gap(client)
+
+
 def ceiling_on_formula(ceiling: float, p: Params, margin: float = 0.0) -> float:
     """The formula value whose prediction equals ceiling minus margin."""
     return (

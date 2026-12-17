@@ -18,8 +18,8 @@ from twin.scenarios import SCENARIOS
 from webapp import answers
 from webapp.answers import AS_ASKED, limits_text, offers, period_text, unit
 from webapp.common import (
-    current_layout, get_history, get_run, kept, page_header, promised, run_controls, run_settings, subscripts,
-    usual_gaps, use_layout,
+    current_layout, get_history, get_run, kept, page_header, pick_client, promised, run_controls, run_settings, subscripts,
+    use_layout, warn_promises,
 )
 
 SERIES = ("#257de0", "#f47230")  # categorical slots 1 and 2
@@ -67,13 +67,9 @@ def remove(id: str) -> None:
 
 def client_bar() -> str:
     """Choose a client, and change the list. Returns its identity."""
-    layout = current_layout()
-    ids = [c.id for c in layout.clients]
-    if st.session_state.get("client") not in ids:
-        st.session_state["client"] = ids[0]
     choose, new, edit, gone = st.columns([4, 1.4, 1.4, 1.4], vertical_alignment="bottom")
-    id = choose.selectbox("Client", ids, format_func=lambda i: layout.client(i).name, **kept("client"))
-    c = layout.client(id)
+    id = pick_client(choose)
+    c = current_layout().client(id)
     with new.popover("Add", icon=":material/person_add:", width="stretch"), st.form("client.add", border=False):
         st.text_input("Name", key="new.name", max_chars=24)
         st.number_input("Consumption, kt of P₂O₅ a year", 1.0, 3000.0, 300.0, step=10.0, key="new.demand")
@@ -133,7 +129,9 @@ def draft(id: str) -> dict:
         else:
             drafts[id] = {"t": round(usual_t(id, 4), -2), "first": first_weeks()[0], "weeks": 4,
                           "cs": float(layout.client(id).cs_limit), "limits": {"P2O5": [USUAL_P2O5, None]}}
-    d = drafts[id]
+    d, wanted = drafts[id], st.session_state.pop("ask.cs", None)
+    if wanted:  # the Cs chosen on the Cs model page
+        d["cs"] = wanted
     if d["first"] not in first_weeks():
         d["first"] = first_weeks()[0]
     return d
@@ -218,24 +216,24 @@ def give_answer(id: str) -> None:
     chem = None if rock is None else np.array([rock[e] for e in ELEMENTS])
     with st.spinner("Planning the whole chain, every client included"):
         try:
-            a = desk.answer(run, today, r, usual_gaps(run, today), kept_, chem)
+            a = desk.answer(run, today, r, kept_, chem)
         except ValueError as error:
             st.error(subscripts(str(error)), icon=":material/block:")
             return
-    number = store.add(id, layout.client(id).name, today, run_settings(run), asdict(r), a.status, a.to_dict())
+    number = store.add(id, layout.client(id).name, today, run_settings(scenario, policy, seed), asdict(r), a.status, a.to_dict())
     st.session_state[f"shown.{id}"] = number
 
 
 # ----- the answer -----
 def why_stale(entry: store.Entry) -> str | None:
     """An answer holds for the chain it was given on: same day, same run, same deliveries promised."""
-    now = run_settings(run)
+    now = run_settings(scenario, policy, seed)
     if entry.run.get("reserved") != now["reserved"]:
         return "Deliveries were accepted or cancelled after this answer."
     if entry.day != today:
         return f"This answer was given on day {entry.day}; today is day {today}."
     if entry.run != now:
-        return "The run has other settings than when this answer was given."
+        return "The chain has other settings than when this answer was given."
     return None
 
 
@@ -358,7 +356,11 @@ def details(entry: store.Entry) -> None:
         with st.expander("The other clients", icon=":material/groups:"):
             answers.others(a, shown[name], layout)
     with right:
-        st.markdown(f"**Recipe: {name.lower()}**")
+        title, button = st.columns([3, 2], vertical_alignment="center")
+        title.markdown(f"**Recipe: {name.lower()}**")
+        if a.plan and button.button("Show it on the chain map", key=f"map.{entry.id}", icon=":material/account_tree:"):
+            st.session_state["map.request"], st.session_state["map.rock"] = entry.id, (entry.id, name)
+            st.switch_page("views/chain.py")
         answers.recipe(shown[name])
 
 
@@ -421,14 +423,12 @@ def removed_clients() -> None:
 scenario, policy, days, seed = run_controls()
 page_header("Client requests", "A client asks for a quantity, a maximum Cs and, if it wants, limits on the composition. "
             "The answer covers the whole chain: yes, no with the reason, or a counter-offer.")
-problem = store.check()
-if problem:
-    st.warning(problem, icon=":material/database:")
 run = get_run(scenario, policy, days, seed)
 layout = run.layout
 history = get_history(run)
 today = st.slider(f"Today is day (run: {SCENARIOS[scenario].title})", 0, days - 1, **kept("day"),
                   help="The answer starts from the stocks of this evening and the stops known then.")
+warn_promises(policy)
 id = client_bar()
 client_metrics(id)
 if st.session_state.pop("ask", None) == id:

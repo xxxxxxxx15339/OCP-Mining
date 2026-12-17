@@ -7,9 +7,8 @@ import streamlit as st
 
 import twin.agents  # noqa: F401  (registers every agent model)
 from twin.agents.base import MODELS, create
-from twin.constants import SITE_NAMES
+from twin.constants import EXPORT, SITE_NAMES
 from twin.layout import SET_BY_LAYOUT
-from twin.scenarios import SCENARIOS
 from webapp.common import (
     chosen_models,
     current_params,
@@ -27,10 +26,7 @@ from webapp.common import (
 CHAIN_ORDER = ("deposit", "extraction", "screening", "raw_stock", "washing", "drying", "blending", "transport",
                "client", "investigator")
 WORDS = {"LS": "light wash", "LF": "full wash", "SC": "Sidi Chennane", "BA": "Beni Amir", "DA": "Daoui", "BeniAmir": "Beni Amir",
-         "A": "Client A", "B": "other clients", "EXPORT": "export"}
-OWN_CEILING = ", ".join(sc.title for sc in SCENARIOS.values() if sc.ceiling is not None)
-EXTRA_HELP = {"client.ceiling": f" Scenarios with a ceiling of their own keep it ({OWN_CEILING}); "
-                                "an accepted ceiling wins over both."}
+         "EXPORT": "export"}
 # Agents whose run alone checks a balance, and what it checks; the others show no balance line.
 BALANCE_CHECKED = {
     "screening": "Every tonne and every element in comes out.",
@@ -67,7 +63,7 @@ def status(part) -> str:
     return "Stopped" if available <= 0 else ("Running" if available >= 1 else f"At {available:.0%}")
 
 
-def now_rows(key: str, state: dict) -> list[dict]:
+def now_rows(key: str, state: dict, params) -> list[dict]:
     """This agent's part of the day's state, as table rows with plain column names."""
     links, site = state["links"], SITE_NAMES
     if key == "deposit":
@@ -97,14 +93,16 @@ def now_rows(key: str, state: dict) -> list[dict]:
                  "Head tanks hold": kt(state["treated"]["t"])} for c in ("pipeline", "rail")]
     if key == "transport":
         return [{"Corridor": c.capitalize(), "Status": status(state.get(c, {})), "Moved today": kt(state[c]["t"]),
-                 **{f"To {plain(j)}": kt(links[(c, f"jorf.{j}")]["t"]) for j in state["jorf"]}}
+                 "To the clients": kt(sum(links[(c, f"jorf.{j}")]["t"] for j in params.acid)),
+                 "To export": kt(links[(c, f"jorf.{EXPORT}")]["t"])}
                 for c in ("pipeline", "rail")]
     if key == "client":
-        return [{"Client": plain(j), "Stock": kt(v["t"]),
+        return [{"Client": params.name(j), "Stock": kt(v["t"]),
                  "Days of need held": "" if v["days"] is None else f"{v['days']:.1f}",
                  "Missing today, t": f"{v['missing_t']:,.0f}",
                  "Cs this week": "" if v["cs_week"] is None else f"{v['cs_week']:.3f}",
-                 "Ceiling": "" if v["ceiling"] is None else f"{v['ceiling']:.3f}"} for j, v in state["jorf"].items()]
+                 "Highest Cs accepted": "" if v["ceiling"] is None else f"{v['ceiling']:.3f}"}
+                for j, v in state["jorf"].items()]
     return []
 
 
@@ -134,8 +132,7 @@ def parameters(agent, params) -> None:
         with cols[i % 2]:
             st.slider(label, low, high, float(row["value"]), step=step, format=fmt,
                       key=f"param.{id}", on_change=lambda id=id: set_override(id, st.session_state[f"param.{id}"]),
-                      help=f"Default {default_params()[id]:g}. Allowed from {low:g} to {high:g}."
-                           + EXTRA_HELP.get(id, ""))
+                      help=f"Default {default_params()[id]:g}. Allowed from {low:g} to {high:g}.")
             mark = "⚠ " if row["label"] == "Assumed" else ""
             changed = " **Changed.**" if id in overrides() else ""
             st.caption(f"{mark}**{row['label']}**: {row['source']}{changed}")
@@ -224,4 +221,4 @@ with now:
         else:
             st.caption(f"No alert in this run up to day {day}, so nothing to investigate.")
     else:
-        st.dataframe(pd.DataFrame(now_rows(key, run.states[day])), hide_index=True)
+        st.dataframe(pd.DataFrame(now_rows(key, run.states[day], run.params)), hide_index=True)

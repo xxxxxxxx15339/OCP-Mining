@@ -69,16 +69,13 @@ client.noise,client,noise,0.013,t/t,0.001,0.03,Measured,monthly misses of 2022-2
 client.noise_persistence,client,noise persistence,0.85,per week,0,0.99,Measured,monthly persistence converted to weeks,medium,yes,
 client.hidden,client,hidden,0,t/t,-0.1,0.1,Assumed,"hidden effect, zero unless a test sets it",low,no,
 client.demand,client,demand,5.098,Mt P₂O₅/y,2,7,Published,prospectus 2025,medium,no,
-client.share_A,client,share A,0.4,fraction,0.05,0.95,Assumed,placeholder: share of acid demand from client A,low,no,
 client.export,client,export,4.2,Mt/y,0.1,8,Published,22 Mt processed in 2023 minus the rock for acid,medium,no,
 client.stock_capacity,client,stock capacity,137,kt,10,1000,Assumed,tanks 42 kt + 10% of the 950 kt yard,low,no,
 client.stock_start,client,stock start,90,kt,10,1000,Assumed,tanks 42 kt + 10% of the 950 kt yard,low,no,
 client.export_capacity,client,export capacity,250,kt,5,1000,Published,press 2014; OCP picture,medium,no,
 client.export_start,client,export start,30,kt,5,1000,Assumed,placeholder,low,no,
-client.ceiling,client,ceiling,3.08,t/t,2.5,3.5,Provided,Objectif row of dataset_02.xlsx (July-November),high,yes,
 coordinator.acid_price,coordinator,acid price,112,$/t,60,400,Published,OCP import price 2024,medium,no,
 coordinator.replan_days,coordinator,replan days,2,days,1,14,Assumed,placeholder,low,no,a weekly plan cannot correct the week it is in
-coordinator.counter_step,coordinator,counter step,0.05,t/t,0,0.1,Assumed,one reading of 'slightly',low,no,
 coordinator.min_saving,coordinator,min saving,1.5,$/t P₂O₅,0,20,Assumed,smallest saving worth a counter-offer,low,no,
 coordinator.margin,coordinator,margin,0,t/t,0,0.05,Measured,0.015 covers 90% of week-to-week variation at phi = 0.42,medium,yes,"with a plan every 2 days, 0.010 is enough"
 coordinator.missing_cost,coordinator,missing cost,2000,$/t P₂O₅,500,10000,Assumed,only has to exceed any real cost,low,no,

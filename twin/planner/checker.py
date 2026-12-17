@@ -6,12 +6,11 @@ from __future__ import annotations
 
 import numpy as np
 
-from twin.chemistry import predict_cs
-from twin.constants import ARCS, CLIENTS, FAMILIES, MINES, PLANTS, SITE_NAMES
+from twin.chemistry import client_cs
+from twin.constants import ARCS, ELEMENTS, EXPORT, FAMILIES, MINES, PLANTS, SITE_NAMES
 from twin.params import Params
 from twin.planner.network import Network
 
-ACID_CLIENTS = ("A", "B")
 CS_TOLERANCE = 1e-4
 PLANT_NAMES = {"Daoui": "Daoui", "BeniAmir": "Beni Amir", "MEA": "MEA"}
 
@@ -35,7 +34,7 @@ class _Check:
         self.orders = result.orders
         self.missing = result.raw.get("missing_daily", result.missing)  # over the single days
         self.net, self.world, self.p, self.ceilings = network, world, params, ceilings
-        self.with_shipped = result.raw.get("with_shipped", True)  # False: floor and MgO on planned tonnes
+        self.counted = result.raw.get("this_week", "counted") == "counted"  # False: the limits hold on the planned tonnes
         self.declared = result.raw.get("above_ceiling", {})  # clients the plan says are above this week
         lengths = result.raw.get("buckets", (1,) * len(self.orders))
         self.daily = next((i for i, n in enumerate(lengths) if n != 1), len(lengths))  # days in single-day buckets
@@ -96,8 +95,8 @@ class _Check:
                 continue
             if cls[0] == "direct" and corridor != "rail":
                 self.flag("route", "direct", day, "Unwashed ore sent by pipeline: it can only go to the dryers")
-            if corridor == "rail" and client in ACID_CLIENTS and not self.net.rail_to_acid:
-                self.flag("route", "rail", day, f"Rail to {SITE_NAMES[client]} is not allowed")
+            if corridor == "rail" and client != EXPORT and not self.net.rail_to_acid:
+                self.flag("route", "rail", day, f"Rail to {self.p.name(client)} is not allowed")
 
     def check_corridors(self, day, orders, avail) -> None:
         pipe = sum(t for (_, c, _), t in orders.ship.items() if c == "pipeline")
@@ -108,8 +107,8 @@ class _Check:
             self.flag("pipeline", "", day, f"Pipeline over capacity: {pipe:,.0f} t of {pipe_cap:,.0f} t")
         if _over(rail, rail_cap):
             self.flag("dryers", "", day, f"Dryers and rail over capacity: {rail:,.0f} t of {rail_cap:,.0f} t")
-        export = sum(t for (_, _, j), t in orders.ship.items() if j == "EXPORT")
-        export_rail = sum(t for (_, c, j), t in orders.ship.items() if j == "EXPORT" and c == "rail")
+        export = sum(t for (_, _, j), t in orders.ship.items() if j == EXPORT)
+        export_rail = sum(t for (_, c, j), t in orders.ship.items() if j == EXPORT and c == "rail")
         if _over(self.net.export_rail_min * export, export_rail):
             self.flag(
                 "export rail", "", day,
@@ -191,10 +190,26 @@ class _Check:
                     per = self.net.mine_capacity[m] * self.net.mixes[m][i]
                     reach[(m, f)] = min(reach[(m, f)] + per, self.world.reach_start[(m, f)])
 
+    def promised(self, client: str, week: int):
+        """The accepted request of a client in a week, or None."""
+        for d in self.world.agents["client"].deliveries:
+            if d.request.client == client and d.request.first_week <= week <= d.request.last_week:
+                return d.request
+        return None
+
+    def check_rock(self, j: str, week: int, chem) -> None:
+        """P2O5 floor, or the composition limits of the accepted request."""
+        request = self.promised(j, week)
+        limits = {"P2O5": [self.net.floor[j], None]} if request is None else request.limits
+        for element, (low, high) in limits.items():
+            value = chem[ELEMENTS.index(element)]
+            if low is not None and value < low - 1e-6 or high is not None and value > high + 1e-6:
+                rule = "floor" if request is None else "limit"
+                self.flag("rock", f"{j} {element}", week * 7, f"{self.p.name(j)} {element} {rule} broken in week {week}: {value:.2f}")
+
     def check_weeks(self) -> None:
-        """Floor and ceiling per client and calendar week. The ceiling always counts the tonnes
-        already shipped this week: above it is a fault unless the plan declares it, and then the
-        planned tonnes alone must keep it."""
+        """Limits of each client and calendar week. The Cs always counts the tonnes already shipped this week:
+        above its limit is a fault unless the plan declares it, and then the planned tonnes alone must keep it."""
         index = {k: i for i, k in enumerate(self.net.classes)}
         planned: dict[tuple[str, int], list] = {}
         for t, orders in enumerate(self.orders):
@@ -205,7 +220,7 @@ class _Check:
                 entry[1] = entry[1] + self.net.chem[index[cls]] * tonnes
         whole = {k: list(v) for k, v in planned.items()}
         if self.start % 7:  # the week already started
-            for j in CLIENTS:
+            for j in self.p.everyone:
                 for lot, t in self.world.shipped_week[j]:
                     entry = whole.setdefault((j, self.start // 7), [0.0, np.zeros(7)])
                     entry[0] += t
@@ -213,31 +228,22 @@ class _Check:
         for (j, week), (tonnes, chem_t) in sorted(whole.items()):
             if tonnes <= 1.0:
                 continue
-            chem = chem_t / tonnes
+            chem, alone = chem_t / tonnes, _mean(planned.get((j, week)))
             first = week == self.start // 7
-            floor_chem = chem if self.with_shipped or not first else _mean(planned.get((j, week)))
-            if floor_chem is not None and floor_chem[0] < self.net.floor[j] - 1e-6:
-                text = f"{SITE_NAMES[j]} P2O5 floor broken in week {week}: {floor_chem[0]:.2f}%"
-                self.flag("floor", j, week * 7, text)
-            if j not in ACID_CLIENTS:
+            rock = chem if self.counted or not first else alone
+            if rock is not None:
+                self.check_rock(j, week, rock)
+            if j == EXPORT:
                 continue
-            cs = predict_cs(chem, self.p)
-            if cs <= self.ceilings[j] + CS_TOLERANCE:
-                continue
-            if first and j in self.declared:
-                alone = _mean(planned.get((j, week)))
-                cs = predict_cs(alone, self.p) if alone is not None else -np.inf
-                if cs > self.ceilings[j] + CS_TOLERANCE:
-                    self.flag(
-                        "ceiling", f"{j} {week}", week * 7,
-                        f"{SITE_NAMES[j]} Cs ceiling broken by the planned tonnes in week {week}: "
-                        f"{cs:.4f} above {self.ceilings[j]:.3f}",
-                    )
-            else:
-                self.flag(
-                    "ceiling", f"{j} {week}", week * 7,
-                    f"{SITE_NAMES[j]} Cs ceiling broken in week {week}: {cs:.4f} above {self.ceilings[j]:.3f}",
-                )
+            request, name = self.promised(j, week), self.p.name(j)
+            limit = self.ceilings[j] if request is None else request.cs
+            cs, whose = client_cs(chem, self.p, j), ""
+            if cs > limit + CS_TOLERANCE and first and j in self.declared:
+                cs = client_cs(alone, self.p, j) if alone is not None else -np.inf
+                whose = " by the planned tonnes"
+            if cs > limit + CS_TOLERANCE:
+                self.flag("ceiling", f"{j} {week}", week * 7,
+                          f"{name} Cs ceiling broken{whose} in week {week}: {cs:.4f} above {limit:.3f}")
 
     def check_jorf(self) -> None:
         """Replay each Jorf stock day by day; over the single days, the ones carried out, it may
@@ -252,26 +258,28 @@ class _Check:
             return t
 
         def amount(j: str, chem, tonnes: float) -> float:
-            return tonnes * chem[0] / 100 if j in ACID_CLIENTS else tonnes
+            return tonnes * chem[0] / 100 if j != EXPORT else tonnes
 
-        incoming = {j: np.zeros(days + 1) for j in CLIENTS}
+        incoming = {j: np.zeros(days + 1) for j in self.p.everyone}
         for j, corridor, day, lot in self.world.agents["transport"].travelling():
             incoming[j][min(arrival(max(day, self.start) - self.start, corridor), days)] += amount(j, lot.chem, lot.tonnes)
         for t, orders in enumerate(self.orders):
             for (cls, corridor, j), tonnes in orders.ship.items():
                 incoming[j][min(arrival(t + 1, corridor), days)] += amount(j, self.net.chem[index[cls]], tonnes)
-        for j in CLIENTS:
+        for j in self.p.everyone:
             pile = self.world.agents["client"].stock[j]
             held = amount(j, pile.average(), pile.tonnes()) if pile.tonnes() > 0 else 0.0
             short = 0.0
             for t in range(self.daily):
-                held += incoming[j][t] - self.net.need[j]
+                request = self.promised(j, (self.start + t - 1) // 7)  # used from the day after it starts to leave
+                used = self.net.need[j] if request is None else request.p2o5_t / (7 * request.weeks)
+                held += incoming[j][t] - used
                 if held < 0:
                     short, held = short - held, 0.0
             allowed = self.missing.get(j, 0.0) + max(1.0, 1e-3 * self.net.need[j])
             if short > allowed:
                 self.flag(
                     "jorf", j, self.start,
-                    f"{SITE_NAMES[j]} Jorf stock runs short: {short:,.0f} t missing on replay, "
+                    f"{self.p.name(j)} Jorf stock runs short: {short:,.0f} t missing on replay, "
                     f"{self.missing.get(j, 0.0):,.0f} t in the plan",
                 )

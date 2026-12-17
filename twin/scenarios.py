@@ -11,7 +11,7 @@ KINDS = ("outage", "price", "ceiling", "demand", "hidden", "reach")
 class Change:
     day: int
     kind: str  # one of KINDS
-    target: str  # availability key, parameter id, client ("" = A and B) or family
+    target: str  # availability key, parameter id, client ("" = all of them) or family
     value: float
     until: int | None = None  # last day of an outage
 
@@ -21,14 +21,9 @@ class Scenario:
     key: str
     title: str
     shows: str
-    ceiling: float | None = None  # None: the parameter client.ceiling
     changes: tuple[Change, ...] = ()
     world: dict = field(default_factory=dict)  # parameters only the world gets
     planner: dict = field(default_factory=dict)  # parameters only the planner gets
-
-    def start_ceiling(self, params) -> float:
-        """The scenario's own ceiling, else the parameter client.ceiling."""
-        return self.ceiling if self.ceiling is not None else params["client.ceiling"]
 
 
 SCENARIOS: dict[str, Scenario] = {
@@ -55,16 +50,14 @@ SCENARIOS: dict[str, Scenario] = {
         ),
         Scenario(
             "tighter",
-            "Ceiling drops from 3.12 to 3.06",
-            "Washing rises sharply, then a counter-offer",
-            ceiling=3.12,
+            "Every client drops its Cs limit to 3.06",
+            "Washing rises sharply and so does the cost",
             changes=(Change(14, "ceiling", "", 3.06),),
         ),
         Scenario(
             "acid",
             "Sulfuric acid jumps to $360",
             "Cs falls by itself, from 3.120 to 3.085",
-            ceiling=3.12,
             changes=(Change(14, "price", "coordinator.acid_price", 360.0),),
         ),
         Scenario(

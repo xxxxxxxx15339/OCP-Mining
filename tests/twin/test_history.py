@@ -4,8 +4,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from twin.agents.client import usual_gap
 from twin.constants import ELEMENTS, MINES
-from twin.history import COLUMNS, History, drift_before, known, past_run, statistics, usual_gap
+from twin.history import COLUMNS, History, drift_before, known, past_misses, past_run, statistics
 from twin.layout import default_layout
 from twin.params import load
 from twin.physical import PAST_DAYS
@@ -14,22 +15,27 @@ from twin.run import simulate
 
 
 @pytest.fixture(scope="module")
-def run():
-    return simulate("mea_stop", "Fixed recipe", 20)
+def past():
+    return past_run()
 
 
 @pytest.fixture(scope="module")
-def history(run):
-    return History(run, past_run(run))
+def run(past):
+    return simulate("mea_stop", "Fixed recipe", 20, past=past_misses(past))
+
+
+@pytest.fixture(scope="module")
+def history(run, past):
+    return History(run, past)
 
 
 def test_the_past_is_26_weeks_and_quick(run):
     started = time.perf_counter()
-    past = past_run(run)
+    past = past_run(run.layout)
     assert len(past.states) == PAST_DAYS == 26 * 7
     assert time.perf_counter() - started < 15
     assert past.layout == run.layout and past.scenario == "normal"
-    again = past_run(run)
+    again = past_run(run.layout)
     assert again.days.equals(past.days)
 
 
@@ -139,8 +145,19 @@ def test_each_client_has_its_own_gap_known_with_the_laboratorys_delay(history):
 def test_a_client_added_on_day_15_has_no_past():
     base = default_layout()
     layout = base.add_client("New", 200.0, since=15)
-    run = simulate("normal", "Fixed recipe", 30, layout=layout)
-    history = History(run, past_run(run))
+    past = past_run(layout)
+    run = simulate("normal", "Fixed recipe", 30, layout=layout, past=past_misses(past))
+    history = History(run, past)
     assert history.of("client.New").day.min() == 15
     assert history.gap("New", 29).value == 0.0 and history.gap("New", 15).weeks == 0
     assert history.gap("AB", 29).weeks == 26
+
+
+def test_the_gap_shown_is_the_one_the_planner_used(history, run):
+    """The run starts from the past's misses and keeps the list with each week's result."""
+    for client in run.layout.clients:
+        for day in (0, 6, 7, 15):
+            shown = history.gap(client.name, day)
+            results = history.cs_results(client.name, day)
+            assert shown.value == run.beliefs[day].gap(client.id)
+            assert shown.value == pytest.approx(usual_gap(results.cs - results.predicted).value, abs=1e-12)

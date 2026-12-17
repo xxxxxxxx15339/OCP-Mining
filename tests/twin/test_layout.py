@@ -20,8 +20,8 @@ def base():
     return default_layout()
 
 
-def clients(n, negotiating=1, demand=5098.0):
-    return tuple(Client(f"Client {i}", demand / n, 0.0, i < negotiating) for i in range(n))
+def clients(n, demand=5098.0):
+    return tuple(Client(f"Client {i}", demand / n) for i in range(n))
 
 
 def test_the_starting_configuration_is_ocps_screen(base):
@@ -62,12 +62,13 @@ def test_weights_and_mixes_reach_the_mine(p, base):
                if lot.stage == "extraction" and lot.site == "BA")
 
 
-def test_clients_set_the_demand_and_the_share_of_client_a(p, base):
-    new = replace(base, clients=(Client("One", 1000, 0, True), Client("Two", 3000, 0, False)))
+def test_clients_set_the_demand(p, base):
+    new = replace(base, clients=(Client("One", 1000), Client("Two", 3000)))
     applied = new.apply(p)
     assert applied["client.demand"] == pytest.approx(4.0)
-    assert applied["client.share_A"] == pytest.approx(0.25)
-    assert new.share("One") == 1.0 and new.group("Two") == "B"
+    assert applied.acid == ("One", "Two") and applied.share("One") == pytest.approx(0.25)
+    run = simulate("normal", "Coordinator", 7, layout=new)
+    assert set(run.weeks.client) == {"One", "Two"} and run.summary()["missing_t"] == 0
 
 
 def test_a_tank_adds_its_size(p, base):
@@ -95,8 +96,6 @@ def broken(base):
     yield "no line", replace(base, lines=(replace(lines[0], families=FAMILIES[:5]), *lines[1:]))
     yield "two lines", replace(base, lines=(*lines[:3], replace(lines[3], families=FAMILIES)))
     yield "tank", replace(base, lines=(replace(lines[0], head_tanks=0), *lines[1:]))
-    yield "negotiation", replace(base, clients=clients(3, negotiating=0))
-    yield "negotiation", replace(base, clients=clients(3, negotiating=3))
     yield "between 2 and 16", replace(base, clients=clients(17))
     yield "between 2 and 16", replace(base, clients=clients(1))
     yield "in all", replace(base, clients=clients(4, demand=9000))
@@ -115,7 +114,7 @@ def test_a_wrong_configuration_is_said_in_words_and_refused(p, base):
 
 def test_save_and_load(base):
     assert lay.load_layout() == (base, None)
-    new = replace(base, clients=clients(16, negotiating=2))
+    new = replace(base, clients=clients(16))
     lay.save_layout(new)
     assert lay.load_layout() == (new, None)
     lay.forget_layout()

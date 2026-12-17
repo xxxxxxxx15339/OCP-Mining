@@ -14,27 +14,26 @@ from functools import cached_property
 
 import numpy as np
 from scipy.optimize import linprog
-from scipy.sparse import coo_matrix, csr_matrix, vstack
 
-from twin.chemistry import acid_coefficients, ceiling_on_formula, predict_cs
-from twin.constants import ARCS, CORRIDORS, CS_MARGIN, ELEMENTS, FAMILIES, MINES, ROUTES, SITE_NAMES
+from twin.chemistry import client_cs, predict_cs
+from twin.constants import ARCS, CORRIDORS, CS_MARGIN, ELEMENTS, EXPORT, FAMILIES, MINES, ROUTES, SITE_NAMES
 from twin.layout import CS_LIMIT, Layout
 from twin.params import Params
 from twin.planner.network import Network
-from twin.planner.rolling import horizon_of, network_of, rock_cost
+from twin.planner.rolling import ask, horizon_of, network_of, promise, rock_cost
 from twin.planner.rolling_rows import (
-    CAPACITIES, KT, MGO_UPPER, N_TREATED, STOCK_SHORTFALL, Terms, acid_per_rock, build, term_rows,
+    APART, CAPACITIES, KT, MGO_UPPER, N_TREATED, STOCK_SHORTFALL, acid_per_rock, build, conditions, term_rows,
 )
 from twin.planner.yearly import _class_cost
+from twin.request import WEEK, Delivery, Request, Terms
 from twin.situation import Situation
 
-WEEK = 7
 MAX_WEEKS, MAX_AHEAD = 8, 12  # length of a delivery; weeks from today to its end
 NOTICE = 2  # days between a request and its first delivery
 DEARER = 25.0  # $/t: the other rocks shown cost at most this much more than the cheapest
 SULFATE = (0, 1, 2)
 EPS = 1e-6  # kt
-SOLVED, IMPOSSIBLE = 0, 2  # scipy.optimize.linprog status codes
+MOVED = 0.01  # part of a promised recipe replaced by another rock before we say it
 CS_STEP, STEPS = 0.001, {"MgO": 0.01, "Cd": 0.1}  # rounding of what we promise; 0.01 for the other elements
 YES, NO, COUNTER = "yes", "no", "counter-offer"
 CAPACITY_NAMES = {
@@ -46,39 +45,6 @@ CAPACITY_NAMES = {
 
 
 # ----- what goes in and out: plain values, so that the history can keep them -----
-@dataclass(frozen=True)
-class Request:
-    client: str  # identity
-    p2o5_t: float  # t of P2O5 in the rock, over the whole delivery
-    first_week: int
-    weeks: int
-    cs: float  # highest Cs accepted
-    limits: dict[str, list] = field(default_factory=dict)  # element -> [min or None, max or None]
-
-    @property
-    def last_week(self) -> int:
-        return self.first_week + self.weeks - 1
-
-    @property
-    def days(self) -> tuple[int, int]:
-        return self.first_week * WEEK, (self.last_week + 1) * WEEK - 1
-
-    def terms(self, cs: float | None = -1.0) -> Terms:
-        """An empty field is no limit: without a lowest P2O5, even the usual 30.2 % floor is lifted."""
-        low, high = self.limits.get("P2O5", [None, None])
-        others = [(ELEMENTS.index(e), *pair) for e, pair in self.limits.items() if e != "P2O5"]
-        return Terms(self.cs if cs == -1.0 else cs, low or 0.0, ((0, None, high), *others))
-
-
-@dataclass(frozen=True)
-class Delivery:
-    """An accepted request: what is reserved for it."""
-
-    request: Request
-    sulfate: int
-    flows: tuple  # (class, corridor, week, kt)
-
-
 @dataclass(frozen=True)
 class Offer:
     """One full plan of the chain, seen by the client who asks."""
@@ -189,11 +155,6 @@ def agreement(request: Request, offer: Offer) -> dict:
     return {"request": asdict(replace(request, cs=offer.cs_limit)), "sulfate": offer.sulfate, "flows": offer.flows}
 
 
-def delivery(terms: dict) -> Delivery:
-    flows = tuple((tuple(cls), c, w, t) for cls, c, w, t in terms["flows"])
-    return Delivery(Request(**terms["request"]), terms["sulfate"], flows)
-
-
 def problems(request: Request, layout: Layout, today: int, accepted: list[Delivery]) -> list[str]:
     """What is wrong with the request itself, one plain sentence each."""
     out = []
@@ -225,65 +186,42 @@ def problems(request: Request, layout: Layout, today: int, accepted: list[Delive
 class _Chain:
     """The plan of the whole chain around one request. Built once, solved many times."""
 
-    def __init__(self, now: Situation, params: Params, layout: Layout, gaps: dict[str, float],
-                 request: Request, accepted: list[Delivery], frozen: set[int]):
+    def __init__(self, now: Situation, params: Params, layout: Layout, request: Request, accepted: list[Delivery]):
         self.p, self.layout, self.request, self.now = params, layout, request, now
-        self.gap = gaps
-        ids = tuple(c.id for c in layout.clients)
-        self.net = _by_client(network_of(now, params), layout, params)
+        self.net = network_of(now, params)
         first = now.day // WEEK
         last = max([request.last_week, *(d.request.last_week for d in accepted)])
         rest = WEEK - now.day % WEEK
         lengths = (rest, *[WEEK] * (last - first))
-        hz = horizon_of(now, params, self.net, lengths, now.ceilings, CS_MARGIN, clients=(*ids, "EXPORT"))
-        hz.acid, hz.choose_class, hz.extra = ids, False, True
-        hz.gap = {i: gaps.get(i, 0.0) for i in ids}
-        hz.classes = {i: (0,) for i in ids} | {d.request.client: (d.sulfate,) for d in accepted} | {request.client: SULFATE}
-        hz.deliveries = {x.client: (max(x.first_week, first), x.last_week)
-                         for x in (*(d.request for d in accepted), request)}
-        hz.agreed = {(d.request.client, w): d.request.terms() for d in accepted
-                     for w in range(d.request.first_week, d.request.last_week + 1)}
-        weeks = range(request.first_week, request.last_week + 1)
-        hz.open_weeks = frozenset((request.client, w) for w in weeks) | frozenset(
-            (d.request.client, w) for n, d in enumerate(accepted) if n in frozen
-            for w in range(d.request.first_week, d.request.last_week + 1))
-        self.hz, self.weeks = hz, list(weeks)
+        hz = horizon_of(now, params, self.net, lengths, now.ceilings, CS_MARGIN)
+        promise(hz, accepted, now)
+        j, self.key = request.client, (request.client, request.first_week)
+        self.weeks = list(range(request.first_week, request.last_week + 1))
+        # Nothing can be done any more about what this week has already shipped: its rows hold the planned tonnes.
+        hz.this_week, hz.extra, hz.free = APART, True, j
+        hz.classes[j] = SULFATE
+        ask(hz, request)
+        hz.open_weeks = frozenset((j, w) for w in self.weeks)
+        for w in set(hz.weeks) - set(self.weeks):
+            hz.sulfate.setdefault((j, w), 0)
+        self.hz = hz
         self.model, self.cols = build(self.net, params, hz)
         self.spare = int(self.model.block((1,))[0])  # used by the search of a limit
         self.drained = self.model.block((2, len(FAMILIES)), STOCK_SHORTFALL)  # stock of a quality, raw then washed
-        m = self.model
-        self.n = m.n
-        matrix = coo_matrix((m.v, (m.r, m.c)), shape=(len(m.lo), m.n)).tocsr()
-        low, high, self.cost = np.array(m.lo), np.array(m.hi), np.array(m.cost)
-        same = low == high
-        under, over = ~same & np.isfinite(high), ~same & np.isfinite(low)
-        self.A_eq, self.b_eq = matrix[same], low[same]
-        self.A_ub, self.b_ub = vstack([matrix[under], -matrix[over]]), np.append(high[under], -low[over])
-        self.lower, self.upper = np.array(m.lower), np.array(m.upper)
-        self.rock = rock_cost(m.n, self.cols, self.net, params, hz)
+        self.n = self.model.n
+        self.program = self.model.program()
+        self.cost = self.program.cost
+        self.rock = rock_cost(self.n, self.cols, self.net, params, hz)
         self.acid = acid_per_rock(self.net, params)
-        self.others_acid = np.zeros(m.n)  # $ of the other clients' acid per kt, over 1000
+        self.others_acid = np.zeros(self.n)  # $ of the other clients' acid per kt, over 1000
         for ti, (i, g) in enumerate(hz.targets):
-            if i not in ("EXPORT", request.client):
+            if i not in (EXPORT, j):
                 block = self.cols.s[:, :, ti]
                 self.others_acid[block[block >= 0]] = self.acid[np.nonzero(block >= 0)[0], g] * params["coordinator.acid_price"]
-        for n, d in enumerate(accepted):
-            self._reserve(d, n in frozen)
-
-    def _reserve(self, d: Delivery, frozen: bool) -> None:
-        """What an accepted request keeps: its recipe, tonne by tonne, or at least its quantity and its limits."""
-        j, buckets = d.request.client, self.hz.delivery_buckets(d.request.client)
-        if not frozen:
-            left = sum(self.hz.lengths[b] for b in buckets) / (d.request.weeks * WEEK)
-            self.lower[self.cols.amount[j]] = self.upper[self.cols.amount[j]] = d.request.p2o5_t / KT * left
-            return
-        block = self.cols.s[:, :, self.hz.of(j)[0]][..., buckets]
-        self.upper[block[block >= 0]] = 0.0
-        for cls, corridor, week, kt in d.flows:
-            if week in self.hz.weeks:
-                b = self.hz.weeks.index(week)
-                col = self.cols.s[self.net.classes.index(cls), CORRIDORS.index(corridor), self.hz.of(j)[0], b]
-                self.lower[col] = self.upper[col] = kt * self.hz.lengths[b] / WEEK
+        # What the request may not make worse for the others: their missing tonnes, the room at Jorf, and what was
+        # promised to the accepted deliveries, recipe included.
+        kept = [self.cols.short.ravel(), self.cols.over.ravel(), list(self.cols.late.values()), *self.cols.changed.values()]
+        self.kept = np.concatenate([np.asarray(k, int) for k in kept])
 
     # ----- solving -----
     def solve(self, terms: Terms, g: int, kt: float | None, *, cost=None, opened=(), rows=(), within=None):
@@ -291,33 +229,21 @@ class _Chain:
         opened: capacities without limit. rows: extra (columns, values, upper limit).
         within: the plan without the request: no client gets less than there, and the stocks end as good."""
         j, cols = self.request.client, self.cols
-        lower, upper = self.lower.copy(), self.upper.copy()
+        lower, upper = self.program.lower.copy(), self.program.upper.copy()
         for other in SULFATE:
             if other != g:
-                block = cols.s[:, :, self.hz.targets.index((j, other))]
+                block = cols.s[:, :, self.hz.targets.index((j, other))][..., self.buckets()]
                 upper[block[block >= 0]] = 0.0
         if kt is not None:
-            lower[cols.amount[j]] = upper[cols.amount[j]] = kt
+            lower[cols.amount[self.key]] = upper[cols.amount[self.key]] = kt
         for what in opened:
             upper[cols.extra[what]] = np.inf
         if within is not None:
-            for block in (cols.short, cols.over):
-                upper[block.ravel()] = within[block.ravel()] + EPS
+            upper[self.kept] = within[self.kept] + EPS
         extra = [r for w in self.weeks for r in term_rows(cols, self.net, self.p, self.hz, j, g, w, terms)]
         extra += rows
         extra += self._stock_rows(within) if within is not None else []
-        r = np.repeat(np.arange(len(extra)), [len(on) for on, _, _ in extra])
-        added = csr_matrix((np.concatenate([v for _, v, _ in extra]), (r, np.concatenate([on for on, _, _ in extra]))),
-                           shape=(len(extra), self.n))
-        for method in ("highs-ipm", "highs-ds"):  # the second one only when the first has numerical trouble
-            found = linprog(
-                self.cost if cost is None else cost, A_ub=vstack([self.A_ub, added]),
-                b_ub=np.append(self.b_ub, [hi for _, _, hi in extra]), A_eq=self.A_eq, b_eq=self.b_eq,
-                bounds=np.column_stack([lower, upper]), method=method,
-            )
-            if found.status in (SOLVED, IMPOSSIBLE):
-                break
-        return np.where(found.x < 1e-9, 0.0, found.x) if found.status == SOLVED else None
+        return self.program.solve(cost=cost, lower=lower, upper=upper, rows=extra).x
 
     def _ends(self):
         """Columns of each stock of one ore quality at the end of the plan: raw, then washed."""
@@ -353,15 +279,16 @@ class _Chain:
 
     def cs(self, x: np.ndarray, j: str, buckets) -> float | None:
         chem = self.chem(x, j, buckets)
-        return None if chem is None else float(predict_cs(chem, self.p)) + self.hz.gap[j]
+        return None if chem is None else float(client_cs(chem, self.p, j))
 
     def full(self, x: np.ndarray) -> list[str]:
         """Capacities used to the end in every week of the delivery."""
-        out, left = [], self.b_ub - self.A_ub @ x
+        out, A_ub, b_ub = [], self.program.A_ub, self.program.b_ub
+        left = b_ub - A_ub @ x
         for what, columns in self.cols.extra.items():
-            rows = [self.A_ub[:, columns[b]].tocoo() for b in self.buckets()]
+            rows = [A_ub[:, columns[b]].tocoo() for b in self.buckets()]
             rows = [int(r.row[r.data < 0][0]) for r in rows]
-            if all(left[i] <= 1e-3 * max(self.b_ub[i], 1.0) for i in rows):
+            if all(left[i] <= 1e-3 * max(b_ub[i], 1.0) for i in rows):
                 out.append(CAPACITY_NAMES[what])
         return out
 
@@ -375,8 +302,13 @@ class _Chain:
                 total += self.cs(x, j, [b]) * p2o5
         return total
 
+    def moved(self) -> list[str]:
+        """Clients whose accepted delivery cannot keep its recipe any more, even without the request."""
+        return [key[0] for key, columns in self.cols.changed.items()
+                if self.usual[columns].sum() > MOVED * self.hz.due[key]]
+
     def buckets(self) -> list[int]:
-        return self.hz.delivery_buckets(self.request.client)
+        return self.hz.delivery_buckets(self.key)
 
     def client_cost(self, values: np.ndarray, g: int) -> np.ndarray:
         """Objective: a value per class, on what the client receives during the delivery."""
@@ -460,34 +392,12 @@ class _Chain:
         return sorted(rows, key=lambda r: -r["rock_t"])
 
 
-def _by_client(net: Network, layout: Layout, p: Params) -> Network:
-    """The planner's two groups replaced by the clients themselves."""
-    ids = [c.id for c in layout.clients]
-    need = {c.id: c.demand_kt * KT / p["client.eta"] / 365 for c in layout.clients}
-    scale = (net.need["A"] + net.need["B"]) / sum(need.values())  # 1, unless a scenario moved the demand
-    return replace(
-        net, need={**{i: t * scale for i, t in need.items()}, "EXPORT": net.need["EXPORT"]},
-        floor={**dict.fromkeys(ids, net.floor["B"]), "EXPORT": net.floor["EXPORT"]},
-        corridor_cost={(c, i): net.corridor_cost[(c, "EXPORT" if i == "EXPORT" else "B")]
-                       for c in CORRIDORS for i in (*ids, "EXPORT")},
-    )
-
-
-def _rock_exists(net: Network, p: Params, terms: Terms, gap: float) -> bool:
+def _rock_exists(net: Network, p: Params, terms: Terms, client: str) -> bool:
     """Is there a mix of the chain's ores and washing routes that keeps the terms, whatever the capacities?"""
-    a, b, h = acid_coefficients(p)
-    chem = net.chem
+    n = len(net.chem)
     for g in SULFATE:
-        rows = [terms.floor - chem[:, 0]]
-        rows += [low - chem[:, e] for e, low, _ in terms.limits if low is not None]
-        rows += [chem[:, e] - high for e, _, high in terms.limits if high is not None]
-        if g < len(MGO_UPPER):
-            rows.append(chem[:, 2] - MGO_UPPER[g])
-        if terms.cs is not None:
-            limit = ceiling_on_formula(terms.cs - gap, p, CS_MARGIN)
-            rows.append(a * chem[:, 1] - b * chem[:, 3] + (h[g] - p["client.eta"] * limit) * chem[:, 0])
-        n = len(chem)
-        if linprog(np.zeros(n), A_ub=np.array(rows), b_ub=np.zeros(len(rows)), A_eq=np.ones((1, n)), b_eq=[1.0],
+        rows = np.array([c0 + net.chem @ c for c0, c in conditions(terms, g, p, CS_MARGIN, client)])
+        if linprog(np.zeros(n), A_ub=rows, b_ub=np.zeros(len(rows)), A_eq=np.ones((1, n)), b_eq=[1.0],
                    method="highs").status == 0:
             return True
     return False
@@ -579,10 +489,10 @@ class _Question:
 
     def changes(self, terms: Terms) -> list[Change]:
         """Each limit relaxed alone, then the quantity."""
-        out, gap, net = [], self.chain.hz.gap[self.request.client], self.chain.net
-        ranges = {"Cs": np.ptp([predict_cs(c, self.chain.p) for c in net.chem]), **dict(zip(ELEMENTS, np.ptp(net.chem, axis=0)))}
+        out, net, p, client = [], self.chain.net, self.chain.p, self.request.client
+        ranges = {"Cs": np.ptp([predict_cs(c, p) for c in net.chem]), **dict(zip(ELEMENTS, np.ptp(net.chem, axis=0)))}
         for what, side, asked in _limits(terms):
-            if not _rock_exists(self.chain.net, self.chain.p, _without(terms, what, side), gap):
+            if not _rock_exists(net, p, _without(terms, what, side), client):
                 continue
             value = self.furthest(terms, what, side)
             if value is None:
@@ -591,7 +501,7 @@ class _Question:
             value = value + CS_MARGIN if what == "Cs" else value
             value = _up(value, step) if side == "max" else _down(value, step)
             out.append(Change(what, side, asked, value, float(abs(value - asked) / ranges[what])))
-        if _rock_exists(self.chain.net, self.chain.p, terms, gap):
+        if _rock_exists(net, p, terms, client):
             most, _ = self.most(terms)
             if most > EPS:
                 asked, value = self.request.p2o5_t, _down(most * KT, 100 if most > 1 else 1)
@@ -601,7 +511,7 @@ class _Question:
     def most(self, terms: Terms) -> tuple[float, np.ndarray | None]:
         """The largest quantity (kt of P2O5) the chain can deliver within the terms, and its plan."""
         chain, want = self.chain, np.zeros(self.chain.n)
-        amount = chain.cols.amount[self.request.client]
+        amount = chain.cols.amount[chain.key]
         want[amount] = -1.0
         found = [x for g in SULFATE if (x := chain.solve(terms, g, None, within=self.base, cost=want)) is not None]
         best = max(found, key=lambda x: x[amount], default=None)
@@ -746,49 +656,32 @@ def _down(value: float, step: float) -> float:
     return float(round(np.floor(value / step + 1e-6) * step, 6))
 
 
-def _frozen(now: Situation, params: Params, layout: Layout, gaps: dict, accepted: list[Delivery]) -> set[int]:
-    """Accepted requests whose recipe still keeps their limits with the rock of today."""
-    net, out = network_of(now, params), set()
-    for n, d in enumerate(accepted):
-        t = np.zeros(len(net.classes))
-        for cls, _, _, kt in d.flows:
-            t[net.classes.index(cls)] += kt
-        chem, terms = t @ net.chem / t.sum(), d.request.terms()
-        kept = chem[0] >= terms.floor - 1e-6 and all(
-            (low is None or chem[e] >= low - 1e-6) and (high is None or chem[e] <= high + 1e-6)
-            for e, low, high in terms.limits)
-        if kept and predict_cs(chem, params) + gaps.get(d.request.client, 0.0) <= terms.cs:
-            out.add(n)
-    return out
-
-
-def _prepare(run, today: int, request: Request, gaps: dict[str, float], accepted=()) -> tuple[_Chain, list[str]]:
-    """The model of a question, and the accepted deliveries whose recipe cannot stay as it was."""
+def _prepare(run, today: int, request: Request, accepted=()) -> _Chain:
+    """The model of a question."""
     wrong = problems(request, run.layout, today, list(accepted))
     if wrong:
         raise ValueError(" ".join(wrong))
-    params, layout = run.beliefs[today], run.layout
-    now = run.situations[today].by_client(layout)
+    now = run.situations[today]
+    if not run.keeps_promises:  # the run of the day does not deliver them: read as if they were on time
+        now = replace(now, delivered={
+            (d.request.client, d.request.first_week): d.request.p2o5_t * done / (d.request.weeks * WEEK)
+            for d in accepted if (done := now.day - d.request.days[0]) > 0})
     running = [d for d in accepted if d.request.days[1] >= now.day and d.request.client in now.jorf]
-    frozen = _frozen(now, params, layout, gaps, running)
-    chain = _Chain(now, params, layout, gaps, request, running, frozen)
-    if chain.usual is None and frozen:  # a stop took away what a recipe needs: its limits and quantity stay
-        frozen = set()
-        chain = _Chain(now, params, layout, gaps, request, running, frozen)
+    chain = _Chain(now, run.beliefs[today], run.layout, request, running)
     if chain.usual is None:
-        raise ValueError("The chain cannot keep the deliveries already accepted. Cancel one, or ask for a later period.")
-    return chain, [d.request.client for n, d in enumerate(running) if n not in frozen]
+        raise RuntimeError(f"no plan of the chain without the request on day {today}")
+    return chain
 
 
-def answer(run, today: int, request: Request, gaps: dict[str, float], accepted=(), received=None) -> Answer:
+def answer(run, today: int, request: Request, accepted=(), received=None) -> Answer:
     """The answer to a request sent on day `today` of a run, with what is known that evening.
-    gaps: usual Cs gap of each client. accepted: deliveries already promised. received: the client's rock of today."""
+    accepted: deliveries already promised. received: the client's rock of today."""
     started = time.perf_counter()
-    chain, moved = _prepare(run, today, request, gaps, accepted)
-    params, q, terms, gap = chain.p, _Question(chain), request.terms(), chain.hz.gap[request.client]
-    found = dict(request=request, gap=gap, moved=moved,
+    chain = _prepare(run, today, request, accepted)
+    params, q, terms = chain.p, _Question(chain), request.terms()
+    found = dict(request=request, gap=params.gap(request.client), moved=chain.moved(),
                  usual_cs=chain.everyone(q.base, [c.id for c in run.layout.clients]))
-    exists = _rock_exists(chain.net, params, terms, gap)
+    exists = _rock_exists(chain.net, params, terms, request.client)
     plan = q.best(terms, q.kt) if exists else None
     cheapest = q.lowest_cost_cs(terms, plan and plan[1])
     counter = deal = None

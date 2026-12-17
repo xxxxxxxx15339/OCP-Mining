@@ -1,7 +1,7 @@
 """What the chain is made of: loading points, washing lines, tanks and clients.
 
-The engine plans with mines, plants and two groups of clients. A layout gives their detail, and sets the
-engine's mixes, demand, share of Client A and stock capacities. The starting layout changes none of them.
+The engine plans with mines, plants and clients. A layout gives the loading points, the lines and the tanks behind
+them, and sets the engine's mixes, clients, demand and stock capacities. The starting layout changes none of them.
 """
 
 from __future__ import annotations
@@ -16,18 +16,16 @@ from uuid import uuid4
 import numpy as np
 
 from twin.constants import FAMILIES, MINES, PLANTS, SITE_NAMES
-from twin.params import DATA, Params
+from twin.params import DATA, USUAL_LIMIT, Client, Params, client_of
 
 SAVED = DATA.parent / "saved" / "layout.json"
 # The engine's parameters that a layout sets.
-SET_BY_LAYOUT = ("client.demand", "client.share_A", "washing.stock_capacity", "client.stock_capacity")
+SET_BY_LAYOUT = ("client.demand", "washing.stock_capacity", "client.stock_capacity")
 HEAD_TANKS, TERMINAL_TANKS = 4, 8  # the tanks counted in the two stock capacities of the parameter file
 TANK_M3 = 5500  # Published for the terminal station (press 2014), assumed the same at the head station
 MAX_SOURCES, MAX_LINES, MAX_TANKS, MAX_CLIENTS, MAX_NAME = 6, 3, 6, 16, 24
 DEMAND_KT = (2000.0, 6000.0)  # all clients, kt of P2O5 a year: inside the engine's range, with +15 % in a scenario
-SHARE_A = (0.05, 0.95)
 MAX_GAP = 0.05
-USUAL_LIMIT = 3.12  # t/t, the Cs a client accepts when it has sent no request (decision of 17 December 2026)
 CS_LIMIT = (2.5, 3.5)
 
 
@@ -54,21 +52,6 @@ class Line:
     @property
     def label(self) -> str:
         return f"{SITE_NAMES[self.plant]} {self.name}".strip()
-
-
-@dataclass(frozen=True)
-class Client:
-    name: str
-    demand_kt: float  # kt of P2O5 a year
-    cs_gap: float  # its plant's true Cs gap in the simulation; the platform only sees it through its history
-    negotiating: bool = False  # True: part of the engine's group "Client A"
-    cs_limit: float = USUAL_LIMIT  # highest Cs it accepts without a request
-    id: str = ""  # never changes, so a new name keeps the history; the first name when not given
-    since: int | None = None  # day it was added to the chain: no history before; None: always there
-
-    def __post_init__(self):
-        if not self.id:
-            object.__setattr__(self, "id", self.name)
 
 
 @dataclass(frozen=True)
@@ -104,10 +87,6 @@ class Layout:
     def terminal_tanks(self) -> int:
         return sum(line.terminal_tanks for line in self.lines)
 
-    def of_group(self, group: str) -> list[Client]:
-        """Group A: the clients under negotiation; group B: all others."""
-        return [c for c in self.clients if c.negotiating == (group == "A")]
-
     def client(self, id: str) -> Client:
         return next(c for c in self.clients if c.id == id)
 
@@ -122,14 +101,6 @@ class Layout:
     def remove_client(self, id: str) -> Layout:
         return replace(self, clients=tuple(c for c in self.clients if c.id != id))
 
-    def group(self, name: str) -> str:
-        return "A" if next(c for c in self.clients if c.name == name).negotiating else "B"
-
-    def share(self, name: str) -> float:
-        """Share of this client in its group's demand."""
-        members = {c.name: c.demand_kt for c in self.of_group(self.group(name))}
-        return members[name] / sum(members.values())
-
     # ----- the engine's view -----
     def apply(self, params: Params) -> Params:
         problems = self.problems()
@@ -143,13 +114,12 @@ class Layout:
         tank = tank_kt(params)
         values = {
             "client.demand": demand / 1000,
-            "client.share_A": sum(c.demand_kt for c in self.of_group("A")) / demand,
             "washing.stock_capacity": params["washing.stock_capacity"] + (self.head_tanks - HEAD_TANKS) * tank,
             "client.stock_capacity": params["client.stock_capacity"] + (self.terminal_tanks - TERMINAL_TANKS) * tank,
         }
         changes = {id: v for id, v in values.items() if abs(v - params[id]) > 1e-9}
         table = params.with_overrides(changes).table if changes else params.table
-        return Params(table, params.families, params.washing, mixes)
+        return replace(params, table=table, mixes=mixes, clients=self.clients)
 
     # ----- checks -----
     def problems(self) -> list[str]:
@@ -211,10 +181,6 @@ class Layout:
         if not low <= total <= high:
             out.append(f"Clients: they consume {total:,.0f} kt of P2O5 a year in all. "
                        f"It must be between {low:,.0f} and {high:,.0f}.")
-        share = sum(c.demand_kt for c in clients if c.negotiating) / total
-        if not SHARE_A[0] <= share <= SHARE_A[1]:
-            out.append(f"Clients: those under negotiation take {share:.0%} of the consumption. "
-                       f"It must be between {SHARE_A[0]:.0%} and {SHARE_A[1]:.0%}.")
         return out
 
 
@@ -246,8 +212,7 @@ def _read(path: Path) -> Layout:
         tuple(Source(x["mine"], x["name"], float(x["weight"]), tuple(map(float, x["mix"]))) for x in data["sources"]),
         tuple(Line(x["plant"], x["name"], tuple(x["families"]), int(x["head_tanks"]), int(x["terminal_tanks"]))
               for x in data["lines"]),
-        tuple(Client(x["name"], float(x["demand_kt"]), float(x["cs_gap"]), bool(x["negotiating"]),
-                     float(x.get("cs_limit", USUAL_LIMIT)), x.get("id", ""), x.get("since")) for x in data["clients"]),
+        tuple(client_of(x) for x in data["clients"]),
     )
     problems = layout.problems()
     if problems:

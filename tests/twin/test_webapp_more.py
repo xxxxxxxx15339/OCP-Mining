@@ -1,12 +1,10 @@
-import xml.etree.ElementTree as ET
 from pathlib import Path
 from types import SimpleNamespace
 
 from streamlit.testing.v1 import AppTest
 
-from twin.run import simulate
-from webapp.chain_map import chain_svg
-from webapp.common import BANNER, DEFAULTS, recent_events
+from twin.layout import default_layout
+from webapp.common import BANNER, recent_events
 
 APP = str(Path(__file__).resolve().parents[2] / "webapp" / "app.py")
 TIMEOUT = 180
@@ -39,12 +37,14 @@ def test_other_pages_render():
         assert BANNER in page_text(at), page
 
 
-def test_a_week_in_progress_is_never_broken_on_the_map():
-    run = simulate("normal", "Fixed recipe", days=16)  # the fixed recipe runs above the ceiling
-    end_of_week = " ".join(ET.fromstring(chain_svg(run.states[13])).itertext())
-    in_progress = " ".join(ET.fromstring(chain_svg(run.states[15])).itertext())
-    assert "> ceiling" in end_of_week
-    assert "> ceiling" not in in_progress and "so far, ceiling" in in_progress
+def test_the_trace_names_every_client():
+    at = open_page("trace", days=30, policy="Fixed recipe")
+    options = at.selectbox(key="trace.client").options
+    assert options == [*(c.name for c in default_layout().clients), "Export"]
+    at.selectbox(key="trace.client").set_value("JFC 1").run()
+    assert not at.exception and "Cs expected" in [m.label for m in at.metric]
+    at.selectbox(key="trace.client").set_value("EXPORT").run()
+    assert not at.exception and "Cs expected" not in [m.label for m in at.metric]
 
 
 def test_a_routine_plan_above_the_ceiling_is_an_event():

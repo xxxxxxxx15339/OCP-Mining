@@ -6,22 +6,26 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
+from twin.physical import Physical, view
 from twin.run import simulate
-from webapp.chain_map import chain_svg
+from webapp.chain_map import STOP, chain_svg
 from webapp.common import BANNER
 
 APP = str(Path(__file__).resolve().parents[2] / "webapp" / "app.py")
 TIMEOUT = 180
 
 
-@pytest.fixture(scope="module")
-def stop_state():
-    return simulate("mea_stop", "Fixed recipe", days=16).states[15]
+DAY = 15
 
 
 @pytest.fixture(scope="module")
-def normal_state():
-    return simulate("normal", "Fixed recipe", days=16).states[15]
+def stopped():
+    return view(simulate("mea_stop", "Fixed recipe", days=16))
+
+
+@pytest.fixture(scope="module")
+def normal():
+    return view(simulate("normal", "Fixed recipe", days=16))
 
 
 def svg_text(svg: str) -> str:
@@ -34,34 +38,49 @@ def page_text(at: AppTest) -> str:
     return "\n".join(str(p) for p in parts)
 
 
-def test_svg_contains_every_site_and_marks_the_stop(stop_state, normal_state):
-    svg = chain_svg(stop_state)
-    text = svg_text(svg)
-    for site in ("Sidi Chennane", "Beni Amir", "MEA", "Daoui"):
+def test_svg_contains_every_site_and_marks_the_stop(stopped, normal):
+    text = svg_text(chain_svg(stopped, DAY))
+    for site in ("Sidi Chennane", "Beni Amir", "MEA", "Daoui", "Head station", "Terminal station", "Drying and port"):
         assert site in text
-    assert text.count("Sidi Chennane") >= 1 and text.count("Beni Amir") >= 2  # mine and plant
-    assert text.count("MEA") >= 2
+    for c in stopped.layout.clients:
+        assert c.name in text
     assert text.count("STOPPED") == 1
-    assert "STOPPED" not in svg_text(chain_svg(normal_state))
-    assert "STOPPED" not in svg_text(chain_svg(normal_state, colour_by="P2O5"))
+    for colour_by in ("ratio", "P2O5"):
+        assert "STOPPED" not in svg_text(chain_svg(normal, DAY, colour_by))
 
 
-def test_svg_accepts_missing_chemistry(stop_state):
-    state = copy.deepcopy(stop_state)
+def test_the_map_is_one_mix_after_the_head_station(normal):
+    """The user's choice: no tank number, no label in the pipe, every client under the same name."""
+    text = svg_text(chain_svg(normal, DAY))
+    for word in ("Client A", "negotiation", "Other clients", "Tank 1"):
+        assert word not in text
+    pipe = next(g for g in ET.fromstring(chain_svg(normal, DAY)).iter() if g.get("data-node") == "pipe")
+    assert not any(line.label in " ".join(pipe.itertext()) for line in normal.layout.lines)
+
+
+def test_a_client_above_its_limit_is_red(normal):
+    svg = chain_svg(normal, DAY, last_cs={"AB": 3.131, "CD": 3.099}, above=["AB"])
+    shown = {t.text: t.get("fill") for t in ET.fromstring(svg).iter() if t.text and t.text.startswith("Cs ")}
+    assert shown["Cs 3.131"] == STOP and shown["Cs 3.099"] != STOP
+
+
+def test_svg_accepts_missing_chemistry(stopped):
+    """Nothing in the mines, the stocks or the pipe: no tonnes, and no chemistry."""
+    run = copy.copy(stopped.run)
+    run.states = copy.deepcopy(run.states)
 
     def blank(node):
-        if isinstance(node, dict):
-            for key, value in node.items():
-                if key in ("ratio", "P2O5", "P2O5_in", "P2O5_out", "cs_week", "days"):
-                    node[key] = None
-                elif key in ("t", "reject_t", "missing_t"):
-                    node[key] = 0.0
-                else:
-                    blank(value)
+        for key, value in node.items():
+            if key in ("ratio", "P2O5", "P2O5_in", "P2O5_out", "cs_week", "days"):
+                node[key] = None
+            elif key in ("t", "reject_t", "missing_t"):
+                node[key] = 0.0
+            elif isinstance(value, dict) and key != "detail":
+                blank(value)
 
-    blank(state)
+    blank(run.states[DAY])
     for colour_by in ("ratio", "P2O5"):
-        svg = chain_svg(state, colour_by=colour_by)
+        svg = chain_svg(Physical(run), DAY, colour_by)
         ET.fromstring(svg)
         assert not re.search(r"\bnan\b", svg, re.IGNORECASE)  # a word: "Chennane" contains "nan"
         assert not re.search(r"\bNone\b", svg)

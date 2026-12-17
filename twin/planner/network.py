@@ -8,7 +8,7 @@ import numpy as np
 
 import twin.agents  # noqa: F401  (registers every agent model)
 from twin.agents.base import MODELS, Agent, create
-from twin.constants import ARCS, CLIENTS, CORRIDORS, FAMILIES, MINES, PLANTS, ROUTES
+from twin.constants import ARCS, CORRIDORS, EXPORT, FAMILIES, MINES, PLANTS, ROUTES
 from twin.params import Params
 
 PRODUCT_CLASSES = [(p, f, r) for p in PLANTS for f in FAMILIES for r in ROUTES]
@@ -32,10 +32,14 @@ class Network:
     ore_cost: dict[str, float]
     route_cost: dict[str, float]
     corridor_cost: dict[tuple[str, str], float]  # (corridor, client), drying included where it applies
-    need: dict[str, float]  # t of P2O5 in rock per day (A, B); t of rock per day (EXPORT)
+    need: dict[str, float]  # t of P2O5 in rock per day (acid clients); t of rock per day (export)
     floor: dict[str, float]
     rail_to_acid: bool
     export_rail_min: float
+
+    @property
+    def acid(self) -> tuple[str, ...]:
+        return tuple(j for j in self.need if j != EXPORT)
 
 
 def plant_split(capacity: dict[str, float], to_daoui: float, to_beni_amir: float) -> dict[str, dict[str, float]]:
@@ -129,10 +133,10 @@ def build_network(
         ore_cost={f: extraction.unit_cost(f) for f in FAMILIES},
         route_cost={r: washing.unit_cost(r) for r in ROUTES},
         corridor_cost={
-            (c, j): transport.unit_cost(c, j) for c in CORRIDORS for j in CLIENTS
+            (c, j): transport.unit_cost(c, j) for c in CORRIDORS for j in params.everyone
         },
-        need={j: client.need(j) for j in CLIENTS},
-        floor={j: blending.floor(j) for j in CLIENTS},
+        need={j: client.need(j) for j in params.everyone},
+        floor={j: blending.floor(j) for j in params.everyone},
         rail_to_acid=bool(round(p["transport.rail_to_acid"])),
         export_rail_min=p["transport.export_rail_min"],
     )

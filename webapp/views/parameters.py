@@ -3,10 +3,8 @@
 import pandas as pd
 import streamlit as st
 
-from twin.constants import SITE_NAMES
 from twin.export import export_zip
 from webapp.common import (
-    ceiling_changes,
     chosen_models,
     current_layout,
     current_params,
@@ -16,6 +14,7 @@ from webapp.common import (
     page_header,
     reset_overrides,
     run_controls,
+    run_settings,
     subscripts,
 )
 
@@ -66,8 +65,6 @@ defaults = default_params()
 lines = [f"- {plain(table.at[id, 'name'])} ({plain(table.at[id, 'component'])}): {defaults[id]:g} → **{value:g}** "
          f"{table.at[id, 'unit']}" for id, value in overrides().items()]
 lines += [f"- Model of {plain(key)}: **{plain(model)}**" for key, model in chosen_models().items()]
-lines += [f"- {SITE_NAMES[client]}: ceiling **{ceiling:.3f}** from day {day}" for day, client, ceiling in
-          ceiling_changes()]
 if lines:
     st.markdown("\n".join(lines))
     st.button("Reset to defaults", key="reset.params", on_click=reset_overrides, icon=":material/restart_alt:")
@@ -78,10 +75,9 @@ st.subheader("Synthetic data of the current run")
 st.markdown("The days, weeks, flows, lots, events and parameters of the run chosen in the sidebar, as CSV files "
             "with a README.")
 st.caption(":material/lock: For internal use only: confidential values are left out of parameters.csv, but the "
-           "weekly ceilings, predicted Cs and corrections still reveal some. Do not share outside the project "
+           "weekly limits, predicted Cs and corrections still reveal some. Do not share outside the project "
            "without authorization.")
-settings = (scenario, policy, days, seed, current_layout(), tuple(sorted(overrides().items())), tuple(ceiling_changes()),
-            tuple(sorted(chosen_models().items())))
+settings = (days, run_settings(scenario, policy, seed), current_layout())
 if st.button("Prepare the data", key="params.prepare", icon=":material/folder_zip:"):
     run = get_run(scenario, policy, days, seed)
     name = f"twin-{scenario}-{policy.lower().replace(' ', '-')}-seed{seed}-{days}d.zip"

@@ -106,7 +106,7 @@ def test_terminal_tanks_and_client_stocks_hold_the_stock_at_jorf(stop, normal):
             assert len(tanks) == 8
             clients = view.clients(day)
             total = sum(t.rock.t for t in tanks) + sum(c.stock_t for c in clients)
-            assert total == pytest.approx(jorf["A"]["t"] + jorf["B"]["t"])
+            assert total == pytest.approx(sum(jorf[c.id]["t"] for c in view.layout.clients))
             assert all(0 <= t.rock.t <= t.capacity_t * (1 + 1e-9) for t in tanks)
 
 
@@ -159,26 +159,22 @@ def test_two_lines_at_every_plant_give_six_products():
 
 
 # ----- clients and meters -----
-def test_clients_share_their_group(stop):
+def test_each_client_has_its_own_rock(stop):
     used = stop.run.states[10]["detail"]["used"]
     clients = stop.clients(10)
-    assert len(clients) == 12
-    for group in ("A", "B"):
-        members = [c for c in clients if c.group == group]
-        assert sum(c.rock.t for c in members) == pytest.approx(used[group][0])
-        assert same(mass(c.rock for c in members), np.concatenate((used[group][:1], used[group][1:7] * 100,
-                                                                   used[group][7:] * 1e6)))
+    assert [c.id for c in clients] == [c.id for c in stop.layout.clients]
+    for c in clients:
+        t = used[c.id]
+        assert same(mass([c.rock]), np.concatenate((t[:1], t[1:7] * 100, t[7:] * 1e6)))
 
 
-def test_clients_cs_average_to_their_group(stop):
-    rows = stop.client_cs()
-    weeks = stop.run.weeks
-    for (day, group), part in rows.groupby(["day", "group"]):
-        share = part.name.map(stop.layout.share)
-        measured = weeks[(weeks.client == group) & (weeks.week * 7 + 6 == day)].measured.iloc[0]
-        assert (part.cs * share).sum() == pytest.approx(measured, abs=1e-9)
-    first = rows[rows.day == 6].set_index("name").cs
-    assert first["E"] > first["IMACID"]  # their usual gaps are +0.015 and -0.012
+def test_clients_cs_are_the_run_s_own_results(stop):
+    rows, weeks = stop.client_cs(), stop.run.weeks
+    assert list(rows.columns) == ["day", "id", "cs", "predicted"] and len(rows) == 12 * 2
+    one = rows[rows.id == "JFC 1"].set_index("day")
+    of_run = weeks[weeks.client == "JFC 1"].set_index("week")
+    assert one.cs[13] == of_run.measured[1]
+    assert one.predicted[13] == pytest.approx(of_run.predicted[1] - of_run.gap[1])  # before its usual gap
 
 
 def test_meters_give_back_the_tonnes(stop):
@@ -200,7 +196,7 @@ def test_rock_by_train_is_not_slurry(stop):
 
 def test_two_and_sixteen_clients():
     for n in (2, 16):
-        clients = tuple(Client(f"C{i}", 5098 / n, 0.0, i < n * 0.4) for i in range(n))
+        clients = tuple(Client(f"C{i}", 5098 / n) for i in range(n))
         view = Physical(simulate("normal", "Fixed recipe", 8, layout=replace(default_layout(), clients=clients)))
         assert len(view.clients(7)) == n
         assert len(view.client_cs()) == n

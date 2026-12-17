@@ -13,6 +13,7 @@ from pathlib import Path
 import pandas as pd
 
 from twin.constants import ELEMENTS
+from twin.history import past_misses, past_run
 from twin.run import Run, simulate
 
 HIDDEN = ["value", "min", "max", "source", "note"]  # left out of confidential rows
@@ -25,9 +26,9 @@ values still show in these files (see below). They are for internal use: they mu
 project without authorization.
 
 Run: scenario {scenario}, policy {policy}, seed {seed}, {days} days (day 0 to day {last}).
-The same scenario, policy, seed, days, parameters, accepted ceiling changes and agent models give the
-same files. The ceiling changes and the models are not recorded here (the ceiling in force shows in
-weeks.csv); parameters.csv records the parameters.
+The same scenario, policy, seed, days, parameters, configuration of the chain, accepted requests and agent
+models give the same files. The requests and the models are not recorded here (the Cs limit in force shows
+in weeks.csv); parameters.csv records the parameters.
 
 Internal values: they are left out of parameters.csv only. The weekly ceiling in weeks.csv, the
 predicted Cs next to the delivered chemistry in weeks.csv, and the correction events in events.csv
@@ -44,11 +45,12 @@ days.csv        one row per day, for the whole chain
   acid_p2o5_t     P2O5 delivered to the acid plants (t)
   water_m3, power_kwh, fuel_l, co2_kg   footprint of the day
   raw_stock_t, treated_stock_t, jorf_stock_t   stocks at the end of the day (t)
-weeks.csv       one row per week and acid client (A = the client under negotiation, B = all others)
+weeks.csv       one row per week and client
   cs              Cs of the rock delivered that week     ceiling   the client's highest accepted Cs
   above           True when Cs is above the ceiling      predicted the planner's prediction
   measured        the noisy measurement the plant reports alarm     True when the alert fired
-  P2O5, CaO, MgO, SO4 (%), ratio = CaO/P2O5 of the delivered rock
+  gap             the client's usual measured minus predicted Cs, counted in cs and predicted
+  {elements}, ratio = CaO/P2O5 of the delivered rock
 flows.csv       one row per day and link of the chain: day, src, dst, tonnes, P2O5 (%), ratio (CaO/P2O5)
 lots.csv        every lot of rock: id, stage, site, family, route, day_made, day_available, tonnes,
                 cost_usd, one column per element ({elements}), and parents as "lot id=t; ..."
@@ -56,9 +58,10 @@ lots.csv        every lot of rock: id, stage, site, family, route, day_made, day
 events.csv      day, stage, kind and text of each event. Kinds: washed (one per washing lot), gap
                 (a stage did much less than ordered), limit (mine orders cut), overflow (Jorf stock
                 above capacity), outage (a stop starts or ends), plan (a new plan), alert (measured Cs
-                far from predicted), correction (the planner's Cs level moved). Extra columns, filled
+                far from predicted), correction (the usual Cs gap of a client moved), request (an accepted
+                delivery enters the plan), late (a delivery cannot leave in time). Extra columns, filled
                 only for the kinds that have them: plant, family, route (washed); site, asked_t, done_t
-                (gap); client (alert)
+                (gap); client (alert, correction, request, late)
 parameters.csv  every parameter of the run, with the run's changes applied: id, component, name,
                 value, unit, min, max, label, source, confidence, confidential, note
                 {hidden} row(s) marked confidential = yes keep their name, unit and label, but
@@ -124,7 +127,8 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
-    run = simulate(args.scenario, args.policy, args.days, args.seed)
+    past = past_misses(past_run(seed=args.seed))
+    run = simulate(args.scenario, args.policy, args.days, args.seed, past=past)
     for path in export_run(run, args.out):
         print(path)
 

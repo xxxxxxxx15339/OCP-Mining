@@ -8,17 +8,20 @@ backwards from the run's first day, so the curves join.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import replace
 
 import numpy as np
 import pandas as pd
 
-from twin.constants import ELEMENTS, MINES, PLANTS
+from twin.agents.client import Gap, usual_gap
+from twin.constants import ELEMENTS, EXPORT, MINES, PLANTS
+from twin.layout import Layout, default_layout
+from twin.params import load
 from twin.physical import PAST_DAYS, Physical, Rock, view
 from twin.planner.network import make_agents
-from twin.run import WEEK, Run, simulate
+from twin.request import WEEK
+from twin.run import Run, simulate
 
-GAP_WEEKS, GAP_MIN_WEEKS, GAP_PRIOR_WEEKS = 26, 8, 4  # usual Cs gap: weeks read, weeks needed, pull towards 0
 COLUMNS = ("day", "node", "item", "tag", "value", "unit", "source")
 PAST_SEED = 100_000  # the past draws its daily noises from another seed than the run
 WHOLE_MINE, RECEIVED, REJECTS, ALL = "Whole mine", "Ore received", "Rejects", "All"
@@ -38,42 +41,38 @@ def drift_before(params, seed: int, models: dict | None, days: int) -> np.ndarra
     return np.array(path[::-1])
 
 
-def past_run(run: Run) -> Run:
-    """The 26 weeks before this run, with its parameters, models and configuration."""
-    drift = drift_before(run.params, run.seed, run.models, PAST_DAYS)
-    return simulate("normal", "Fixed recipe", PAST_DAYS, run.seed + PAST_SEED, run.overrides, models=run.models,
-                    layout=run.layout, drift=drift)
+def past_run(layout: Layout | None = None, seed: int = 0, overrides: dict | None = None, models: dict | None = None) -> Run:
+    """The 26 weeks before a run with this configuration, seed, parameters and models."""
+    layout = layout or default_layout()
+    params = layout.apply(load()).with_overrides(overrides or {})
+    return simulate("normal", "Fixed recipe", PAST_DAYS, seed + PAST_SEED, overrides, models=models, layout=layout,
+                    drift=drift_before(params, seed, models, PAST_DAYS))
 
 
-@dataclass(frozen=True)
-class Gap:
-    """What a client's plant usually measures above (+) or below (-) the prediction."""
-
-    value: float  # t/t, used to choose its rock; 0 when its history is too short
-    weeks: int  # weekly results behind it
-    mean: float  # their plain average
-
-
-def usual_gap(misses: np.ndarray) -> Gap:
-    """misses: measured minus predicted Cs, week by week, oldest first."""
-    last = np.asarray(misses, float)[-GAP_WEEKS:]
-    n, mean = len(last), float(np.mean(last)) if len(last) else 0.0
-    return Gap(mean * n / (n + GAP_PRIOR_WEEKS) if n >= GAP_MIN_WEEKS else 0.0, n, mean)
+def past_misses(past: Run) -> dict[str, np.ndarray]:
+    """Measured minus predicted Cs of each client in the past weeks, what simulate(past=...) starts from.
+    A client added on the platform has no past."""
+    w = past.weeks.dropna(subset=["measured"])
+    return {c.id: (part.measured - part.predicted + part.gap).to_numpy() if c.since is None else np.zeros(0)
+            for c in past.layout.clients for part in [w[w.client == c.id]]}
 
 
 class History:
     def __init__(self, run: Run, past: Run):
         self.views = (Physical(past, seed=run.seed, offset=-PAST_DAYS), view(run))
-        self.layout = run.layout
+        self.run, self.layout = run, run.layout
         self._nodes: dict[str, pd.DataFrame] = {}
 
     def nodes(self) -> list[str]:
         return [*(f"mine.{m}" for m in MINES), *(f"raw.{m}" for m in MINES), *(f"plant.{p}" for p in PLANTS),
                 "head", "pipe", "terminal", *(f"client.{c.name}" for c in self.layout.clients), "export", "dryers"]
 
+    def _client(self, name: str):
+        return next(c for c in self.layout.clients if c.name == name)
+
     def _since(self, name: str) -> float:
         """First day of a client's history: a client added on the platform has none before that day."""
-        since = next(c.since for c in self.layout.clients if c.name == name)
+        since = self._client(name).since
         return -np.inf if since is None else since
 
     def of(self, node: str) -> pd.DataFrame:
@@ -88,7 +87,7 @@ class History:
                 if kind == "client":
                     cs = v.client_cs()
                     rows += [(int(d) + v.offset, node, name, "Cs", value, "t/t", "LIMS")
-                             for d, value in cs.loc[cs.name == name, ["day", "cs"]].itertuples(index=False)
+                             for d, value in cs.loc[cs.id == self._client(name).id, ["day", "cs"]].itertuples(index=False)
                              if np.isfinite(value) and d + v.offset >= since + WEEK - 1]
             self._nodes[node] = pd.DataFrame(rows, columns=COLUMNS)
         return self._nodes[node]
@@ -99,14 +98,16 @@ class History:
         parts = []
         for v in self.views:
             part = v.client_cs()
-            parts.append(part[part.name == name].assign(day=lambda x, v=v: x.day + v.offset))
+            parts.append(part[part.id == self._client(name).id].assign(day=lambda x, v=v: x.day + v.offset))
         out = pd.concat(parts, ignore_index=True).dropna()
         return out.loc[(out.day < day) & (out.day >= self._since(name) + WEEK - 1),
                        ["day", "cs", "predicted"]].reset_index(drop=True)
 
     def gap(self, name: str, day: int) -> Gap:
+        """The usual gap known on this day. Its value is the one the planner used: after an alert it is corrected."""
         results = self.cs_results(name, day)
-        return usual_gap((results.cs - results.predicted).to_numpy())
+        found = usual_gap((results.cs - results.predicted).to_numpy())
+        return replace(found, value=self.run.beliefs[day].gap(self._client(name).id))
 
     def table(self) -> pd.DataFrame:
         return pd.concat([self.of(node) for node in self.nodes()], ignore_index=True)
@@ -158,17 +159,13 @@ def _tank_rows(tanks) -> list[tuple]:
 
 
 def _pipe(v: Physical, day: int, _) -> list[tuple]:
-    pumped = v.pumped(day)
-    batches = {s.line: s for s in pumped if s.kind == "slurry"}
-    rows = [(ALL, f"{kind.capitalize()} pumped", sum(s.m3 for s in pumped if s.kind == kind), "m³", "PI")
-            for kind in ("slurry", "water")]
-    for label in v.line_names:
-        s = batches.get(label)
-        rows.append((label, "Tonnes", s.t if s else 0.0, "t", "PI"))
-        if s:
-            rows += [(label, "P2O5", s.p2o5, "%", "LIMS"), (label, "CaO", s.cao, "%", "LIMS"),
-                     (label, "CaO/P2O5", s.cao / s.p2o5, "", "LIMS")]
-    return rows
+    """One mix: the product lines are no longer apart once in the pipe."""
+    pumped, mix = v.pumped(day), v.mixed(day)
+    meter = v.meter("pipe", day, mix.t)
+    return [*_flow(ALL, mix), (ALL, "Flow", meter.flow, "m³/h", "PI"),
+            *([(ALL, "Density", meter.density, "g/L", "PI")] if meter.flow > 0 else []),
+            *((ALL, f"{kind.capitalize()} pumped", sum(s.m3 for s in pumped if s.kind == kind), "m³", "PI")
+              for kind in ("slurry", "water"))]
 
 
 def _client(v: Physical, day: int, name: str) -> list[tuple]:
@@ -181,8 +178,8 @@ def _client(v: Physical, day: int, name: str) -> list[tuple]:
 
 
 def _export(v: Physical, day: int, _) -> list[tuple]:
-    return [*_flow("Export", _total(v.jorf(day)["EXPORT"].values()), "Stock"),
-            ("Export", "Rock used", v.run.states[day]["jorf"]["EXPORT"]["used_t"], "t", "PI")]
+    return [*_flow("Export", _total(v.jorf(day)[EXPORT].values()), "Stock"),
+            ("Export", "Rock used", v.run.states[day]["jorf"][EXPORT]["used_t"], "t", "PI")]
 
 
 def _dryers(v: Physical, day: int, _) -> list[tuple]:
@@ -192,7 +189,7 @@ def _dryers(v: Physical, day: int, _) -> list[tuple]:
 READERS = {
     "mine": _mine, "raw": _raw, "plant": _plant, "pipe": _pipe, "client": _client, "export": _export,
     "dryers": _dryers, "head": lambda v, day, _: _tank_rows(v.head_tanks(day)),
-    "terminal": lambda v, day, _: _tank_rows(v.terminal_tanks(day)),
+    "terminal": lambda v, day, _: _flow(ALL, _total(t.rock for t in v.terminal_tanks(day)), "Level"),
 }
 
 

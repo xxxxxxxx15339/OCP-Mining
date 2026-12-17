@@ -10,8 +10,8 @@ them out by the rules below, and every tonne is found again (tests/twin/test_phy
   between the terminal station and the clients. Tanks of a line fill one after the other.
 - Pipe: it is always full. Each line gives one batch a day; what is not slurry is water between the batches.
 - Meters: flow and density of the slurry with a small reading error.
-- Clients: each takes its share of its group's rock. Its Cs is the group's measured Cs, plus its usual gap
-  and its own noise; gaps and noises are centred, so that the group's Cs does not move.
+- Clients: each has its own rock, stock and measured Cs in the run. Only its share of the terminal station's
+  tanks is worked out here.
 """
 
 from __future__ import annotations
@@ -25,15 +25,15 @@ import numpy as np
 import pandas as pd
 
 from twin.agents.base import create
-from twin.constants import CLIENTS, FAMILIES, ROUTES
+from twin.constants import FAMILIES, ROUTES
 from twin.layout import Line, tank_kt
-from twin.run import WEEK, Run
+from twin.request import WEEK
+from twin.run import Run
 
 PIPE_KM = 187.0  # Khouribga to Jorf Lasfar, Published (OCP)
 RAIL = "By train"
 PAST_DAYS = 182  # 26 weeks of history before day 0 (twin/history.py)
 SOURCE_SD, SOURCE_MEMORY = 0.10, 0.9  # daily variation of a source's weight and mix: Assumed
-CLIENT_SD, CLIENT_MEMORY = 0.004, 0.8  # t/t, a client's own weekly Cs noise: Assumed
 FLOW_ERROR, DENSITY_ERROR = 0.005, 0.001  # meters, relative: Assumed
 
 
@@ -120,8 +120,8 @@ class Meter:
 
 @dataclass(frozen=True)
 class ClientDay:
+    id: str
     name: str
-    group: str
     rock: Rock  # used that day
     stock_t: float  # in its own tanks
     capacity_t: float
@@ -317,6 +317,10 @@ class Physical:
                 out.append(Segment("water", "", day, water / len(rocks)))
         return out
 
+    def mixed(self, day: int) -> Rock:
+        """The rock that entered the pipe that day, all product lines together."""
+        return _sum((lot.tonnes, lot.chem) for lot in self._lots[("blending", day)] if lot.route == "pipeline")
+
     def pipe(self, day: int) -> list[Segment]:
         """The pipe at the end of the day, from the head station to Jorf Lasfar."""
         out, filled, d = [], 0.0, day
@@ -333,9 +337,9 @@ class Physical:
 
     # ----- Jorf Lasfar -----
     def jorf(self, day: int) -> dict[str, dict[str, Rock]]:
-        """Client group -> product line (or RAIL) -> rock held at Jorf, terminal station included."""
+        """Client -> product line (or RAIL) -> rock held at Jorf, terminal station included."""
         out = {}
-        for j in CLIENTS:
+        for j in self.p.everyone:
             parts = defaultdict(list)
             for lot_id, left in self.run.states[day]["detail"]["jorf"][j]:
                 for name, (share, chem) in self._made_of(lot_id).items():
@@ -346,7 +350,7 @@ class Physical:
     def _terminal_stock(self, day: int) -> dict[str, Rock]:
         """Slurry of the acid clients held at Jorf, by line. Export rock goes to drying and the port."""
         held = self.jorf(day)
-        return {name: _sum((held[j][name].t, held[j][name].chem) for j in ("A", "B") if name in held[j])
+        return {name: _sum((held[j][name].t, held[j][name].chem) for j in self.p.acid if name in held[j])
                 for name in self.line_names}
 
     def terminal_tanks(self, day: int) -> list[Tank]:
@@ -357,44 +361,28 @@ class Physical:
         stock = self._terminal_stock(day)
         at_station = self._at_station(stock, _terminal, self.p["client.stock_capacity"] * 1000)
         own_capacity = self.p["client.stock_capacity"] * 1000 - self.layout.terminal_tanks * self.tank_t
-        demand = sum(c.demand_kt for c in self.layout.clients)
-        out = {}
-        for j in ("A", "B"):
+        out = []
+        for c in self.layout.clients:
+            j = c.id
             in_tanks = sum(at_station[k] * held[j][k].t / stock[k].t for k in stock
                            if k in held[j] and stock[k].t > 0)
             total = sum(r.t for r in held[j].values())
             by_train = held[j][RAIL].t / total if RAIL in held[j] and total > 0 else 0.0
             t = float(used[j][0])
             # mass() gives tonnes of each element; back to % of dry mass, ppm for Cd
-            chem = used[j][1:] / t * np.array([1e2] * 6 + [1e6]) if t > 0 else None
-            for c in self.layout.of_group(j):
-                share = self.layout.share(c.name)
-                rock = Rock(t * share, chem)
-                out[c.name] = ClientDay(
-                    c.name, j, rock, max(total - in_tanks, 0.0) * share,
-                    max(own_capacity, 0.0) * c.demand_kt / demand,
-                    self.meter(f"client.{c.id}", day, rock.t * (1 - by_train)), rock.t * by_train,
-                )
-        return [out[c.name] for c in self.layout.clients]
+            rock = Rock(t, used[j][1:] / t * np.array([1e2] * 6 + [1e6]) if t > 0 else None)
+            out.append(ClientDay(
+                j, c.name, rock, max(total - in_tanks, 0.0), max(own_capacity, 0.0) * self.p.share(j),
+                self.meter(f"client.{j}", day, rock.t * (1 - by_train)), rock.t * by_train,
+            ))
+        return out
 
     def client_cs(self) -> pd.DataFrame:
-        """Weekly Cs of each client: day (end of week), name, group, cs as its plant measures it, and the Cs
-        predicted from the rock it received, without its usual gap."""
-        weeks = (PAST_DAYS + self.offset + self.days) // WEEK + 1
-        first = (PAST_DAYS + self.offset) // WEEK
-        rows = []
-        for j in ("A", "B"):
-            members = self.layout.of_group(j)
-            share = np.array([self.layout.share(c.name) for c in members])
-            own = np.hstack([_steady(_rng(self.seed, "cs", c.id), weeks, 1, CLIENT_SD, CLIENT_MEMORY)
-                             for c in members])
-            own = own + np.array([c.cs_gap for c in members])
-            own = own - (own @ share)[:, None]
-            measured = self.run.weeks[self.run.weeks.client == j]
-            for week, cs, predicted in zip(measured.week, measured.measured, measured.predicted):
-                rows += [(int(week) * WEEK + WEEK - 1, c.name, j, float(cs + own[first + int(week), i]),
-                          float(predicted)) for i, c in enumerate(members)]
-        return pd.DataFrame(rows, columns=["day", "name", "group", "cs", "predicted"])
+        """Weekly Cs of each client: day (end of week), id, cs as its plant measures it, and the Cs predicted
+        from the rock it received, without its usual gap."""
+        w = self.run.weeks
+        return pd.DataFrame({"day": w.week * WEEK + WEEK - 1, "id": w.client, "cs": w.measured,
+                             "predicted": w.predicted - w.gap})
 
     # ----- meters -----
     def meter(self, site: str, day: int, tonnes: float) -> Meter:

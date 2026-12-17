@@ -111,6 +111,11 @@ def of_client(client: str) -> list[Entry]:
     return _read("where client = ?", (client,))
 
 
+def every() -> list[Entry]:
+    """Oldest first."""
+    return _read()
+
+
 def accepted() -> list[Entry]:
     return _read("where decision = ?", (ACCEPTED,))
 

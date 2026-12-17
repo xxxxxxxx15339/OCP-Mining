@@ -6,6 +6,13 @@ from twin.planner.network import build_network, make_agents
 from twin.planner.yearly import MT_Y, fixed_recipe_year, solve_net, solve_year
 
 
+CLIENTS = load().acid
+
+
+def same(ceiling):
+    return dict.fromkeys(CLIENTS, ceiling)
+
+
 @pytest.fixture(scope="module")
 def p():
     return load()
@@ -15,8 +22,8 @@ def test_fixed_recipe(p):
     plan = fixed_recipe_year(p)
     assert plan.ore_mt == pytest.approx(23.30, abs=0.05)
     assert plan.product_mt == pytest.approx(22.45, abs=0.05)
-    assert plan.profile["A"][0] == pytest.approx(30.2, abs=0.05)
-    assert plan.profile["A"][1] == pytest.approx(50.2, abs=0.05)
+    for client in CLIENTS:  # today everyone gets the same rock
+        assert plan.profile[client][:2] == pytest.approx([30.2, 50.2], abs=0.05)
     assert plan.cs_all == pytest.approx(3.139, abs=0.002)
 
 
@@ -31,7 +38,7 @@ def test_fixed_recipe(p):
     ],
 )
 def test_ceiling_table(p, ceiling, cs, rock, acid, total):
-    plan = solve_year(p, None if ceiling is None else {"A": ceiling, "B": ceiling})
+    plan = solve_year(p, None if ceiling is None else same(ceiling))
     assert plan.cs_all == pytest.approx(cs, abs=0.002)
     assert plan.rock_cost == pytest.approx(rock, rel=0.005)
     assert plan.acid_cost == pytest.approx(acid, rel=0.005)
@@ -39,7 +46,7 @@ def test_ceiling_table(p, ceiling, cs, rock, acid, total):
 
 
 def test_unreachable(p):
-    assert solve_year(p, {"A": 3.02, "B": 3.02}) is None
+    assert solve_year(p, same(3.02)) is None
 
 
 @pytest.mark.parametrize("price, cs", [(210, 3.113), (360, 3.085)])
@@ -55,18 +62,37 @@ def test_plant_response(p, phi, cs):
 
 def test_weak_response_cannot_reach_306(p):
     weak = p.with_overrides({"client.phi": 0.25})
-    assert solve_year(weak, {"A": 3.06, "B": 3.06}) is None
+    assert solve_year(weak, same(3.06)) is None
+
+
+def test_one_client_alone_asks_for_less(p):
+    """Only its rock changes; the whole chain pays less than when everyone asks for it."""
+    plan = solve_year(p, {**same(3.12), "JFC 1": 3.06})
+    assert plan.cs["JFC 1"] <= 3.06 + 1e-6 < max(plan.cs.values())
+    assert plan.total == pytest.approx(479.936, abs=0.01)
+    assert plan.total < solve_year(p, same(3.06)).total
+
+
+def test_the_usual_gap_of_a_client_is_counted_in_its_limit(p):
+    from dataclasses import replace
+
+    limits = {**same(3.12), "E": 3.06}
+    plain, gap = solve_year(p, limits), solve_year(replace(p, gaps={"E": 0.015}), limits)
+    assert gap.cs["E"] == pytest.approx(3.06, abs=1e-6)  # gap included, so its rock is 0.015 better
+    ratio = lambda plan: plan.profile["E"][1] / plan.profile["E"][0]
+    assert ratio(gap) < ratio(plain)
+    assert gap.total > plain.total
 
 
 def test_mea_plant_stopped(p):
-    plan = solve_year(p, {"A": 3.08, "B": 3.08}, availability={"plant.MEA": 0})
+    plan = solve_year(p, same(3.08), availability={"plant.MEA": 0})
     assert plan.total == pytest.approx(492.4, abs=0.1)
     assert plan.plants["BeniAmir"] == pytest.approx(12.0, abs=0.1)
     assert plan.rail_mt == pytest.approx(4.9, abs=0.1)
 
 
 def test_swapped_model_reaches_the_planner(p):
-    ceilings = {"A": 3.06, "B": 3.06}
+    ceilings = same(3.06)
     base = solve_net(build_network(p), p, ceilings)
     agents = make_agents(p, models={"washing": "table with lower recovery"})
     swapped = solve_net(build_network(p, agents), p, ceilings)
@@ -74,7 +100,7 @@ def test_swapped_model_reaches_the_planner(p):
 
 
 def test_plan_respects_every_limit(p):
-    ceilings = {"A": 3.06, "B": 3.06}
+    ceilings = same(3.06)
     plan = solve_year(p, ceilings)
     net = build_network(p)
     index = {k: i for i, k in enumerate(net.classes)}
@@ -105,7 +131,7 @@ def test_plan_respects_every_limit(p):
     for cls, c, _ in flows:
         if cls[0] == "direct":
             assert c == "rail"
-    for j in ("A", "B"):
+    for j in CLIENTS:
         mine = [(index[k], t) for (k, c, jj), t in flows.items() if jj == j]
         rock = sum(t for _, t in mine)
         p2o5 = sum(t * net.chem[i, 0] / 100 for i, t in mine)
