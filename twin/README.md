@@ -35,6 +35,7 @@ Tests: `.venv/bin/python -m pytest tests/twin -q`.
 | Chain | The run of the sidebar: indicators, the map of the chain, the day's events, weekly Cs and stocks |
 | Components | One agent: what it does now, its parameters (sliders) and a run on its own |
 | Client order | Client A's ceiling: the plan, the counter-offer, why, and the cost split. Opens at once |
+| Cs model | Both directions: a rock's elements to its Cs; a demanded Cs to the possible rocks, with the cheapest one |
 | Test bench | The saved results of every scenario under every policy. Opens at once, computes nothing |
 | Lot trace | One batch shipped to a client, followed back to the mines |
 | Parameters | Every number, its source and label, the changes in force, and the run's synthetic data |
@@ -141,15 +142,15 @@ If a run fails or takes too long, stay on Client order and Test bench: they comp
 
 ## What is assumed, and the limits
 
-- The runs are synthetic, but the model is not: 17 of the 79 parameters come from OCP files or were
+- The runs are synthetic, but the model is not: 18 of the 83 parameters come from OCP files or were
   measured on OCP data. They are marked `confidential` in `twin/data/parameters.csv`; the Parameters
-  and Components pages show their values, and the Chain, Client order and Test bench pages show the
-  ceilings. Do not show these pages outside the project without authorization. The synthetic data
+  and Components pages show their values, and the Chain, Client order, Cs model and Test bench
+  pages show the ceilings. Do not show these pages outside the project without authorization. The synthetic data
   export leaves those values out of `parameters.csv` only, and its README asks not to share the files
   outside the project without authorization.
 - Costs are assumptions: rock, washing, transport and holding costs are placeholders, and the acid price is
   a public import price. Read differences between plans, not the absolute dollars.
-- 30 of the 79 parameters are labelled `Assumed`; the Parameters page lists them.
+- 32 of the 83 parameters are labelled `Assumed`; the Parameters page lists them.
 - The alert compares measured and predicted Cs; with noisy measurements it sometimes fires without a real
   change.
 - A new run takes 25 to 75 s (a coordinator plans every few days). The last 8 runs are kept in memory.
