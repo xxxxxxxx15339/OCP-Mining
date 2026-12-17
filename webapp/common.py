@@ -7,11 +7,14 @@ st.session_state, so a change made on one page applies to every page.
 from __future__ import annotations
 
 from collections import OrderedDict
+from dataclasses import replace
 
 import pandas as pd
 import streamlit as st
 
-from twin.layout import Layout, default_layout, forget_layout, load_layout, save_layout
+from twin import desk, store
+from twin.history import History, past_run
+from twin.layout import USUAL_LIMIT, Layout, default_layout, forget_layout, load_layout, save_layout
 from twin.params import Params, load
 from twin.policies import ABOVE_THIS_WEEK, POLICIES, Plan
 from twin.run import Run, simulate
@@ -162,18 +165,26 @@ def _run_store() -> OrderedDict:
     return OrderedDict()
 
 
+def _engine_part(layout: Layout) -> Layout:
+    """What the simulation reads of a configuration: a new name or a new usual limit needs no new run."""
+    plain = (replace(c, name=c.id, cs_gap=0.0, cs_limit=USUAL_LIMIT, since=None) for c in layout.clients)
+    return replace(layout, clients=tuple(plain))
+
+
 def get_run(scenario: str, policy: str, days: int, seed: int) -> Run:
     """The run for these settings and the current overrides and ceiling changes, from the cache
     or simulated now with a progress bar."""
     params = current_params()
     applied = {id: params[id] for id in overrides()}
     layout = current_layout()
-    key = (scenario, policy, days, seed, layout, tuple(sorted(applied.items())),
+    key = (scenario, policy, days, seed, _engine_part(layout), tuple(sorted(applied.items())),
            tuple(sorted(ceiling_changes())), tuple(sorted(chosen_models().items())))
-    store = _run_store()
-    if key in store:
-        store.move_to_end(key)
-        return store[key]
+    runs = _run_store()
+    if key in runs:
+        runs.move_to_end(key)
+        if runs[key].layout != layout:
+            runs[key] = replace(runs[key], layout=layout)
+        return runs[key]
     bar = st.progress(0.0, text="Simulating day 0")
 
     def on_day(day: int, total: int) -> None:
@@ -187,10 +198,42 @@ def get_run(scenario: str, policy: str, days: int, seed: int) -> Run:
         st.error(f"The run stopped: {error}", icon=":material/error:")
         st.stop()
     bar.empty()
-    store[key] = run
-    while len(store) > KEEP_RUNS:
-        store.popitem(last=False)
+    runs[key] = run
+    while len(runs) > KEEP_RUNS:
+        runs.popitem(last=False)
     return run
+
+
+def get_history(run: Run) -> History:
+    """The 26 weeks before the run, then the run. Made once per run."""
+    if "_history" not in run.__dict__:
+        with st.spinner("Preparing the 26 weeks before this run"):
+            run.__dict__["_history"] = History(run, past_run(run))
+    return run.__dict__["_history"]
+
+
+def usual_gaps(run: Run, day: int) -> dict[str, float]:
+    """Each client's usual Cs gap, from the results known on this day."""
+    known = run.__dict__.setdefault("_gaps", {})
+    if day not in known:
+        history = get_history(run)
+        known[day] = {c.id: history.gap(c.name, day).value for c in run.layout.clients}
+    return known[day]
+
+
+# ----- accepted requests -----
+def promised() -> dict[int, desk.Delivery]:
+    """Accepted requests, by their number in the history. They hold whatever the run shown."""
+    return {e.id: desk.delivery(e.terms) for e in store.accepted()}
+
+
+def run_settings(run: Run) -> dict:
+    """What an answer depends on, beside the request: written with it, so that an old answer is recognised."""
+    return {
+        "scenario": run.scenario, "policy": run.policy, "seed": run.seed,
+        "changes": [[k, v] for k, v in sorted({**run.overrides, **(run.models or {})}.items())],
+        "ceilings": [list(c) for c in sorted(ceiling_changes())], "reserved": sorted(promised()),
+    }
 
 
 # ----- what the pages read from a run -----
@@ -218,7 +261,7 @@ def accept_counter(day: int, days: int, ceiling: float) -> None:
 
 
 def run_order(ceiling_a: float, ceiling_b: float, acid_price: float, phi: float) -> None:
-    """Run an order from the Client order page: scenario `normal`, policy `Coordinator with margin`,
+    """Run limits chosen on the Cs model page: scenario `normal`, policy `Coordinator with margin`,
     both ceilings from day 0, the order's acid price and plant response as overrides, then open the
     Chain page."""
     st.session_state["scenario"] = "normal"

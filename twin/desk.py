@@ -31,7 +31,6 @@ from twin.situation import Situation
 WEEK = 7
 MAX_WEEKS, MAX_AHEAD = 8, 12  # length of a delivery; weeks from today to its end
 NOTICE = 2  # days between a request and its first delivery
-GIVEN_UP = 0.1  # part of the saving the counter-offer gives up to ask the client for a lower Cs
 DEARER = 25.0  # $/t: the other rocks shown cost at most this much more than the cheapest
 SULFATE = (0, 1, 2)
 EPS = 1e-6  # kt
@@ -517,8 +516,9 @@ class _Question:
 
     def lowest_cost_cs(self, terms: Terms, asked: np.ndarray | None):
         """(tonnes, sulfate class, Cs limit) of the cheapest plan without a limit on Cs, at the lowest Cs that
-        keeps nearly all of the saving: near its lowest point the cost hardly moves, and there is no reason to ask
-        the client for more acid than needed. asked: the plan that keeps the request; the other clients' acid bill
+        costs about the same: within the smallest saving worth a counter-offer. Near its lowest point the cost
+        hardly moves, and there is no reason to ask the client for more acid than needed. So a client that asks
+        for the limit we proposed gets a yes. asked: the plan that keeps the request; the other clients' acid bill
         may not rise above it, and a lower one is not counted as a gain."""
         chain, loose = self.chain, replace(terms, cs=None)
         cost, rows = chain.cost, []
@@ -531,8 +531,6 @@ class _Question:
             return None
         least, x, g = free
         room = chain.p["coordinator.min_saving"] * self.kt * chain.p["client.eta"]
-        if asked is not None:
-            room = max(room, GIVEN_UP * (float(cost @ asked) - least))
         on = np.nonzero(cost)[0]
         rows.append((on, cost[on], least + room))
         x = self._tighten(loose, "Cs", "max", g, x, rows)

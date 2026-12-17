@@ -79,6 +79,6 @@ client.ceiling,client,ceiling,3.08,t/t,2.5,3.5,Provided,Objectif row of dataset_
 coordinator.acid_price,coordinator,acid price,112,$/t,60,400,Published,OCP import price 2024,medium,no,
 coordinator.replan_days,coordinator,replan days,2,days,1,14,Assumed,placeholder,low,no,a weekly plan cannot correct the week it is in
 coordinator.counter_step,coordinator,counter step,0.05,t/t,0,0.1,Assumed,one reading of 'slightly',low,no,
-coordinator.min_saving,coordinator,min saving,0.5,$/t P₂O₅,0,20,Assumed,placeholder,low,no,
+coordinator.min_saving,coordinator,min saving,1.5,$/t P₂O₅,0,20,Assumed,smallest saving worth a counter-offer,low,no,
 coordinator.margin,coordinator,margin,0,t/t,0,0.05,Measured,0.015 covers 90% of week-to-week variation at phi = 0.42,medium,yes,"with a plan every 2 days, 0.010 is enough"
 coordinator.missing_cost,coordinator,missing cost,2000,$/t P₂O₅,500,10000,Assumed,only has to exceed any real cost,low,no,

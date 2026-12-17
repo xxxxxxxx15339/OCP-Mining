@@ -97,13 +97,18 @@ def test_a_counter_offer_justified_by_cost(counter, run, gaps):
 
 
 def test_the_counter_offer_is_the_cheapest_limit_not_a_fixed_step(counter, ask, run):
-    """Asking for the proposed Cs gives a yes without another counter-offer; the saving left above is small."""
+    """Asking for the Cs we proposed gives a yes, at the cost we said."""
     again = ask("JFC 1", counter.counter.cs_limit)
     total = lambda o: o.chain_usd + o.acid_usd + o.others_acid_usd
-    per_t = run.params["coordinator.min_saving"] * counter.plan.acid_p2o5_t
-    assert total(again.plan) <= total(counter.counter) + per_t
-    if again.deal:
-        assert again.deal.net < 0.15 * counter.deal.net
+    assert again.status == desk.YES
+    assert total(again.plan) <= total(counter.counter) + 1
+
+
+def test_a_rock_bears_what_it_changes_for_the_other_clients(counter):
+    """So that the costs shown side by side differ by the net gain of the counter-offer."""
+    a, b = (sum(o.costs(counter.plan)) * o.acid_p2o5_t for o in (counter.plan, counter.counter))
+    assert a == pytest.approx(sum(counter.plan.per_t) * counter.plan.acid_p2o5_t)
+    assert a - b == pytest.approx(counter.deal.net, rel=0.02)
 
 
 def test_a_no_for_the_cs_with_the_closest_request(refused, ask, run, gaps):
