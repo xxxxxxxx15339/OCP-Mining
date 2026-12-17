@@ -90,7 +90,7 @@ def chart(results: pd.DataFrame, column: str, title: str, hover: str, tick: str,
 page_header("Test bench", "Every scenario under every policy, on the same random disturbances. "
             "The results were computed once and saved; nothing is simulated on this page.")
 if not RESULTS.exists():
-    st.warning("No saved results yet. Run `python -m twin.bench --repeats 5 --days 90` from the project folder.",
+    st.warning("No saved results yet. Run `python -m twin.bench --repeats 3 --days 90` from the project folder.",
                icon=":material/hourglass_empty:")
     st.stop()
 results = load(RESULTS.stat().st_mtime)
@@ -102,6 +102,8 @@ st.markdown(f"**{repeats} repeats of {days} days for each cell**, saved {results
 st.info("How to read it: compare the policies along a row. A cheaper policy is not better if it breaks the "
         "ceiling (✕) or leaves tonnes missing (⚠): its saving is paid by the client's acid or by rock not "
         "delivered.", icon=":material/lightbulb:")
+st.caption("Missing tonnes: when no blend can meet the ceiling, the coordinators do not ship above it; they "
+           "leave tonnes missing and propose a counter-offer.")
 if (summary.repeats < repeats).any() or len(summary) < len(SCENARIOS) * len(POLICIES):
     st.caption("Some runs stopped with an error and are not in the file: their cells say how many runs were saved.")
 st.markdown(table(summary, checks, repeats), unsafe_allow_html=True)
@@ -115,6 +117,11 @@ picked = SCENARIOS[scenario]
 st.caption(f"{picked.shows}. Each dot is one repeat (seed), the grey bar is the mean of the {repeats} repeats.")
 steady = not any(change.kind == "ceiling" for change in picked.changes)
 rows = results[results.scenario == scenario]
+counts = rows.groupby("policy").seed.count()
+notes = [f"{policy}: no saved run in this scenario" for policy in POLICIES if policy not in counts.index]
+notes += [f"{policy}: {n} of {repeats} runs saved" for policy, n in counts.items() if n < repeats]
+if notes:
+    st.caption("Some runs stopped with an error. " + "; ".join(notes) + ".")
 columns = st.columns(3, gap="medium")
 for i, (column, title, hover, tick) in enumerate(CHARTS):
     with columns[i % 3]:

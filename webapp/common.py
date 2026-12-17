@@ -75,6 +75,14 @@ def reset_overrides() -> None:
         del st.session_state[key]
 
 
+def reset_all() -> None:
+    """Back to the starting point of the demo: run settings, day, parameters, models and ceilings."""
+    reset_overrides()
+    for key, value in DEFAULTS.items():
+        st.session_state[key] = value
+    st.session_state["playing"] = False
+
+
 def chosen_models() -> dict[str, str]:
     return st.session_state.setdefault("models", {})
 
@@ -113,8 +121,10 @@ def run_controls() -> tuple[str, str, int, int]:
         changed = len(overrides()) + len(chosen_models()) + len(ceiling_changes())
         if changed:
             st.caption(f"{changed} parameter, model or ceiling change{'s' if changed > 1 else ''} in force.")
-            st.button("Reset to defaults", key="reset.sidebar", on_click=reset_overrides,
-                      icon=":material/restart_alt:")
+        if changed or any(st.session_state[key] != value for key, value in DEFAULTS.items()):
+            st.button("Reset to defaults", key="reset.sidebar", on_click=reset_all, icon=":material/restart_alt:",
+                      help="Back to the starting point: the default scenario, policy, days, seed and day, "
+                           "with no parameter, model or ceiling change.")
     clamp_day(int(days))
     return scenario, policy, int(days), int(seed)
 

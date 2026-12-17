@@ -20,10 +20,18 @@ EVENT_COLUMNS = ["day", "stage", "kind", "text"]
 
 README = """SYNTHETIC DATA. This folder was made by the Mine-to-Chemistry twin, a proof of concept.
 Every number is simulated: these are synthetic data, not OCP measurements, and costs are assumptions,
-not OCP figures.
+not OCP figures. But the model behind them was fitted on internal OCP values, and some of those
+values still show in these files (see below). They are for internal use: they must not leave the
+project without authorization.
 
 Run: scenario {scenario}, policy {policy}, seed {seed}, {days} days (day 0 to day {last}).
-The same scenario, policy, seed, days and parameters give the same files.
+The same scenario, policy, seed, days, parameters, accepted ceiling changes and agent models give the
+same files. The ceiling changes and the models are not recorded here (the ceiling in force shows in
+weeks.csv); parameters.csv records the parameters.
+
+Internal values: they are left out of parameters.csv only. The weekly ceiling in weeks.csv, the
+predicted Cs next to the delivered chemistry in weeks.csv, and the correction events in events.csv
+show internal values or let one estimate them.
 
 Units: tonnes are dry tonnes. Chemistry is % of dry mass, except Cd in ppm. Cs is t of sulfuric
 acid (H2SO4) per t of P2O5. Costs are US dollars.
@@ -45,13 +53,16 @@ flows.csv       one row per day and link of the chain: day, src, dst, tonnes, P2
 lots.csv        every lot of rock: id, stage, site, family, route, day_made, day_available, tonnes,
                 cost_usd, one column per element ({elements}), and parents as "lot id=t; ..."
                 (the tonnes taken from each parent). Lots RAW0-* and START-* are opening stock.
-events.csv      day, stage, kind and text of each event (stops, plans, alerts, corrections), with
-                the event's own details where it has any
+events.csv      day, stage, kind and text of each event. Kinds: washed (one per washing lot), gap
+                (a stage did much less than ordered), limit (mine orders cut), overflow (Jorf stock
+                above capacity), outage (a stop starts or ends), plan (a new plan), alert (measured Cs
+                far from predicted), correction (the planner's Cs level moved). Extra columns, filled
+                only for the kinds that have them: plant, family, route (washed); site, asked_t, done_t
+                (gap); client (alert)
 parameters.csv  every parameter of the run, with the run's changes applied: id, component, name,
                 value, unit, min, max, label, source, confidence, confidential, note
                 {hidden} row(s) marked confidential = yes keep their name, unit and label, but
-                their value, min, max, source and note are left out: they come from OCP data
-                that must not leave the team.
+                their value, min, max, source and note are left out: they come from OCP data.
 """
 
 

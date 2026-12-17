@@ -221,7 +221,7 @@ def _unit(key, label, s) -> str:
     return "".join(parts)
 
 
-def _client(j, s) -> str:
+def _client(j, s, week_done: bool) -> str:
     key = f"jorf.{j}"
     x, y, _, _ = BOX[key]
     parts = [_box(key), _text(x + 12, y + 22, CLIENT_NAMES[j], NAME, 600)]
@@ -234,7 +234,10 @@ def _client(j, s) -> str:
         parts.append(_text(x + 12, y + 66, f"{missing:,.0f} t missing today", VALUE, 700, fill=STOP))
     elif cs is not None and ceiling is not None:
         above = cs > ceiling + 5e-4
-        line = f"Cs {cs:.3f} {'>' if above else '≤'} ceiling {ceiling:.3f}"
+        if above and not week_done:  # the ceiling is judged on the whole week: not broken yet
+            line, above = f"Cs {cs:.3f} so far, ceiling {ceiling:.3f}", False
+        else:
+            line = f"Cs {cs:.3f} {'>' if above else '≤'} ceiling {ceiling:.3f}"
         parts.append(_text(x + 12, y + 66, line, VALUE, 700 if above else 400,
                            fill=STOP if above else "currentColor", opacity=1 if above else 0.8))
     return "".join(parts)
@@ -308,7 +311,8 @@ def chain_svg(state: dict, colour_by: str = "ratio") -> str:
     treated[colour_by] = state.get("links", {}).get(("treated", "pipeline"), {}).get(colour_by)
     body.append(_tank("treated", treated, colour_by))
     body.append(_unit("dryers", "Dryers", state.get("dryers", {})))
-    body += [_client(j, state.get("jorf", {}).get(j, {})) for j in CLIENT_Y]
+    week_done = state.get("day", 0) % 7 == 6
+    body += [_client(j, state.get("jorf", {}).get(j, {}), week_done) for j in CLIENT_Y]
     body += _labels(state)
     body.append(_legend(colour_by))
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {WIDTH} {HEIGHT}" width="100%" role="img" '

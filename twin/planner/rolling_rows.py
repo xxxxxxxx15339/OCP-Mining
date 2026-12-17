@@ -16,7 +16,10 @@ from twin.planner.network import Network
 ACID = ("A", "B")
 # Client and sulfate class of each shipment column: A and B in three classes, export in one.
 TARGETS = [("A", 0), ("A", 1), ("A", 2), ("B", 0), ("B", 1), ("B", 2), ("EXPORT", 0)]
-MGO_UPPER = (0.6 - 1e-6, 0.8)  # S = 32 needs MgO strictly below 0.6
+# S = 32 needs MgO strictly below 0.6 (S = 35 below 0.8), and Cs jumps by about 0.004 at the edge.
+# The solver accepts a class variable 1e-6 away from 0, which lets about 1 t through in another class
+# and moves the week's MgO by more than 1e-6: 1e-4 keeps the plan clear of the jump.
+MGO_UPPER = (0.6 - 1e-4, 0.8 - 1e-4)
 # Soft stock rules: $ per t of rock below the level at the start of the plan, if held all along.
 STOCK_SHORTFALL = 60.0
 EXPORT_MISSING = 600.0  # $ per t of export rock not delivered
@@ -273,6 +276,8 @@ def _mine_rows(model: Model, cols: Columns, net: Network, hz: Horizon) -> None:
             for fi in range(6):
                 share = net.mixes[m][fi]
                 for bound, sign in ((1 + net.tilt, 1.0), (1 - net.tilt, -1.0)):
+                    if sign < 0 and hz.refill[mi, fi] <= 0:
+                        continue  # an exhausted family cannot hold the mine back; the world has no such rule
                     vals = -sign * bound * share * np.ones(6)
                     vals[fi] += sign
                     model.row("mix", cols.x[mi, :, b], vals, hi=0.0)

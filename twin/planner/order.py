@@ -73,7 +73,7 @@ def _alternatives(net, p, ceilings, others, ceiling, fixed) -> list[dict]:
     ]
 
 
-def _other_response(plan: YearPlan | None, p: Params) -> dict[float, float]:
+def other_response(plan: YearPlan | None, p: Params) -> dict[float, float]:
     if plan is None:
         return {}
     formula = cs_formula(plan.profile["A"], p)
@@ -116,5 +116,5 @@ def answer(params: Params, ceiling: float, others: float = 3.12) -> OrderAnswer:
         extra_acid_t=extra_acid,
         blocking=blocking,
         alternatives=_alternatives(net, params, ceilings, others, ceiling, fixed_recipe_year(params)),
-        other_response=_other_response(shown, params),
+        other_response=other_response(shown, params),
     )

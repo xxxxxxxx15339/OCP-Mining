@@ -7,11 +7,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from twin.chemistry import to_sulfur
-from twin.planner.order import (  # the Cs under each plant response
-    OrderAnswer,
-    _other_response,
-    answer,
-)
+from twin.planner.order import OrderAnswer, answer, other_response
 from twin.planner.yearly import YearPlan
 from webapp.common import current_params, overrides, page_header, run_order, subscripts
 
@@ -56,7 +52,7 @@ def costs(plan: YearPlan, digits: int) -> None:
 def responses(plan: YearPlan, params, phi: float, ceiling: float) -> None:
     """The plan's Cs if the plants respond differently from what the page assumes."""
     lines = []
-    for other, cs in _other_response(plan, params).items():
+    for other, cs in other_response(plan, params).items():
         if other == phi:
             continue
         mark = " ✕ **above the limit**" if cs > ceiling + TOLERANCE else " ✓"
@@ -116,8 +112,8 @@ def counter_card(a: OrderAnswer, params, phi: float, digits: int, ceiling_b: flo
                 f"{a.extra_acid_t / 1000:,.0f} kt more sulfuric acid a year (about ${acid_cost / 1e6:,.1f}M), "
                 "paid by the client.")
         else:
-            st.markdown("It delivers every tonne. Client A's plants use more sulfuric acid than at the limit "
-                        "asked, paid by the client.")
+            st.markdown("It delivers every tonne. The sulfuric acid Client A's plants need at this Cs is paid "
+                        "by the client.")
         responses(a.counter, params, phi, proposed)
         if st.button("Client accepts: run it", key="order.run_counter", icon=":material/handshake:"):
             run_order(proposed, ceiling_b, acid_price, phi)

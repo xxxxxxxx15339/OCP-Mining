@@ -53,16 +53,21 @@ def metrics(state: dict) -> None:
     cs, ceiling = a["cs_week"], a["ceiling"]
     p2o5 = totals["acid_p2o5_t"]
     cols = st.columns(6)
+    week_done = state["day"] % 7 == 6  # the ceiling is judged on the whole week
+    above = cs is not None and cs > ceiling + 5e-4
     if cs is None:
         cols[0].metric("Cs this week, Client A", "none yet", help="No rock delivered to Client A this week yet.")
     else:
         cols[0].metric("Cs this week, Client A", f"{cs:.3f}", f"{cs - ceiling:+.3f} to ceiling",
-                       delta_color="inverse", delta_arrow="off",
+                       delta_color="inverse" if week_done or not above else "off", delta_arrow="off",
                        help="t of sulfuric acid per t of P₂O₅, for the rock delivered since the week began.")
-    above = cs is not None and cs > ceiling + 5e-4
-    cols[1].metric("Ceiling, Client A", f"{ceiling:.3f}", "broken" if above else "kept",
-                   delta_color="inverse" if above else "normal", delta_arrow="off",
-                   help="The highest Cs the client accepts. Plans above it are never executed.")
+    if week_done:
+        status, tone = ("broken", "inverse") if above else ("kept", "normal")
+    else:
+        status, tone = ("week in progress", "off") if above else ("kept so far", "normal")
+    cols[1].metric("Ceiling, Client A", f"{ceiling:.3f}", status, delta_color=tone, delta_arrow="off",
+                   help="The highest Cs the client accepts, judged on the whole week: it is kept or broken "
+                        "on the last day of each week. Plans above it are never executed.")
     cols[2].metric("Total cost, $/t P₂O₅", f"${totals['cost_usd'] / p2o5:,.0f}" if p2o5 > 0 else "none",
                    help="Rock, washing, transport, holding and sulfuric acid for the day, per t of P₂O₅ "
                         "delivered to the acid plants.")

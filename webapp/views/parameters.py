@@ -75,7 +75,10 @@ else:
 
 st.subheader("Synthetic data of the current run")
 st.markdown("The days, weeks, flows, lots, events and parameters of the run chosen in the sidebar, as CSV files "
-            "with a README. Confidential values are left out of the parameters.")
+            "with a README.")
+st.caption(":material/lock: For internal use only: confidential values are left out of parameters.csv, but the "
+           "weekly ceilings, predicted Cs and corrections still reveal some. Do not share outside the project "
+           "without authorization.")
 settings = (scenario, policy, days, seed, tuple(sorted(overrides().items())), tuple(ceiling_changes()),
             tuple(sorted(chosen_models().items())))
 if st.button("Prepare the data", key="params.prepare", icon=":material/folder_zip:"):

@@ -245,3 +245,43 @@ def test_checker_catches_a_missing_export_rail_share(fresh_plan):
 
     problems = check_plan(_planted(result, no_export_by_rail), result.raw["network"], world, params, ceilings)
     assert any("export rail" in p.lower() for p in problems), problems
+
+
+def _weekly_mgo(result):
+    """MgO of the rock each acid client gets per calendar week of the plan, from the orders."""
+    net = result.raw["network"]
+    index = {k: i for i, k in enumerate(net.classes)}
+    weeks = {}
+    for day, orders in enumerate(result.orders):
+        for (cls, _, client), tonnes in orders.ship.items():
+            if client in ("A", "B"):
+                entry = weeks.setdefault((client, day // 7), [0.0, 0.0])
+                entry[0] += tonnes
+                entry[1] += net.chem[index[cls]][2] * tonnes
+    return {k: mgo / t for k, (t, mgo) in weeks.items() if t > 1.0}
+
+
+def test_mgo_stays_clear_of_the_next_sulfate_class(fresh_plan):
+    # Cs jumps when MgO reaches 0.6. The plan must stay clear of it by more than the solver's
+    # tolerance, or a tonne let through by a nearly-zero class variable pushes it past.
+    *_, result = fresh_plan
+    mgo = _weekly_mgo(result)
+    assert max(mgo.values()) > 0.599  # the limit is binding in this plan
+    assert all(value < 0.6 - 5e-5 for value in mgo.values()), mgo
+
+
+def test_exhausted_families_do_not_stop_the_mines():
+    params = load()
+    world = World(params)
+    for family in ("THT", "HTN-HTM"):
+        for mine in ("SC", "BA", "MEA"):
+            world.reach[(mine, family)] = 0.0
+        world.no_refill.add(family)
+    result = solve_rolling(world, params, {"A": 3.08, "B": 3.08})
+    network = result.raw["network"]
+    for day in result.orders[:7]:
+        for mine in ("SC", "BA", "MEA"):
+            mined = sum(t for (m, _), t in day.mine.items() if m == mine)
+            assert mined >= network.min_rate * network.mine_capacity[mine] * (1 - 1e-6), (mine, mined)
+    assert result.missing["A"] == pytest.approx(0, abs=1.0)
+    assert result.missing["B"] == pytest.approx(0, abs=1.0)
