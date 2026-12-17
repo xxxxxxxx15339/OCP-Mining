@@ -172,3 +172,76 @@ def test_counter_offers_once_a_week_unless_something_changes(monkeypatch):
     assert solved == [0, 8, 14]  # week 0, week 1, and the ceiling change of day 14 (also week 2's first)
     by_day = {plan.day: plan for plan in run.plans}
     assert by_day[2].counter == by_day[0].counter and by_day[10].counter == by_day[8].counter
+
+
+def _fake_solves(monkeypatch, outcomes):
+    """Replace Model.solve: each outcome is "real", "timeout with plan" or "timeout without plan"."""
+    from types import SimpleNamespace
+
+    from twin.planner.rolling_rows import Model
+
+    real, calls = Model.solve, []
+
+    def solve(self, gap, time_limit):
+        calls.append(time_limit)
+        outcome = outcomes[min(len(calls), len(outcomes)) - 1]
+        if outcome == "timeout without plan":
+            return SimpleNamespace(status=1, x=None, fun=None, message="time limit reached")
+        found = real(self, gap, time_limit)
+        if outcome == "timeout with plan":
+            return SimpleNamespace(status=1, x=found.x, fun=found.fun, message="time limit reached")
+        return found
+
+    monkeypatch.setattr(Model, "solve", solve)
+    return calls
+
+
+def test_time_limit_with_a_plan_is_accepted_and_reported(monkeypatch):
+    calls = _fake_solves(monkeypatch, ["timeout with plan"])
+    params = load()
+    result = solve_rolling(World(params), params, {"A": 3.08, "B": 3.08})
+    assert len(calls) == 1
+    assert "Solver time limit reached" in result.limits
+    assert not result.raw["notes"]  # no fallback: the problem was not infeasible
+
+
+def test_time_limit_without_a_plan_retries_once_with_more_time(monkeypatch):
+    calls = _fake_solves(monkeypatch, ["timeout without plan", "real"])
+    params = load()
+    result = solve_rolling(World(params), params, {"A": 3.08, "B": 3.08})
+    assert calls == [20, 60]
+    assert not result.raw["notes"]
+    assert result.orders
+
+
+def test_time_limit_twice_without_a_plan_is_an_error(monkeypatch):
+    calls = _fake_solves(monkeypatch, ["timeout without plan"])
+    params = load()
+    with pytest.raises(RuntimeError, match="time limit"):
+        solve_rolling(World(params), params, {"A": 3.08, "B": 3.08})
+    assert calls == [20, 60]
+
+
+def test_counter_offer_memory_does_not_cross_runs(monkeypatch):
+    coordinator = Coordinator()
+    solved = []
+    real = Coordinator._counter
+
+    def counting(self, world, *args):
+        solved.append(world.day)
+        return real(self, world, *args)
+
+    monkeypatch.setattr(Coordinator, "_counter", counting)
+    simulate("normal", coordinator, days=3)
+    simulate("normal", coordinator, days=3)
+    assert solved == [0, 0]
+
+
+def test_checker_catches_a_missing_export_rail_share(fresh_plan):
+    world, params, ceilings, result = fresh_plan
+
+    def no_export_by_rail(day):
+        day.ship = {(cls, c, j): t for (cls, c, j), t in day.ship.items() if not (j == "EXPORT" and c == "rail")}
+
+    problems = check_plan(_planted(result, no_export_by_rail), result.raw["network"], world, params, ceilings)
+    assert any("export rail" in p.lower() for p in problems), problems

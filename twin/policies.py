@@ -349,11 +349,14 @@ class Coordinator(Policy):
     def __init__(self, counter_offers: bool = True) -> None:
         self.counter_offers = counter_offers
         self._kept: tuple[int, dict, dict | None] | None = None  # (week, ceilings, counter) last computed
+        self._world: World | None = None  # the run the memory belongs to
 
     def margin(self, params: Params) -> float:
         return params["coordinator.margin"]
 
     def plan(self, world: World, params: Params, reason: str) -> Plan:
+        if world is not self._world:  # a new run: forget the last run's counter-offer
+            self._world, self._kept = world, None
         ceilings = dict(world.ceilings)
         result = self._solve(world, params, ceilings)
         counter = self._counter_for(world, params, ceilings, result, reason) if self.counter_offers else None
@@ -415,16 +418,18 @@ class Coordinator(Policy):
         extra_acid = (_mean_cs(other, "A", proposed) - cs_before) * p2o5_a
         saving = saving_t * other.raw["acid_p2o5_t"]
         days = len(result.orders)
+        net = "net of the extra acid" if extra_acid >= 0 else "including the acid saved"
         parts = []
         if saving_t > 0:
-            parts.append(f"save ${saving:,.0f} over the next {days} days (${saving_t:.2f} per t of P2O5)")
+            parts.append(f"save ${saving:,.0f} over the next {days} days (${saving_t:.2f} per t of P2O5, {net})")
         elif saving_t < 0:
-            parts.append(f"cost ${-saving:,.0f} more over the next {days} days (${-saving_t:.2f} per t of P2O5)")
+            parts.append(f"cost ${-saving:,.0f} more over the next {days} days (${-saving_t:.2f} per t of P2O5, {net})")
         if delivers_more:
             parts.append(f"deliver {missing_before - missing_after:,.0f} t more P2O5")
+        acid = f"{extra_acid:,.0f} t more" if extra_acid >= 0 else f"{-extra_acid:,.0f} t less"
         text = (
-            f"Raising Client A's Cs ceiling from {asked:.3f} to {proposed:.3f} would {' and '.join(parts)}, "
-            f"for {extra_acid:,.0f} t more sulfuric acid at Client A's plants."
+            f"Raising Client A's Cs ceiling from {asked:.3f} to {proposed:.3f} would {' and '.join(parts)}; "
+            f"Client A's plants would use {acid} sulfuric acid."
         )
         return {
             "client": "A", "ceiling": proposed, "saving_usd": saving, "extra_acid_t": extra_acid,
@@ -457,12 +462,13 @@ class Coordinator(Policy):
 
 
 class CoordinatorWithMargin(Coordinator):
-    """The same plan, kept 0.015 below each ceiling to absorb week-to-week variation."""
+    """The same plan, kept 0.010 below each ceiling to absorb week-to-week variation. With a plan
+    every 2 days 0.010 is enough; 0.015 left tonnes missing at the tight ceiling of `tighter`."""
 
     name = "Coordinator with margin"
 
     def margin(self, params: Params) -> float:
-        return 0.015
+        return 0.010
 
 
 def _per_tonne(result: RollingResult) -> float:

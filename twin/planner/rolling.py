@@ -21,7 +21,8 @@ from twin.world import DayOrders, World
 BUCKETS = (1, 1, 1, 1, 1, 1, 1, 7, 7, 7)
 HORIZON = 28
 WEEK = 7
-GAP, TIME_LIMIT = 1e-3, 20
+GAP, TIME_LIMIT, RETRY_LIMIT = 1e-3, 20, 60
+INFEASIBLE, TIME_LIMIT_REACHED = 2, 1  # scipy.optimize.milp status codes
 PLANNER_AGENTS = ("extraction", "washing", "drying", "transport", "client", "blending")
 PLANT_NAMES = {"Daoui": "Daoui", "BeniAmir": "Beni Amir", "MEA": "MEA"}
 
@@ -69,8 +70,8 @@ def solve_rolling(
     for with_shipped, mine_minimum in ((True, True), (False, True), (False, False)):
         hz.with_shipped, hz.mine_minimum = with_shipped, mine_minimum
         model, cols = build(net, params, hz)
-        found = model.solve(GAP, TIME_LIMIT)
-        if found.x is not None:
+        found = _solve(model, world.day)
+        if found.status != INFEASIBLE:
             break
         notes.append("tonnes already shipped this week left out" if with_shipped else "mine minimum rates dropped")
     else:
@@ -78,10 +79,22 @@ def solve_rolling(
     x = np.where(found.x < 1e-9, 0.0, found.x)
     result = _read(world, params, net, hz, model, cols, x, lengths)
     result.objective = float(found.fun) * KT
-    result.limits = notes + result.limits
+    timed_out = ["Solver time limit reached"] if found.status == TIME_LIMIT_REACHED else []
+    result.limits = notes + timed_out + result.limits
     result.raw |= {"status": int(found.status), "notes": notes}
     result.seconds = time.perf_counter() - started
     return result
+
+
+def _solve(model, day: int):
+    """Fall back only on a proven infeasibility. A time limit without a plan gets one retry
+    with more time, then an error; a time limit with a plan is accepted (and reported)."""
+    found = model.solve(GAP, TIME_LIMIT)
+    if found.status == TIME_LIMIT_REACHED and found.x is None:
+        found = model.solve(GAP, RETRY_LIMIT)
+    if found.x is None and found.status != INFEASIBLE:
+        raise RuntimeError(f"rolling plan on day {day}: no plan within the {RETRY_LIMIT} s time limit ({found.message})")
+    return found
 
 
 # ----- what the planner reads from the world -----
@@ -236,7 +249,9 @@ def _read(world, params, net, hz, model, cols: Columns, x, lengths) -> RollingRe
         "network": net, "buckets": tuple(lengths), "day": d0, "weeks": list(hz.weeks),
         "with_shipped": hz.with_shipped, "mine_minimum": hz.mine_minimum, "margin": hz.margin,
         "need": {j: net.need[j] * sum(lengths) for j in CLIENTS}, "missing_daily": missing_daily, **money,
-        "weekly": weekly, "ceilings": dict(hz.ceilings), "stock_shortfall_t": {k: x[c[-1]] * KT for k, c in cols.below.items() if x[c[-1]] > 1e-6},
+        "weekly": weekly, "ceilings": dict(hz.ceilings), "stock_shortfall_t": {  # largest shortfall over the single days, the ones carried out
+            k: float(x[c[single]].max()) * KT for k, c in cols.below.items() if x[c[single]].max() > 1e-6
+        },
     }
     result = RollingResult(orders, cs, missing, 0.0, 0.0, [], raw)
     result.limits = _limits(net, hz, cols, x, s_total, missing, cs, raw)

@@ -102,6 +102,13 @@ class _Check:
             self.flag("pipeline", "", day, f"Pipeline over capacity: {pipe:,.0f} t of {pipe_cap:,.0f} t")
         if _over(rail, rail_cap):
             self.flag("dryers", "", day, f"Dryers and rail over capacity: {rail:,.0f} t of {rail_cap:,.0f} t")
+        export = sum(t for (_, _, j), t in orders.ship.items() if j == "EXPORT")
+        export_rail = sum(t for (_, c, j), t in orders.ship.items() if j == "EXPORT" and c == "rail")
+        if _over(self.net.export_rail_min * export, export_rail):
+            self.flag(
+                "export rail", "", day,
+                f"Export rail share below {self.net.export_rail_min:.0%}: {export_rail:,.0f} t of {export:,.0f} t",
+            )
 
     def check_treated(self, day, single, orders, treated) -> None:
         shipped = {}
