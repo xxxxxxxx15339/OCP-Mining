@@ -21,6 +21,7 @@ DEFAULTS = {"scenario": "mea_stop", "policy": "Coordinator with margin", "days":
 DAY_CHOICES = (30, 60, 90)
 KEEP_RUNS = 8
 HIDDEN_EVENTS = {"washed"}
+SUBSCRIPTS = {"P2O5": "P₂O₅", "H2SO4": "H₂SO₄", "SO4": "SO₄", "SiO2": "SiO₂", "CO2": "CO₂"}  # H2SO4 before SO4
 
 
 # ----- page frame -----
@@ -28,6 +29,13 @@ def page_header(title: str, subtitle: str) -> None:
     st.title(title)
     st.markdown(subtitle)
     st.caption(f":material/science: {BANNER}")
+
+
+def subscripts(text: str) -> str:
+    """Engine texts write P2O5; the pages show P₂O₅."""
+    for plain, chemical in SUBSCRIPTS.items():
+        text = text.replace(plain, chemical)
+    return text
 
 
 # ----- parameters -----
@@ -62,6 +70,7 @@ def set_override(id: str, value: float) -> None:
 def reset_overrides() -> None:
     st.session_state["overrides"] = {}
     st.session_state["models"] = {}
+    st.session_state["ceiling_changes"] = []
     for key in [k for k in st.session_state if str(k).startswith("param.")]:
         del st.session_state[key]
 
@@ -101,9 +110,9 @@ def run_controls() -> tuple[str, str, int, int]:
         days = st.segmented_control("Days", DAY_CHOICES, required=True, **kept("days"))
         seed = st.number_input("Seed", min_value=0, max_value=9999, step=1, **kept("seed"),
                                help="Same seed and same parameters give the same run.")
-        changed = len(overrides()) + len(chosen_models())
+        changed = len(overrides()) + len(chosen_models()) + len(ceiling_changes())
         if changed:
-            st.caption(f"{changed} parameter or model change{'s' if changed > 1 else ''} in force.")
+            st.caption(f"{changed} parameter, model or ceiling change{'s' if changed > 1 else ''} in force.")
             st.button("Reset to defaults", key="reset.sidebar", on_click=reset_overrides,
                       icon=":material/restart_alt:")
     clamp_day(int(days))
@@ -175,6 +184,17 @@ def accept_counter(day: int, days: int, ceiling: float) -> None:
     st.session_state["ceiling_changes"] = changes + [(when, "A", float(ceiling))]
 
 
+def run_order(ceiling_a: float, ceiling_b: float, acid_price: float, phi: float) -> None:
+    """Run an order from the Client order page: scenario `normal`, both ceilings from day 0, the
+    order's acid price and plant response as overrides, then open the Chain page."""
+    st.session_state["scenario"] = "normal"
+    st.session_state["ceiling_changes"] = [(0, "A", float(ceiling_a)), (0, "B", float(ceiling_b))]
+    set_override("coordinator.acid_price", acid_price)
+    set_override("client.phi", phi)
+    st.session_state["playing"] = False
+    st.switch_page("views/chain.py")
+
+
 def remove_ceiling_change(change: tuple) -> None:
     st.session_state["ceiling_changes"] = [c for c in ceiling_changes() if c != change]
 
@@ -201,5 +221,5 @@ def plain_event(event: dict) -> str:
     if event["kind"] == "plan":
         reason = next((words for key, words in PLAN_REASONS.items() if f"({key})" in text), "")
         status = text.rsplit(", ", 1)[-1]
-        return f"New plan {reason}: {status}.".replace(" :", ":")
-    return text if text.endswith(".") else text + "."
+        return subscripts(f"New plan {reason}: {status}.".replace(" :", ":"))
+    return subscripts(text if text.endswith(".") else text + ".")

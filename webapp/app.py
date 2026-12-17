@@ -14,5 +14,9 @@ st.set_page_config(page_title="Mine-to-Chemistry twin", page_icon=":material/con
 pages = [
     st.Page("views/chain.py", title="Chain", icon=":material/account_tree:", default=True),
     st.Page("views/component.py", title="Components", icon=":material/tune:"),
+    st.Page("views/order.py", title="Client order", icon=":material/request_quote:"),
+    st.Page("views/bench.py", title="Test bench", icon=":material/science:"),
+    st.Page("views/trace.py", title="Lot trace", icon=":material/timeline:"),
+    st.Page("views/parameters.py", title="Parameters", icon=":material/table_view:"),
 ]
 st.navigation(pages).run()

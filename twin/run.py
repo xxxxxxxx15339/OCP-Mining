@@ -44,6 +44,7 @@ class Run:
     states: list[dict] = field(repr=False)
     plans: list[Plan] = field(repr=False)
     ledger: Ledger = field(repr=False)
+    params: Params = field(repr=False)  # defaults plus the run's overrides
 
     def summary(self) -> dict:
         fed = sum(pl["t"] for s in self.states for pl in s["plants"].values())
@@ -249,4 +250,5 @@ def simulate(
         states=states,
         plans=plans,
         ledger=world.ledger,
+        params=base,
     )

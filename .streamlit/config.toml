@@ -8,3 +8,13 @@ primaryColor = "#2387a8"
 
 [theme.dark]
 primaryColor = "#3aa5c4"
+
+# Only this machine: by default Streamlit also answers other machines on the network,
+# and the platform holds internal values.
+[server]
+address = "localhost"
+showEmailPrompt = false
+
+# Hides the Deploy button.
+[client]
+toolbarMode = "viewer"

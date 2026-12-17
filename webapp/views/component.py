@@ -19,6 +19,7 @@ from webapp.common import (
     reset_overrides,
     run_controls,
     set_override,
+    subscripts,
 )
 
 CHAIN_ORDER = ("deposit", "extraction", "screening", "raw_stock", "washing", "drying", "blending", "transport",
@@ -138,7 +139,7 @@ def try_alone(key: str, agent) -> None:
     except ValueError as error:
         st.error(str(error))
         return
-    st.markdown(result["summary"].replace("\n", "  \n"))
+    st.markdown(subscripts(result["summary"]).replace("\n", "  \n"))
     st.dataframe(pd.DataFrame(result["table"]), hide_index=True)
     if result["balance_ok"]:
         st.success("Balance closed ✓ Every tonne and every element in comes out.")
@@ -156,15 +157,14 @@ key = st.columns([1, 2])[0].selectbox("Component", keys, format_func=titles.get,
 models = list(MODELS[key])
 model = chosen_models().get(key, models[0])
 agent = create(key, params, model=model)
-page_header(agent.title, agent.role)
-run = get_run(scenario, policy, days, seed)
+page_header(agent.title, subscripts(agent.role))
 day = st.session_state["day"]
 
 about, choice = st.columns([3, 2], gap="large")
 with about:
-    st.markdown(f"**What it decides.** {agent.decides}")
+    st.markdown(f"**What it decides.** {subscripts(agent.decides)}")
     with st.expander("Equations", icon=":material/function:"):
-        st.code(agent.equations, language=None, wrap_lines=True)
+        st.code(subscripts(agent.equations), language=None, wrap_lines=True)
 if len(models) > 1:
     def _set_model() -> None:
         chosen = st.session_state[f"model.{key}"]
@@ -175,15 +175,9 @@ if len(models) > 1:
     choice.selectbox("Model", models, index=models.index(model), key=f"model.{key}", on_change=_set_model,
                      format_func=plain, help="Every page uses the model chosen here.")
 
-st.subheader(f"Now, day {day}")
-if key == "investigator":
-    alerts = [e for e in run.ledger.events if e["kind"] == "alert" and e["day"] <= day]
-    if alerts:
-        st.code(alerts[-1]["text"], language=None, wrap_lines=True)
-    else:
-        st.caption(f"No alert in this run up to day {day}, so nothing to investigate.")
-else:
-    st.dataframe(pd.DataFrame(now_rows(key, run.states[day])), hide_index=True)
+# "Now" needs the run, which can take a while: its place is kept, and it is filled last, so that
+# the parameters and "Try it alone" come back at once after a change.
+now = st.container()
 
 st.subheader("Parameters")
 left, right = st.columns([3, 1], vertical_alignment="center")
@@ -194,3 +188,15 @@ parameters(agent, params)
 
 st.subheader("Try it alone")
 try_alone(key, agent)
+
+with now:
+    st.subheader(f"Now, day {day}")
+    run = get_run(scenario, policy, days, seed)
+    if key == "investigator":
+        alerts = [e for e in run.ledger.events if e["kind"] == "alert" and e["day"] <= day]
+        if alerts:
+            st.code(subscripts(alerts[-1]["text"]), language=None, wrap_lines=True)
+        else:
+            st.caption(f"No alert in this run up to day {day}, so nothing to investigate.")
+    else:
+        st.dataframe(pd.DataFrame(now_rows(key, run.states[day])), hide_index=True)

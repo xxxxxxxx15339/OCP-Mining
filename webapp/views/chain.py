@@ -5,6 +5,7 @@ import time
 import plotly.graph_objects as go
 import streamlit as st
 
+from twin.constants import SITE_NAMES
 from twin.scenarios import SCENARIOS
 from webapp.chain_map import STOP, chain_svg
 from webapp.common import (
@@ -19,6 +20,7 @@ from webapp.common import (
     remove_ceiling_change,
     run_controls,
     stocks_by_day,
+    subscripts,
 )
 
 SERIES = ("#257de0", "#f47230", "#00a888")  # categorical slots 1 to 3, fixed order
@@ -77,7 +79,7 @@ def counter_offer(day: int) -> None:
         when = min(day + 1, last_day)
         with st.container(border=True):
             st.markdown(f"**Counter-offer to propose to Client A** (plan of day {plan.day})")
-            st.markdown(plan.counter["text"])
+            st.markdown(subscripts(plan.counter["text"]))
             st.caption(f"A proposal, not applied. If Client A accepts, the ceiling becomes "
                        f"{plan.counter['ceiling']:.3f} from day {when} and the run is made again.")
             if st.button("Client accepts", key="accept", type="primary", icon=":material/handshake:"):
@@ -86,7 +88,7 @@ def counter_offer(day: int) -> None:
                 st.rerun()  # the whole page: the run changes, not only the live part
     for change in ceiling_changes():
         left, right = st.columns([4, 1], vertical_alignment="center")
-        left.markdown(f":material/check_circle: Client A accepted a ceiling of **{change[2]:.3f}** "
+        left.markdown(f":material/check_circle: {SITE_NAMES[change[1]]}: ceiling **{change[2]:.3f}** "
                       f"from day {change[0]}.")
         if right.button("Remove", key=f"remove.{change}", width="stretch"):
             remove_ceiling_change(change)
