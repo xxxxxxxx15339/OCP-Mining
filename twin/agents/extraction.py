@@ -63,7 +63,7 @@ class Extraction(Agent):
                     tonnes * self.unit_cost(f),
                 )
                 lots.append(ledger.register(lot))
-            if scale < 1.0:
+            if total > 0 and scale < 1.0 - 1e-9:  # rounding is not a cut
                 ledger.event(
                     day,
                     "extraction",

@@ -134,6 +134,18 @@ def test_extraction_respects_capacity_and_outage(p):
     assert none == []
 
 
+def test_extraction_logs_a_limit_only_for_orders_it_cut(p):
+    e = create("extraction", p, rng())
+    chem = {(m, f): p.base_chem(f) for m in MINES for f in FAMILIES}
+    ledger = Ledger()
+    e.step(0, {("SC", "BT"): 2 * e.capacity("SC")}, chem, {}, ledger)
+    assert [x["text"].split(":")[0] for x in ledger.events] == ["SC"]
+    shares = [0.1, 0.2, 0.7]  # exactly capacity, split so the sum rounds
+    exact = {("BA", f): s * e.capacity("BA") for f, s in zip(FAMILIES, shares)}
+    e.step(1, exact, chem, {}, ledger)
+    assert len(ledger.events) == 1
+
+
 def test_screening_loss(p):
     q = p.with_overrides({"screening.loss": 0.05})
     s = create("screening", q, rng())
