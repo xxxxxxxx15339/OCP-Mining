@@ -44,13 +44,13 @@ SCENARIOS: dict[str, Scenario] = {
         Scenario(
             "pipe_2",
             "Pipeline stopped 2 days",
-            "Stocks absorb the stop",
+            "Jorf stocks absorb the stop, a few tonnes missing at most, then refill within days",
             changes=(Change(14, "outage", "transport.pipeline", 0.0, until=15),),
         ),
         Scenario(
             "pipe_5",
             "Pipeline stopped 5 days",
-            "The stop needs rail or a counter-offer",
+            "Rail takes what it can; a few thousand tonnes of P2O5 go missing",
             changes=(Change(14, "outage", "transport.pipeline", 0.0, until=18),),
         ),
         Scenario(
@@ -76,7 +76,8 @@ SCENARIOS: dict[str, Scenario] = {
         Scenario(
             "rich_ore",
             "Rich ore running out",
-            "Value of protecting future orders",
+            "Washing rises as the rich families run out; every tonne is still delivered. "
+            "Protecting future orders is not built",
             changes=(
                 Change(0, "reach", "THT", 20.0),
                 Change(0, "reach", "HTN-HTM", 20.0),
@@ -85,21 +86,22 @@ SCENARIOS: dict[str, Scenario] = {
         Scenario(
             "weak_plants",
             "Plants respond less than believed",
-            "The alert fires; what one measurement is worth",
+            "Cs runs above the ceiling until the alert corrects the planner. Needs 90 days: the alert comes "
+            "between day 6 and day 76 (seeds 0 to 2); after the correction tonnes can go missing",
             world={"client.phi": 0.25},
             planner={"client.phi": 0.42},
         ),
         Scenario(
             "weak_washing",
             "Washing works 30% less well",
-            "Robustness to the table we know least",
+            "The planner overrates washing: a few weeks go above the ceiling and the cost rises",
             world={"washing.gain_scale": 0.7},
             planner={"washing.gain_scale": 1.0},
         ),
         Scenario(
             "water",
             "Hidden water change adds 0.03 to Cs",
-            "Alert, then the investigator (made-up effect)",
+            "Needs 90 days: the alert fires on day 34, the planner corrects a week later (made-up effect)",
             changes=(Change(28, "hidden", "client.hidden", 0.03),),
         ),
     )

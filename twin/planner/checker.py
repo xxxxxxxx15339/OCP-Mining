@@ -217,7 +217,8 @@ class _Check:
             first = week == self.start // 7
             floor_chem = chem if self.with_shipped or not first else _mean(planned.get((j, week)))
             if floor_chem is not None and floor_chem[0] < self.net.floor[j] - 1e-6:
-                self.flag("floor", j, week * 7, f"{SITE_NAMES[j]} P2O5 floor broken in week {week}: {floor_chem[0]:.2f}%")
+                text = f"{SITE_NAMES[j]} P2O5 floor broken in week {week}: {floor_chem[0]:.2f}%"
+                self.flag("floor", j, week * 7, text)
             if j not in ACID_CLIENTS:
                 continue
             cs = predict_cs(chem, self.p)

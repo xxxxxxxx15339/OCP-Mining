@@ -113,7 +113,7 @@ def run_controls() -> tuple[str, str, int, int]:
         scenario = st.selectbox("Scenario", list(SCENARIOS), **kept("scenario"),
                                 format_func=lambda k: SCENARIOS[k].title,
                                 help="What happens to the chain during the run.")
-        st.caption(SCENARIOS[scenario].shows)
+        st.caption(subscripts(SCENARIOS[scenario].shows))
         policy = st.selectbox("Policy", list(POLICIES), **kept("policy"),
                               help="Who decides each day's orders.")
         days = st.segmented_control("Days", DAY_CHOICES, required=True, **kept("days"))

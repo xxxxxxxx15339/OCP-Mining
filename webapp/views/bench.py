@@ -7,7 +7,7 @@ import streamlit as st
 from twin.bench import RESULTS, summarise
 from twin.policies import POLICIES
 from twin.scenarios import SCENARIOS
-from webapp.common import default_params, page_header
+from webapp.common import default_params, page_header, subscripts
 
 POINT = "#257de0"  # categorical slot 1: every policy is a position on the axis, not a colour
 SHORT = {"Fixed recipe": "Fixed<br>recipe", "Local rules": "Local<br>rules", "Coordinator": "Coordinator",
@@ -115,7 +115,8 @@ keys = [k for k in SCENARIOS if k in set(results.scenario)]
 scenario = st.selectbox("Scenario", keys, index=keys.index("normal") if "normal" in keys else 0,
                         format_func=lambda k: SCENARIOS[k].title, key="bench.scenario")
 picked = SCENARIOS[scenario]
-st.caption(f"{picked.shows}. Each dot is one repeat (seed), the grey bar is the mean of the {repeats} repeats.")
+st.caption(f"{subscripts(picked.shows)}. Each dot is one repeat (seed), the grey bar is the mean of the "
+           f"{repeats} repeats.")
 steady = not any(change.kind == "ceiling" for change in picked.changes)
 ceiling = picked.start_ceiling(default_params())  # the bench runs with the default parameters
 rows = results[results.scenario == scenario]

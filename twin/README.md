@@ -98,7 +98,8 @@ scenario, policy and seed; the others are saved and the command ends with an err
 
 **Saved results: 3 repeats of 90 days, not 5.** Measured on an 8-core laptop, a 90-day coordinator run
 takes about 2 minutes when 8 run side by side, so 5 repeats were projected at about 32 minutes, over the
-20-minute budget. 3 repeats of 90 days took 19.9 minutes (`--workers 8`), and all 132 runs finished. 90 days
+20-minute budget. 3 repeats of 90 days took 19.9 minutes (`--workers 8`); the last bench, with `--workers 6`
+on a machine in use, took 29.8 minutes, and all 132 runs finished. 90 days
 were kept because the hidden changes start on day 28 and need weeks to show.
 
 The export writes `days.csv`, `weeks.csv`, `flows.csv`, `lots.csv`, `events.csv`, `parameters.csv` and a
@@ -125,15 +126,15 @@ Compare policies on 90 days, not on 30: a 30-day run still lives on the good ore
 
 | Time | Click | Say |
 |---|---|---|
-| 0:00 | Chain page, day slider on 13 | "From three mines to the acid plants at Jorf Lasfar. Every line is rock moving today; its colour is CaO/P₂O₅. Cs, the sulfuric acid per tonne of P₂O₅, is decided days earlier by the rock we choose. This week Client A is at 3.070, under its ceiling, at $477 /t P₂O₅, nothing missing. The data are synthetic and the costs assumed." |
+| 0:00 | Chain page, day slider on 13 | "From three mines to the acid plants at Jorf Lasfar. Every line is rock moving today; its colour is CaO/P₂O₅. Cs, the sulfuric acid per tonne of P₂O₅, is decided days earlier by the rock we choose. This week Client A is at 3.070, under its ceiling, at $478 /t P₂O₅, nothing missing. The data are synthetic and the costs assumed." |
 | 0:45 | Components, Washing plants, `Run` under Try it alone | "Every stage is an agent with its own parameters and sources. Each one runs alone, and the balance of tonnes and elements must close." |
 | 1:30 | Client order | "Client A asks for 3.060. The cheapest plan for the whole chain, acid included, costs $483.1 /t P₂O₅ and washes 25 % of the ore lightly. Why: 3.060 needs CaO/P₂O₅ of at most 1.563, and without washing the best we can do is 3.134." |
 | 2:15 | Point at the Counter-offer card | "If Client A accepts 3.110, the whole chain saves $3.2 /t P₂O₅, about $16.4M a year, to be shared. The client's plants use 102 kt more acid a year, about $11.4M, which the client pays. It is a proposal: it never runs until the client accepts." |
 | 2:45 | `Weak` under Plant response | "If the plants follow the rock less than we measured, 3.060 cannot be delivered: the page says so and proposes 3.110 instead. One measurement of the plant response would settle it." |
 | 3:15 | `Measured` again, then `Client accepts: run it` | "Accepted: the Chain page now runs with ceilings of 3.110 for Client A and 3.120 for the others." |
 | 3:45 | Sidebar `Reset to defaults` | "Back to the reference run. The MEA washing plant stopped on day 14 for 7 days." |
-| 4:00 | Day slider on 13, then on 15 | "Before the stop, Daoui runs at 26 %, the Beni Amir plant at 83 %, Sidi Chennane mines 26.0 kt/day and rail carries 5.8 kt/day. On day 14 the MEA plant stops and the planner replans the same day: Daoui goes to 100 %, the Beni Amir plant to 100 %, Sidi Chennane to 45.2 kt/day, rail to 10.1 kt/day. Client A stays under its ceiling every week, nothing is missing." |
-| 4:30 | Test bench, row Normal operation | "The same disturbances under four policies. Today's fixed recipe looks cheapest at $486, but it is above the ceiling in 24 of 24 weekly checks. The coordinator with margin costs $493 and is above in 0.3 of 24 on average, one week in three runs. A cheap policy that breaks the ceiling is not better." |
+| 4:00 | Day slider on 13, then on 15 | "Before the stop, Daoui runs at 100 %, the Beni Amir plant at 46 %, Sidi Chennane mines 27.6 kt/day and rail carries 5.8 kt/day. On day 14 the MEA plant stops and the planner replans the same day: the Beni Amir plant goes to 100 %, Sidi Chennane to 52.1 kt/day, rail to 7.6 kt/day. Client A stays under its ceiling every week, nothing is missing." |
+| 4:30 | Test bench, row Normal operation | "The same disturbances under four policies. Today's fixed recipe looks cheapest at $486, but it is above the ceiling in 24 of 24 weekly checks. The coordinator with margin costs $491 and is above in 0 of 24. A cheap policy that breaks the ceiling is not better." |
 | 5:00 | Lot trace (optional) | "Any batch can be followed back to the mines, lot by lot." |
 
 If a run fails or takes too long, stay on Client order and Test bench: they compute nothing live.

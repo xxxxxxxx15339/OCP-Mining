@@ -83,7 +83,9 @@ def other_response(plan: YearPlan | None, p: Params) -> dict[float, float]:
     return {phi: p["client.level"] + phi * (formula - p["client.reference"]) for phi in PHIS}
 
 
-def answer(params: Params, ceiling: float, others: float = 3.12, models: dict[str, str] | None = None) -> OrderAnswer:
+def answer(
+    params: Params, ceiling: float, others: float = 3.12, models: dict[str, str] | None = None
+) -> OrderAnswer:
     """models: agent models chosen on the Components page, as in simulate()."""
     net = build_network(params, make_agents(params, models=models))
     ceilings = {"A": ceiling, "B": others}

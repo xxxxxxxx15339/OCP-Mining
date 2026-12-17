@@ -340,7 +340,8 @@ def test_a_counter_offer_that_delivers_more_compares_totals():
     more = counter["missing_before"] - counter["missing_after"]
     assert more > 1000
     assert counter["saving_usd"] == pytest.approx(total(before) - total(after), rel=1e-6)
-    assert counter["extra_acid_t"] == pytest.approx(after.raw["acid_t_by"]["A"] - before.raw["acid_t_by"]["A"], rel=1e-6)
+    extra_acid = after.raw["acid_t_by"]["A"] - before.raw["acid_t_by"]["A"]
+    assert counter["extra_acid_t"] == pytest.approx(extra_acid, rel=1e-6)
     assert counter["saving_usd"] < 0 and counter["extra_acid_t"] > 0
     assert f"would cost ${-counter['saving_usd']:,.0f} more in total over the next 28 days" in counter["text"]
     assert f"because it delivers {more:,.0f} t more P2O5" in counter["text"]

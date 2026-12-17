@@ -130,7 +130,8 @@ def parameters(agent, params) -> None:
         with cols[i % 2]:
             st.slider(label, low, high, float(row["value"]), step=step, format=fmt,
                       key=f"param.{id}", on_change=lambda id=id: set_override(id, st.session_state[f"param.{id}"]),
-                      help=f"Default {default_params()[id]:g}. Allowed from {low:g} to {high:g}." + EXTRA_HELP.get(id, ""))
+                      help=f"Default {default_params()[id]:g}. Allowed from {low:g} to {high:g}."
+                           + EXTRA_HELP.get(id, ""))
             mark = "⚠ " if row["label"] == "Assumed" else ""
             changed = " **Changed.**" if id in overrides() else ""
             st.caption(f"{mark}**{row['label']}**: {row['source']}{changed}")
