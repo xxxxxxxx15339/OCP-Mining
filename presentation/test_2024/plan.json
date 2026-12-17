@@ -1,0 +1,101 @@
+{
+ "window": [
+  "2024-01",
+  "2024-02",
+  "2024-03",
+  "2024-04",
+  "2024-05",
+  "2024-06",
+  "2024-07",
+  "2024-08",
+  "2024-09",
+  "2024-10",
+  "2024-11"
+ ],
+ "primary": "Ridge_B final equation (trained 2021-2023) vs OCP formula, Contractuelle settings, vs real monthly Cs",
+ "ocp": {
+  "P2O5_divisor": 2.1852,
+  "S": 32,
+  "density": 1270,
+  "k": 0.25,
+  "yield": 0.925
+ },
+ "secondary_models": [
+  "Ridge_A",
+  "PCR_G9",
+  "Ridge_D",
+  "Old_E"
+ ],
+ "references": [
+  "fixed mean of the 36 development months",
+  "recent Cs history: EWMA alpha 0.5 adjusted on monthly means from 2021-01, updated monthly"
+ ],
+ "real_Cs": "equal mean over clients of ACS consumed / ACP produced, positive production, reconciled with workbook value within 1e-12",
+ "metrics": [
+  "mean absolute error",
+  "error % of mean real Cs",
+  "bias",
+  "largest % error",
+  "months within 0.5%",
+  "monthly wins"
+ ],
+ "rules": "no refit, no tuning, every month reported",
+ "equations": {
+  "Ridge_B": {
+   "intercept": 3.8477375513025773,
+   "slopes": {
+    "O": -0.0037167123243291617,
+    "D": -0.01306442471569862,
+    "S": -0.016281933938094708,
+    "F": 0.02353820192817091,
+    "L": 0.009097462570440248
+   }
+  },
+  "Ridge_A": {
+   "intercept": 4.167644545790215,
+   "slopes": {
+    "O": -0.004721359104974932,
+    "D": -0.01574476637730575,
+    "S": -0.017610214159507396
+   }
+  },
+  "PCR_G9": {
+   "intercept": 4.398870879169408,
+   "slopes": {
+    "O": -0.005971985339028802,
+    "D": -0.021045021449835482,
+    "S": -0.02274577903067494,
+    "E": 0.0035913848976091758
+   }
+  },
+  "Ridge_D": {
+   "intercept": 3.6293553130481353,
+   "slopes": {
+    "O": -0.0026149756723008936,
+    "D": -0.00926320470192666,
+    "S": -0.01135478853493055,
+    "F": 0.016884493811068595,
+    "L": 0.00933929001974991,
+    "E": 0.0004103463291302726,
+    "Q": -0.00249000810064999,
+    "R": 0.0017899414656824748
+   }
+  },
+  "Old_E": {
+   "intercept": 4.097539255257583,
+   "slopes": {
+    "O": -0.004932116693070894,
+    "D": -0.01682955031946286,
+    "S": -0.02210047256775204,
+    "F": 0.02972105924090162,
+    "L": 0.005111188249695743,
+    "E": -0.0006073127880178914,
+    "Q": 0.002047787620842498,
+    "R": 0.00748844957877774,
+    "J": -0.029836874059321047,
+    "B": -0.013466117293354361,
+    "M": -0.024541629681552525
+   }
+  }
+ }
+}
