@@ -5,3 +5,6 @@ __pycache__/
 /*.xlsx
 /cs_prediction.zip
 /reports/reserved_2024/
+/twin_private/
+/*.zip
+/twin/saved/
