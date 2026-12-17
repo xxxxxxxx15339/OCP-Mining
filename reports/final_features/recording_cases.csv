@@ -1,0 +1,9 @@
+type,profile,client,target_cs,mode,P2O5_pct,CaO_pct,SO4_pct,CO2_pct,expected_use
+forward,2023-04,AB,,,29.26579,50.10158,1.87789,8.30947,Strong V2 chronological example
+forward,2022-03,AB,,,29.21409,49.88136,1.77591,8.36045,Strong V2 chronological example
+forward,2023-03,AB,,,29.25579,50.03158,1.90158,8.30947,Strong V2 chronological example
+forward,2023-09,AB,,,30.25556,50.50963,1.82556,7.86593,Strong V2 chronological low-Cs example
+backward,,AB,3.080,At most,,,,,Common feasible target
+backward,,AB,3.045,At most,,,,,Tighter feasible target
+backward,,AB,3.080,Close to,,,,,Near-target tolerance behavior
+backward,,AB,2.950,At most,,,,,Infeasibility behavior
