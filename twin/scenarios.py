@@ -84,6 +84,12 @@ SCENARIOS: dict[str, Scenario] = {
             ),
         ),
         Scenario(
+            "daoui_ends",
+            "The Daoui mine runs out of ore",
+            "The ore of the Daoui mine is gone after about 25 days; the other mines and the Daoui plant take over, every tonne is still delivered and the cost barely moves",
+            changes=(Change(0, "reach", "mine.DA", 20.0),),
+        ),
+        Scenario(
             "weak_plants",
             "Plants respond less than believed",
             "Cs runs above the ceiling until the alert corrects the planner. Needs 90 days: the alert comes "

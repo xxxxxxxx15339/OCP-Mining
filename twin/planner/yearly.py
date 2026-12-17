@@ -11,7 +11,7 @@ from scipy.optimize import linprog
 from twin.chemistry import acid_coefficients, ceiling_on_formula
 from twin.constants import ARCS, CLIENTS, CORRIDORS, FAMILIES, MINES, PLANTS, SITE_NAMES
 from twin.params import Params
-from twin.planner.network import Network, build_network
+from twin.planner.network import Network, build_network, plant_split
 
 MT_Y = 365 / 1e6  # t/day to Mt/y
 ACID_CLIENTS = ("A", "B")
@@ -369,12 +369,7 @@ def fixed_recipe_year(params: Params) -> YearPlan:
     index = {k: i for i, k in enumerate(net.classes)}
     capacity = {m: net.mine_capacity[m] for m in MINES}
     total_cap = sum(capacity.values())
-    plant_cap = net.plant_capacity
-    sc_split = {
-        "Daoui": plant_cap["Daoui"] / (plant_cap["Daoui"] + plant_cap["BeniAmir"]),
-        "BeniAmir": plant_cap["BeniAmir"] / (plant_cap["Daoui"] + plant_cap["BeniAmir"]),
-    }
-    plant_of = {"SC": sc_split, "BA": {"BeniAmir": 1.0}, "MEA": {"MEA": 1.0}}
+    plant_of = plant_split(net.plant_capacity, to_daoui=capacity["DA"], to_beni_amir=capacity["BA"])
 
     def recipe(washed: dict[str, float]):
         """Per tonne of ore: (class, mine, plant, family, route, ore weight) parts."""

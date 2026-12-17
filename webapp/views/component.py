@@ -25,7 +25,7 @@ from webapp.common import (
 
 CHAIN_ORDER = ("deposit", "extraction", "screening", "raw_stock", "washing", "drying", "blending", "transport",
                "client", "investigator")
-WORDS = {"LS": "light wash", "LF": "full wash", "SC": "Sidi Chennane", "BA": "Beni Amir", "BeniAmir": "Beni Amir",
+WORDS = {"LS": "light wash", "LF": "full wash", "SC": "Sidi Chennane", "BA": "Beni Amir", "DA": "Daoui", "BeniAmir": "Beni Amir",
          "A": "Client A", "B": "other clients", "EXPORT": "export"}
 OWN_CEILING = ", ".join(sc.title for sc in SCENARIOS.values() if sc.ceiling is not None)
 EXTRA_HELP = {"client.ceiling": f" Scenarios with a ceiling of their own keep it ({OWN_CEILING}); "

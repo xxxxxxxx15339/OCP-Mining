@@ -208,7 +208,7 @@ def _horizon(world, params, net, lengths, ceilings, margin) -> Horizon:
         transit_end=transit_end,
         reach=np.array([[world.reach[(m, f)] / KT for f in FAMILIES] for m in MINES]),
         refill=np.array([
-            [0.0 if f in world.no_refill else net.mine_capacity[m] * params.mixes[m][i] / KT for i, f in enumerate(FAMILIES)]
+            [0.0 if (m, f) in world.no_refill else net.mine_capacity[m] * params.mixes[m][i] / KT for i, f in enumerate(FAMILIES)]
             for m in MINES
         ]),
         raw_capacity={m: params[f"raw_stock.capacity.{m}"] for m in MINES},

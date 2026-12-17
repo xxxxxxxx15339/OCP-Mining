@@ -17,9 +17,9 @@ DIRECT_CLASSES = [("direct", m, f) for m in MINES for f in FAMILIES]
 
 @dataclass
 class Network:
-    classes: list[tuple]  # 54 treated (plant, family, route), then 18 ("direct", mine, family)
-    chem: np.ndarray  # (72, 7), % of dry mass
-    yields: np.ndarray  # (72,), 1.0 for direct
+    classes: list[tuple]  # 54 treated (plant, family, route), then 24 ("direct", mine, family)
+    chem: np.ndarray  # (78, 7), % of dry mass
+    yields: np.ndarray  # (78,), 1.0 for direct
     mine_capacity: dict[str, float]  # t/day after availability, as every capacity here
     mine_min: dict[str, float]  # lowest rate a mine may run at
     link_capacity: dict[tuple[str, str], float]
@@ -36,6 +36,21 @@ class Network:
     floor: dict[str, float]
     rail_to_acid: bool
     export_rail_min: float
+
+
+def plant_split(capacity: dict[str, float], to_daoui: float, to_beni_amir: float) -> dict[str, dict[str, float]]:
+    """For each mine, the share of its ore sent to each plant. the Daoui mine, Beni Amir and MEA have
+    one plant each; Sidi Chennane goes by free capacity: what Daoui and Beni Amir have left after
+    the ore of the other mines (to_daoui, to_beni_amir, in the unit of capacity)."""
+    free_d = max(capacity["Daoui"] - to_daoui, 0.0)
+    free_b = max(capacity["BeniAmir"] - to_beni_amir, 0.0)
+    share_d = free_d / (free_d + free_b) if free_d + free_b > 0 else 0.0
+    return {
+        "SC": {"Daoui": share_d, "BeniAmir": 1 - share_d},
+        "BA": {"BeniAmir": 1.0},
+        "MEA": {"MEA": 1.0},
+        "DA": {"Daoui": 1.0},
+    }
 
 
 def make_agents(
@@ -100,7 +115,7 @@ def build_network(
         link_capacity={
             (m, plant): p[f"washing.link.{plant}"] * 1e6 / 365
             for m, plant in ARCS
-            if m == "SC"
+            if m == "SC"  # the only mine with a limit on its link
         },
         plant_capacity={
             plant: washing.capacity(plant) * avail.get(f"plant.{plant}", 1.0)

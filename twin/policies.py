@@ -14,6 +14,7 @@ from twin.chemistry import acid_coefficients, ceiling_on_formula, max_ratio, pre
 from twin.constants import CLIENTS, CS_MARGIN, FAMILIES, MINES, PLANTS
 from twin.params import Params
 from twin.planner.checker import check_plan
+from twin.planner.network import plant_split
 from twin.planner.rolling import RollingResult, solve_rolling
 from twin.planner.yearly import fixed_recipe_year
 from twin.world import ACID, DayOrders, World, cap_feed, fixed_recipe_orders
@@ -211,6 +212,7 @@ class LocalRules(Policy):
             "SC": plant_cap["Daoui"] + plant_cap["BeniAmir"] > 0,
             "BA": plant_cap["BeniAmir"] > 0,
             "MEA": plant_cap["MEA"] > 0,
+            "DA": plant_cap["Daoui"] > 0,
         }
         weight = {
             m: per_day(params[f"extraction.capacity.{m}"]) * world.avail(f"mine.{m}") * reachable[m]
@@ -220,14 +222,7 @@ class LocalRules(Policy):
         if total <= 0:
             return {}
         by_mine = {m: ore * w / total for m, w in weight.items()}
-        free_d = plant_cap["Daoui"]
-        free_b = max(plant_cap["BeniAmir"] - by_mine["BA"], 0.0)
-        share_d = free_d / (free_d + free_b) if free_d + free_b > 0 else 0.0
-        plant_of = {
-            "SC": {"Daoui": share_d, "BeniAmir": 1 - share_d},
-            "BA": {"BeniAmir": 1.0},
-            "MEA": {"MEA": 1.0},
-        }
+        plant_of = plant_split(plant_cap, to_daoui=by_mine["DA"], to_beni_amir=by_mine["BA"])
         feed = {}
         for m in MINES:
             for i, f in enumerate(FAMILIES):

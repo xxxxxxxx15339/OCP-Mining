@@ -27,6 +27,7 @@ NAMES = {
     "mine.SC": "Sidi Chennane mine",
     "mine.BA": "Beni Amir mine",
     "mine.MEA": "MEA mine",
+    "mine.DA": "Daoui mine",
     "transport.pipeline": "Pipeline",
     "transport.rail": "Rail",
     "drying": "Dryers",
@@ -133,10 +134,13 @@ class _Loop:
             return []
         if change.kind == "reach":
             ext = world.agents["extraction"]
-            i = FAMILIES.index(change.target)
-            for m in MINES:
-                world.reach[(m, change.target)] = change.value * ext.capacity(m) * world.params.mixes[m][i]
-            world.no_refill.add(change.target)
+            if change.target.startswith("mine."):
+                pairs = [(change.target.removeprefix("mine."), f) for f in FAMILIES]
+            else:
+                pairs = [(m, change.target) for m in MINES]
+            for m, f in pairs:
+                world.reach[(m, f)] = change.value * ext.capacity(m) * world.params.mixes[m][FAMILIES.index(f)]
+                world.no_refill.add((m, f))
             return []
         raise ValueError(f"unknown change kind {change.kind}")
 

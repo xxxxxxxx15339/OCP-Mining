@@ -9,7 +9,7 @@ from __future__ import annotations
 import math
 from html import escape
 
-from twin.constants import MINES, PLANTS, SITE_NAMES
+from twin.constants import ARCS, MINES, PLANTS, SITE_NAMES
 
 WIDTH, HEIGHT = 1200, 520
 STOP = "#dc3c3d"
@@ -24,7 +24,7 @@ WIDTH_MIN, WIDTH_MAX, WIDTH_REF_T = 1.5, 14.0, 90_000.0  # line width at 0 and a
 NAME, VALUE, SMALL = 16, 14, 13  # font sizes: the map is drawn at about 0.8 of its size in a wide page
 
 # Node boxes: x, y (top left), width, height.
-MINE_Y = {"SC": 96, "BA": 216, "MEA": 336}
+MINE_Y = {"DA": 56, "SC": 154, "BA": 252, "MEA": 350}  # the Daoui mine sits next to the Daoui plant
 PLANT_Y = {"Daoui": 80, "BeniAmir": 200, "MEA": 336}
 CLIENT_Y = {"A": 112, "B": 206, "EXPORT": 300}
 BOX = {
@@ -123,7 +123,7 @@ def _paths() -> dict[tuple[str, str], str]:
     paths = {}
     for m in MINES:
         paths[(f"mine.{m}", f"raw.{m}")] = _curve(_edge(f"mine.{m}", "right"), _edge(f"raw.{m}", "left"))
-    for m, p in (("SC", "Daoui"), ("SC", "BeniAmir"), ("BA", "BeniAmir"), ("MEA", "MEA")):
+    for m, p in ARCS:
         paths[(f"raw.{m}", f"plant.{p}")] = _curve(_edge(f"raw.{m}", "right"), _edge(f"plant.{p}", "left"))
     tx, ty, _, _ = BOX["treated"]
     for i, p in enumerate(PLANTS):

@@ -187,7 +187,7 @@ class _Check:
                 if _over(t, reach[(m, f)]):
                     self.flag("reach", f"{m} {f}", day, f"{SITE_NAMES[m]} {f}: {t:,.0f} t mined with {reach[(m, f)]:,.0f} t in reach")
                 reach[(m, f)] -= t
-                if f not in self.world.no_refill:
+                if (m, f) not in self.world.no_refill:
                     per = self.net.mine_capacity[m] * self.net.mixes[m][i]
                     reach[(m, f)] = min(reach[(m, f)] + per, self.world.reach_start[(m, f)])
 

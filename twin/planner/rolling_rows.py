@@ -157,7 +157,7 @@ def build(net: Network, p: Params, hz: Horizon) -> tuple[Model, Columns]:
 def _columns(model: Model, net: Network, p: Params, hz: Horizon) -> Columns:
     nb, lengths = hz.nb, np.array(hz.lengths, float)
     ore_cost = np.array([net.ore_cost[f] for f in FAMILIES])
-    x = model.block((3, 6, nb), np.broadcast_to(ore_cost[None, :, None], (3, 6, nb)))
+    x = model.block((len(MINES), 6, nb), np.broadcast_to(ore_cost[None, :, None], (len(MINES), 6, nb)))
     route_cost = np.array([net.route_cost[r] for r in ROUTES])
     u = model.block((len(ARCS), 6, 3, nb), np.broadcast_to(route_cost[None, None, :, None], (len(ARCS), 6, 3, nb)))
     acid = acid_per_rock(net, p)
@@ -173,7 +173,7 @@ def _columns(model: Model, net: Network, p: Params, hz: Horizon) -> Columns:
                 cost = net.corridor_cost[(c, j)] + (price * acid[k, g] if j in ACID else 0.0)
                 s[k, ci, ti] = model.block((nb,), cost)
     holding = p["raw_stock.holding"] * lengths
-    raw = model.block((3, 6, nb), np.broadcast_to(holding, (3, 6, nb)))
+    raw = model.block((len(MINES), 6, nb), np.broadcast_to(holding, (len(MINES), 6, nb)))
     treated = model.block((N_TREATED, nb), np.broadcast_to(holding, (N_TREATED, nb)))
     jorf = model.block((3, nb))
     missing = np.array([p["coordinator.missing_cost"]] * 2 + [EXPORT_MISSING])
@@ -275,11 +275,17 @@ def _treated_rows(model: Model, cols: Columns, net: Network, hz: Horizon) -> Non
 
 def _mine_rows(model: Model, cols: Columns, net: Network, hz: Horizon) -> None:
     offsets = hz.offsets()
+    horizon = sum(hz.lengths)
     for mi, m in enumerate(MINES):
+        # A mine whose ore in reach plus refill cannot cover its minimum rate over the horizon is
+        # running out: it has no minimum rate, it mines what is left.
+        in_reach = hz.reach[mi].sum() + hz.refill[mi].sum() * horizon
+        running_out = in_reach < net.min_rate * net.mine_capacity[m] / KT * horizon
         for b, length in enumerate(hz.lengths):
             days_up = hz.avail[b].get(f"mine.{m}", length)
             capacity = net.mine_capacity[m] / KT * days_up
-            low = min(net.min_rate * net.mine_capacity[m] / KT * length, capacity) if hz.mine_minimum else 0.0
+            minimum = hz.mine_minimum and not running_out
+            low = min(net.min_rate * net.mine_capacity[m] / KT * length, capacity) if minimum else 0.0
             model.row("mine", cols.x[mi, :, b], 1.0, low, capacity)
             for fi in range(6):
                 share = net.mixes[m][fi]

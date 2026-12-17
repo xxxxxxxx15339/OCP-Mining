@@ -12,7 +12,7 @@ from twin.constants import CLIENTS, CORRIDORS, FAMILIES, MINES, PLANTS, ROUTES
 from twin.ledger import BalanceError, Ledger
 from twin.lot import Lot, Pile
 from twin.params import Params
-from twin.planner.network import make_agents
+from twin.planner.network import make_agents, plant_split
 from twin.planner.yearly import YearPlan, fixed_recipe_year
 from twin.world_state import Links, day_state
 
@@ -77,22 +77,17 @@ def cap_feed(feed: dict, p: Params, availability: dict[str, float]) -> dict:
 
 
 def fixed_recipe_orders(p: Params, year: YearPlan | None = None) -> DayOrders:
-    """The fixed recipe for one day. Sidi Chennane ore goes to Daoui and Beni Amir by
-    free capacity: Daoui's full capacity against Beni Amir's capacity minus the Beni Amir ore."""
+    """The fixed recipe for one day. Sidi Chennane ore goes to Daoui and Beni Amir by free
+    capacity: each plant's capacity minus the ore the other mines send it."""
     year = year or fixed_recipe_year(p)
     ore: dict[tuple[str, str, str], float] = {}
     for (m, _, f, r), mt in year.ore.items():
         ore[(m, f, r)] = ore.get((m, f, r), 0.0) + mt * 1e6 / 365
     wash = create("washing", p)
-    beni_amir_ore = sum(t for (m, _, _), t in ore.items() if m == "BA")
-    free_d = wash.capacity("Daoui")
-    free_b = max(wash.capacity("BeniAmir") - beni_amir_ore, 0.0)
-    share_d = free_d / (free_d + free_b)
-    plant_of = {
-        "SC": {"Daoui": share_d, "BeniAmir": 1 - share_d},
-        "BA": {"BeniAmir": 1.0},
-        "MEA": {"MEA": 1.0},
-    }
+    mine_ore = {m: sum(t for (mm, _, _), t in ore.items() if mm == m) for m in MINES}
+    plant_of = plant_split(
+        {pl: wash.capacity(pl) for pl in PLANTS}, to_daoui=mine_ore["DA"], to_beni_amir=mine_ore["BA"]
+    )
     orders = DayOrders()
     made: dict[tuple, float] = {}
     for (m, f, r), t in ore.items():
@@ -135,7 +130,7 @@ class World:
             for i, f in enumerate(FAMILIES)
         }
         self.reach: dict[tuple[str, str], float] = dict(self.reach_start)
-        self.no_refill: set[str] = set()  # families whose new ore is no longer opened
+        self.no_refill: set[tuple[str, str]] = set()  # (mine, family) whose new ore is no longer opened
         self.shipped_week: dict[str, list[tuple[Lot, float]]] = {j: [] for j in CLIENTS}
         self.treated_capacity = params["washing.stock_capacity"] * 1000
         share_a = params["client.share_A"]
@@ -404,7 +399,7 @@ class World:
             links.add(f"mine.{m}", f"raw.{m}", [(s, s.tonnes) for s in screened if s.site == m])
             self._gap("extraction", m, sum(t for k, t in asked.items() if k[0] == m), mines[m], "mined")
         for k, start in self.reach_start.items():
-            if k[1] not in self.no_refill:
+            if k not in self.no_refill:
                 per = a["extraction"].capacity(k[0]) * self.params.mixes[k[0]][FAMILIES.index(k[1])]
                 self.reach[k] = min(self.reach[k] + per, start)
         return mines

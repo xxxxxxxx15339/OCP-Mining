@@ -276,7 +276,7 @@ def test_exhausted_families_do_not_stop_the_mines():
     for family in ("THT", "HTN-HTM"):
         for mine in ("SC", "BA", "MEA"):
             world.reach[(mine, family)] = 0.0
-        world.no_refill.add(family)
+        world.no_refill.add((mine, family))
     result = solve_rolling(world, params, {"A": 3.08, "B": 3.08})
     network = result.raw["network"]
     for day in result.orders[:7]:

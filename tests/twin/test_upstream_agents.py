@@ -160,8 +160,8 @@ def test_screening_loss(p):
 def test_raw_stock_start_and_oldest_first(p):
     r = create("raw_stock", p, rng())
     pile = r.piles[("SC", "BT")]
-    assert pile.tonnes() == pytest.approx(0.5 * 725_000 * 0.28)
-    assert len(r.initial_lots) == 3 * 6 * 18
+    assert pile.tonnes() == pytest.approx(0.5 * 600_000 * 0.28)
+    assert len(r.initial_lots) == 4 * 6 * 18
     taken = r.reclaim("SC", "BT", 100, 0)
     assert taken[0][0].day_made == -18
 
