@@ -1,0 +1,205 @@
+"""Shared state of the platform: run controls, parameter overrides and the cached runs.
+
+Every page calls run_controls() and get_run(); the overrides and ceiling changes live in
+st.session_state, so a change made on one page applies to every page.
+"""
+
+from __future__ import annotations
+
+from collections import OrderedDict
+
+import pandas as pd
+import streamlit as st
+
+from twin.params import Params, load
+from twin.policies import POLICIES, Plan
+from twin.run import Run, simulate
+from twin.scenarios import SCENARIOS
+
+BANNER = "Synthetic data. Costs are assumptions, not OCP figures."
+DEFAULTS = {"scenario": "mea_stop", "policy": "Coordinator with margin", "days": 30, "seed": 0, "day": 15}
+DAY_CHOICES = (30, 60, 90)
+KEEP_RUNS = 8
+HIDDEN_EVENTS = {"washed"}
+
+
+# ----- page frame -----
+def page_header(title: str, subtitle: str) -> None:
+    st.title(title)
+    st.markdown(subtitle)
+    st.caption(f":material/science: {BANNER}")
+
+
+# ----- parameters -----
+@st.cache_resource
+def default_params() -> Params:
+    return load()
+
+
+def overrides() -> dict[str, float]:
+    return st.session_state.setdefault("overrides", {})
+
+
+def current_params() -> Params:
+    """Defaults plus the overrides. A value the engine refuses is shown, then dropped."""
+    params = default_params()
+    for id, value in list(overrides().items()):
+        try:
+            params = params.with_overrides({id: value})
+        except ValueError as error:
+            st.error(f"{error}. This value was not applied.", icon=":material/block:")
+            del st.session_state["overrides"][id]
+    return params
+
+
+def set_override(id: str, value: float) -> None:
+    if abs(value - default_params()[id]) < 1e-12:
+        overrides().pop(id, None)
+    else:
+        overrides()[id] = float(value)
+
+
+def reset_overrides() -> None:
+    st.session_state["overrides"] = {}
+    st.session_state["models"] = {}
+    for key in [k for k in st.session_state if str(k).startswith("param.")]:
+        del st.session_state[key]
+
+
+def chosen_models() -> dict[str, str]:
+    return st.session_state.setdefault("models", {})
+
+
+def ceiling_changes() -> list[tuple[int, str, float]]:
+    return st.session_state.setdefault("ceiling_changes", [])
+
+
+# ----- run controls and the cached run -----
+def kept(name: str) -> dict:
+    """Widget arguments that keep its value in st.session_state[name], on every page.
+    Streamlit forgets a widget's own key when another page is shown; `name` stays."""
+    st.session_state[f"pick.{name}"] = st.session_state[name]
+    return {"key": f"pick.{name}", "on_change": _keep, "args": (name,)}
+
+
+def _keep(name: str) -> None:
+    st.session_state[name] = st.session_state[f"pick.{name}"]
+
+
+def run_controls() -> tuple[str, str, int, int]:
+    """Sidebar shared by all pages: scenario, policy, days, seed."""
+    for key, value in DEFAULTS.items():
+        st.session_state.setdefault(key, value)
+    with st.sidebar:
+        st.subheader("Run")
+        scenario = st.selectbox("Scenario", list(SCENARIOS), **kept("scenario"),
+                                format_func=lambda k: SCENARIOS[k].title,
+                                help="What happens to the chain during the run.")
+        st.caption(SCENARIOS[scenario].shows)
+        policy = st.selectbox("Policy", list(POLICIES), **kept("policy"),
+                              help="Who decides each day's orders.")
+        days = st.segmented_control("Days", DAY_CHOICES, required=True, **kept("days"))
+        seed = st.number_input("Seed", min_value=0, max_value=9999, step=1, **kept("seed"),
+                               help="Same seed and same parameters give the same run.")
+        changed = len(overrides()) + len(chosen_models())
+        if changed:
+            st.caption(f"{changed} parameter or model change{'s' if changed > 1 else ''} in force.")
+            st.button("Reset to defaults", key="reset.sidebar", on_click=reset_overrides,
+                      icon=":material/restart_alt:")
+    clamp_day(int(days))
+    return scenario, policy, int(days), int(seed)
+
+
+def clamp_day(days: int) -> int:
+    day = min(max(int(st.session_state.get("day", DEFAULTS["day"])), 0), days - 1)
+    st.session_state["day"] = day
+    return day
+
+
+@st.cache_resource
+def _run_store() -> OrderedDict:
+    """The last runs, shared by every page and session (oldest first)."""
+    return OrderedDict()
+
+
+def get_run(scenario: str, policy: str, days: int, seed: int) -> Run:
+    """The run for these settings and the current overrides and ceiling changes, from the cache
+    or simulated now with a progress bar."""
+    params = current_params()
+    applied = {id: params[id] for id in overrides()}
+    key = (scenario, policy, days, seed, tuple(sorted(applied.items())),
+           tuple(sorted(ceiling_changes())), tuple(sorted(chosen_models().items())))
+    store = _run_store()
+    if key in store:
+        store.move_to_end(key)
+        return store[key]
+    bar = st.progress(0.0, text="Simulating day 0")
+
+    def on_day(day: int, total: int) -> None:
+        bar.progress((day + 1) / total, text=f"Simulating day {day} of {total - 1}")
+
+    try:
+        run = simulate(scenario, policy, days, seed, applied, tuple(ceiling_changes()),
+                       chosen_models() or None, on_day)
+    except (ValueError, RuntimeError) as error:
+        bar.empty()
+        st.error(f"The run stopped: {error}", icon=":material/error:")
+        st.stop()
+    bar.empty()
+    store[key] = run
+    while len(store) > KEEP_RUNS:
+        store.popitem(last=False)
+    return run
+
+
+# ----- what the pages read from a run -----
+def plan_in_force(run: Run, day: int) -> Plan:
+    """The last plan made on or before this day."""
+    return [p for p in run.plans if p.day <= day][-1]
+
+
+def recent_events(run: Run, day: int, span: int = 7) -> list[dict]:
+    """Events of the last `span` days up to this day, newest first, without routine ones."""
+    events = [
+        e for e in run.ledger.events
+        if day - span < e["day"] <= day and e["kind"] not in HIDDEN_EVENTS
+        and not (e["kind"] == "plan" and "(planning day)" in e["text"])
+    ]
+    return sorted(events, key=lambda e: -e["day"])
+
+
+def accept_counter(day: int, days: int, ceiling: float) -> None:
+    """The client accepts the counter-offer: the new ceiling applies from the next day."""
+    when = min(day + 1, days - 1)
+    changes = [c for c in ceiling_changes() if not (c[0] == when and c[1] == "A")]
+    st.session_state["ceiling_changes"] = changes + [(when, "A", float(ceiling))]
+
+
+def remove_ceiling_change(change: tuple) -> None:
+    st.session_state["ceiling_changes"] = [c for c in ceiling_changes() if c != change]
+
+
+def stocks_by_day(run: Run) -> pd.DataFrame:
+    """Raw, treated and Jorf stocks in kt, one row per day and stock."""
+    names = {"raw_stock_t": "Raw stock at the mines", "treated_stock_t": "Head tanks",
+             "jorf_stock_t": "Stock at Jorf Lasfar"}
+    frame = run.days.melt(id_vars="day", value_vars=list(names), var_name="stock", value_name="t")
+    frame["stock"] = frame["stock"].map(names)
+    frame["kt"] = frame["t"] / 1000
+    return frame
+
+
+PLAN_REASONS = {
+    "outage": "after a stop or a restart", "ceiling": "after a ceiling change", "price": "after the acid price change",
+    "demand": "after the demand change", "correction": "after the Cs correction",
+}
+
+
+def plain_event(event: dict) -> str:
+    """One event in plain words, on one line."""
+    text = event["text"].splitlines()[0]
+    if event["kind"] == "plan":
+        reason = next((words for key, words in PLAN_REASONS.items() if f"({key})" in text), "")
+        status = text.rsplit(", ", 1)[-1]
+        return f"New plan {reason}: {status}.".replace(" :", ":")
+    return text if text.endswith(".") else text + "."

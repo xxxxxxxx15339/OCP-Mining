@@ -1,0 +1,10 @@
+[browser]
+gatherUsageStats = false
+
+# Blue-green accent, like the chemistry scale: red stays reserved for stops and broken ceilings.
+# Set per theme so that the light and dark themes both stay available.
+[theme.light]
+primaryColor = "#2387a8"
+
+[theme.dark]
+primaryColor = "#3aa5c4"
