@@ -373,27 +373,28 @@ class Physical:
                 out[c.name] = ClientDay(
                     c.name, j, rock, max(total - in_tanks, 0.0) * share,
                     max(own_capacity, 0.0) * c.demand_kt / demand,
-                    self.meter(f"client.{c.name}", day, rock.t * (1 - by_train)), rock.t * by_train,
+                    self.meter(f"client.{c.id}", day, rock.t * (1 - by_train)), rock.t * by_train,
                 )
         return [out[c.name] for c in self.layout.clients]
 
     def client_cs(self) -> pd.DataFrame:
-        """Weekly Cs of each client, as its plant measures it: day (end of week), name, group, cs."""
+        """Weekly Cs of each client: day (end of week), name, group, cs as its plant measures it, and the Cs
+        predicted from the rock it received, without its usual gap."""
         weeks = (PAST_DAYS + self.offset + self.days) // WEEK + 1
         first = (PAST_DAYS + self.offset) // WEEK
         rows = []
         for j in ("A", "B"):
             members = self.layout.of_group(j)
             share = np.array([self.layout.share(c.name) for c in members])
-            own = np.hstack([_steady(_rng(self.seed, "cs", c.name), weeks, 1, CLIENT_SD, CLIENT_MEMORY)
+            own = np.hstack([_steady(_rng(self.seed, "cs", c.id), weeks, 1, CLIENT_SD, CLIENT_MEMORY)
                              for c in members])
             own = own + np.array([c.cs_gap for c in members])
             own = own - (own @ share)[:, None]
             measured = self.run.weeks[self.run.weeks.client == j]
-            for week, cs in zip(measured.week, measured.measured):
-                rows += [(int(week) * WEEK + WEEK - 1, c.name, j, float(cs + own[first + int(week), i]))
-                         for i, c in enumerate(members)]
-        return pd.DataFrame(rows, columns=["day", "name", "group", "cs"])
+            for week, cs, predicted in zip(measured.week, measured.measured, measured.predicted):
+                rows += [(int(week) * WEEK + WEEK - 1, c.name, j, float(cs + own[first + int(week), i]),
+                          float(predicted)) for i, c in enumerate(members)]
+        return pd.DataFrame(rows, columns=["day", "name", "group", "cs", "predicted"])
 
     # ----- meters -----
     def meter(self, site: str, day: int, tonnes: float) -> Meter:

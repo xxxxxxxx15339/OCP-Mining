@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 
 from twin.constants import ELEMENTS, MINES
-from twin.history import COLUMNS, History, drift_before, known, past_run, statistics
+from twin.history import COLUMNS, History, drift_before, known, past_run, statistics, usual_gap
 from twin.layout import default_layout
 from twin.params import load
 from twin.physical import PAST_DAYS
@@ -117,3 +117,30 @@ def test_mines_mined_all_the_past(history):
         frame = history.of(f"mine.{mine}")
         whole = frame[(frame.item == "Whole mine") & (frame.tag == "Tonnes")]
         assert len(whole) == PAST_DAYS + 20
+
+
+def test_the_usual_gap_comes_from_measured_results():
+    assert usual_gap(np.full(26, 0.02)).value == pytest.approx(0.02 * 26 / 30)
+    assert usual_gap(np.full(7, 0.02)).value == 0.0  # too few weeks to trust
+    assert usual_gap(np.array([])).value == 0.0
+    recent = usual_gap(np.r_[np.full(50, -0.5), np.full(26, 0.01)])
+    assert (recent.weeks, recent.mean) == (26, pytest.approx(0.01))  # only the last 26 weeks
+
+
+def test_each_client_has_its_own_gap_known_with_the_laboratorys_delay(history):
+    gaps = {c.name: history.gap(c.name, 15) for c in history.layout.clients}
+    assert len({round(g.value, 6) for g in gaps.values()}) == len(gaps)
+    assert all(g.weeks == 26 and abs(g.value) < 0.05 for g in gaps.values())
+    assert gaps["E"].value > gaps["IMACID"].value  # +0.015 and -0.012 in the configuration
+    assert history.cs_results("E", 13).day.max() == 6  # the week ending on day 13 is known on day 14
+    assert history.cs_results("E", 14).day.max() == 13
+
+
+def test_a_client_added_on_day_15_has_no_past():
+    base = default_layout()
+    layout = base.add_client("New", 200.0, since=15)
+    run = simulate("normal", "Fixed recipe", 30, layout=layout)
+    history = History(run, past_run(run))
+    assert history.of("client.New").day.min() == 15
+    assert history.gap("New", 29).value == 0.0 and history.gap("New", 15).weeks == 0
+    assert history.gap("AB", 29).weeks == 26

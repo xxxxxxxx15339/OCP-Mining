@@ -139,3 +139,23 @@ def test_a_wrong_configuration_is_never_saved(base):
 def test_layouts_can_be_compared_and_hashed(base):
     assert hash(base) == hash(default_layout())
     assert isinstance(base, Layout)
+
+
+def test_a_client_keeps_its_identity_when_its_name_changes(base):
+    assert [c.id for c in base.clients] == [c.name for c in base.clients]
+    assert {c.cs_limit for c in base.clients} == {3.12}
+    new = base.change_client("AB", name="AB Nord", cs_limit=3.05)
+    assert new.client("AB").name == "AB Nord" and new.client("AB").cs_limit == 3.05
+    again = new.add_client("AB", 100.0)  # the old name is free again, its identity is not
+    assert again.problems() == [] and again.clients[-1].id != "AB"
+    lay.save_layout(again)
+    assert lay.load_layout() == (again, None)
+    assert again.remove_client("AB").clients[0].name == "CD"
+
+
+def test_a_wrong_client_is_refused_in_words(base):
+    for words, new in (("same name", base.add_client("CD", 100.0)), ("no name", base.add_client("  ", 100.0)),
+                       ("consumption above 0", base.add_client("New", 0.0)),
+                       ("limit must be between", base.change_client("AB", cs_limit=9.0)),
+                       ("same identity", replace(base, clients=(*base.clients, replace(base.clients[0], name="Twin"))))):
+        assert any(words in text for text in new.problems()), (words, new.problems())

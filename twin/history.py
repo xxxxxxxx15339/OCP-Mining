@@ -8,14 +8,17 @@ backwards from the run's first day, so the curves join.
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 import numpy as np
 import pandas as pd
 
 from twin.constants import ELEMENTS, MINES, PLANTS
 from twin.physical import PAST_DAYS, Physical, Rock, view
 from twin.planner.network import make_agents
-from twin.run import Run, simulate
+from twin.run import WEEK, Run, simulate
 
+GAP_WEEKS, GAP_MIN_WEEKS, GAP_PRIOR_WEEKS = 26, 8, 4  # usual Cs gap: weeks read, weeks needed, pull towards 0
 COLUMNS = ("day", "node", "item", "tag", "value", "unit", "source")
 PAST_SEED = 100_000  # the past draws its daily noises from another seed than the run
 WHOLE_MINE, RECEIVED, REJECTS, ALL = "Whole mine", "Ore received", "Rejects", "All"
@@ -42,6 +45,22 @@ def past_run(run: Run) -> Run:
                     layout=run.layout, drift=drift)
 
 
+@dataclass(frozen=True)
+class Gap:
+    """What a client's plant usually measures above (+) or below (-) the prediction."""
+
+    value: float  # t/t, used to choose its rock; 0 when its history is too short
+    weeks: int  # weekly results behind it
+    mean: float  # their plain average
+
+
+def usual_gap(misses: np.ndarray) -> Gap:
+    """misses: measured minus predicted Cs, week by week, oldest first."""
+    last = np.asarray(misses, float)[-GAP_WEEKS:]
+    n, mean = len(last), float(np.mean(last)) if len(last) else 0.0
+    return Gap(mean * n / (n + GAP_PRIOR_WEEKS) if n >= GAP_MIN_WEEKS else 0.0, n, mean)
+
+
 class History:
     def __init__(self, run: Run, past: Run):
         self.views = (Physical(past, seed=run.seed, offset=-PAST_DAYS), view(run))
@@ -52,21 +71,42 @@ class History:
         return [*(f"mine.{m}" for m in MINES), *(f"raw.{m}" for m in MINES), *(f"plant.{p}" for p in PLANTS),
                 "head", "pipe", "terminal", *(f"client.{c.name}" for c in self.layout.clients), "export", "dryers"]
 
+    def _since(self, name: str) -> float:
+        """First day of a client's history: a client added on the platform has none before that day."""
+        since = next(c.since for c in self.layout.clients if c.name == name)
+        return -np.inf if since is None else since
+
     def of(self, node: str) -> pd.DataFrame:
         """The history of one part of the chain."""
         if node not in self._nodes:
             kind, _, name = node.partition(".")
-            rows = []
+            rows, since = [], self._since(name) if kind == "client" else -np.inf
             for v in self.views:
                 for day in range(v.days):
-                    rows += [(day + v.offset, node, *row) for row in READERS[kind](v, day, name)]
+                    if day + v.offset >= since:
+                        rows += [(day + v.offset, node, *row) for row in READERS[kind](v, day, name)]
                 if kind == "client":
                     cs = v.client_cs()
                     rows += [(int(d) + v.offset, node, name, "Cs", value, "t/t", "LIMS")
                              for d, value in cs.loc[cs.name == name, ["day", "cs"]].itertuples(index=False)
-                             if np.isfinite(value)]
+                             if np.isfinite(value) and d + v.offset >= since + WEEK - 1]
             self._nodes[node] = pd.DataFrame(rows, columns=COLUMNS)
         return self._nodes[node]
+
+    def cs_results(self, name: str, day: int) -> pd.DataFrame:
+        """Weekly Cs results of a client known on this day (the laboratory answers the next day):
+        day, cs, predicted."""
+        parts = []
+        for v in self.views:
+            part = v.client_cs()
+            parts.append(part[part.name == name].assign(day=lambda x, v=v: x.day + v.offset))
+        out = pd.concat(parts, ignore_index=True).dropna()
+        return out.loc[(out.day < day) & (out.day >= self._since(name) + WEEK - 1),
+                       ["day", "cs", "predicted"]].reset_index(drop=True)
+
+    def gap(self, name: str, day: int) -> Gap:
+        results = self.cs_results(name, day)
+        return usual_gap((results.cs - results.predicted).to_numpy())
 
     def table(self) -> pd.DataFrame:
         return pd.concat([self.of(node) for node in self.nodes()], ignore_index=True)

@@ -8,9 +8,10 @@ from __future__ import annotations
 
 import json
 from collections import Counter
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from functools import lru_cache
 from pathlib import Path
+from uuid import uuid4
 
 import numpy as np
 
@@ -26,6 +27,8 @@ MAX_SOURCES, MAX_LINES, MAX_TANKS, MAX_CLIENTS, MAX_NAME = 6, 3, 6, 16, 24
 DEMAND_KT = (2000.0, 6000.0)  # all clients, kt of P2O5 a year: inside the engine's range, with +15 % in a scenario
 SHARE_A = (0.05, 0.95)
 MAX_GAP = 0.05
+USUAL_LIMIT = 3.12  # t/t, the Cs a client accepts when it has sent no request (decision of 17 December 2026)
+CS_LIMIT = (2.5, 3.5)
 
 
 @dataclass(frozen=True)
@@ -57,8 +60,15 @@ class Line:
 class Client:
     name: str
     demand_kt: float  # kt of P2O5 a year
-    cs_gap: float  # its usual Cs minus its group's
-    negotiating: bool  # True: part of "Client A"
+    cs_gap: float  # its plant's true Cs gap in the simulation; the platform only sees it through its history
+    negotiating: bool = False  # True: part of the engine's group "Client A"
+    cs_limit: float = USUAL_LIMIT  # highest Cs it accepts without a request
+    id: str = ""  # never changes, so a new name keeps the history; the first name when not given
+    since: int | None = None  # day it was added to the chain: no history before; None: always there
+
+    def __post_init__(self):
+        if not self.id:
+            object.__setattr__(self, "id", self.name)
 
 
 @dataclass(frozen=True)
@@ -97,6 +107,20 @@ class Layout:
     def of_group(self, group: str) -> list[Client]:
         """Group A: the clients under negotiation; group B: all others."""
         return [c for c in self.clients if c.negotiating == (group == "A")]
+
+    def client(self, id: str) -> Client:
+        return next(c for c in self.clients if c.id == id)
+
+    # ----- changing the clients: each gives a new layout, to be checked with problems() -----
+    def add_client(self, name: str, demand_kt: float, cs_limit: float = USUAL_LIMIT, since: int | None = None) -> Layout:
+        new = Client(name.strip(), demand_kt, 0.0, cs_limit=cs_limit, id=uuid4().hex[:8], since=since)
+        return replace(self, clients=(*self.clients, new))
+
+    def change_client(self, id: str, **changes) -> Layout:
+        return replace(self, clients=tuple(replace(c, **changes) if c.id == id else c for c in self.clients))
+
+    def remove_client(self, id: str) -> Layout:
+        return replace(self, clients=tuple(c for c in self.clients if c.id != id))
 
     def group(self, name: str) -> str:
         return "A" if next(c for c in self.clients if c.name == name).negotiating else "B"
@@ -178,6 +202,10 @@ class Layout:
             return [*out, "Clients: every client needs a consumption above 0."]
         if any(not np.isfinite(c.cs_gap) or abs(c.cs_gap) > MAX_GAP for c in clients):
             out.append(f"Clients: a usual Cs gap must be between -{MAX_GAP} and +{MAX_GAP}.")
+        if any(not np.isfinite(c.cs_limit) or not CS_LIMIT[0] <= c.cs_limit <= CS_LIMIT[1] for c in clients):
+            out.append(f"Clients: a usual Cs limit must be between {CS_LIMIT[0]} and {CS_LIMIT[1]}.")
+        if len({c.id for c in clients}) < len(clients):
+            out.append("Clients: two have the same identity.")
         total = sum(c.demand_kt for c in clients)
         low, high = DEMAND_KT
         if not low <= total <= high:
@@ -218,8 +246,8 @@ def _read(path: Path) -> Layout:
         tuple(Source(x["mine"], x["name"], float(x["weight"]), tuple(map(float, x["mix"]))) for x in data["sources"]),
         tuple(Line(x["plant"], x["name"], tuple(x["families"]), int(x["head_tanks"]), int(x["terminal_tanks"]))
               for x in data["lines"]),
-        tuple(Client(x["name"], float(x["demand_kt"]), float(x["cs_gap"]), bool(x["negotiating"]))
-              for x in data["clients"]),
+        tuple(Client(x["name"], float(x["demand_kt"]), float(x["cs_gap"]), bool(x["negotiating"]),
+                     float(x.get("cs_limit", USUAL_LIMIT)), x.get("id", ""), x.get("since")) for x in data["clients"]),
     )
     problems = layout.problems()
     if problems:
